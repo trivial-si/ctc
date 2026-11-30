@@ -38,13 +38,14 @@ graph has at most as many edges as vertices. We prove, with computer assistance,
 holds up to $16$ vertices (extending the previous threshold of $12$): a SAT solver refutes all
 $488$ rotation-system cases ($244$ minimal graphs) under two local conditions forced by the
 Jordan curve theorem, with LRAT proofs checked compiled by Lean's standard-library checker
-against formulas from a Lean encoder (archived proofs through $n=15$, and streamed step by
-step via \texttt{streamcheck} at $n=16$; soundness of the encoder and both checkers is proved
-in Lean's kernel). An elementary $H_1(S^2;\mathbb{F}_2)=0$ parity lemma independently rules
-out $250$ of the $488$ cases ($50$ of $104$ at $n=16$) without computation. Face-only
-discharging then yields $m\le\lfloor 5(n-1)/4\rfloor$ for $n\ge5$ (and
-$m\le\lfloor 5(n-2)/4\rfloor$ if bipartite with $n\ge10$), improving $4/3$, and a stretched
-decagonal honeycomb proves that $5/4$ is best possible from the $16$-vertex threshold alone.\par}
+against formulas from a Lean encoder (archived DRAT proofs through $n=15$, rewritten to LRAT
+by \texttt{drat-trim}, and streamed step by step via \texttt{streamcheck} at $n=16$; soundness
+of the encoder and both checkers is proved in Lean's kernel). The mod-$2$ parity lemmas of
+Lov\'asz, Pach and Szegedy independently exclude $250$ of the $488$ cases ($50$ of $104$ at
+$n=16$) without computation. Face-only discharging then yields
+$m\le\lfloor 5(n-1)/4\rfloor$ for $n\ge5$ (and $m\le\lfloor 5(n-2)/4\rfloor$ if bipartite with
+$n\ge10$), improving $4/3$, and a stretched decagonal honeycomb proves that $5/4$ is best
+possible from the $16$-vertex threshold and surface embeddings alone.\par}
 
 \secHeading{1. Results}
 A \emph{drawing} of a finite simple graph represents the vertices by distinct points of the
@@ -131,10 +132,10 @@ thrackleable graph has no $4$-cycle~\cite{LPS97}. So Theorem~1 says: none of the
 such $C_4$-free graphs on $5$--$16$ vertices ($31$ figure-eights, $106$ dumbbells, $107$ theta
 graphs) is thrackleable. Up to reflection and automorphisms, figure-eights and theta graphs
 have two rotation orbits and dumbbells one; treating two uniformly yields $488$ cases ($384$
-for $n\le15$, $104$ for $n=16$). An elementary mod-$2$ parity lemma (full version)
-independently excludes $250/488$ cases ($50/104$ at $n=16$: $5$ wedges, $24$ odd--odd
-dumbbell cases, $21$ thetas) without computation, leaving $40$ distinct $n=16$ cases up to
-dumbbell symmetry, though all $488$ were refuted uniformly.
+for $n\le15$, $104$ for $n=16$). The mod-$2$ parity lemmas of~\cite{LPS97} (full version)
+independently exclude $250/488$ cases ($50/104$ at $n=16$: $12$ odd--odd dumbbells, $5$ wedge
+and $21$ theta cases), leaving $40$ distinct $n=16$ graphs/cases up to dumbbell symmetry,
+though all $488$ were refuted uniformly.
 
 \vspace{0.6mm}\noindent\textbf{Claim 4} (computer-assisted; see below).
 \emph{In none of these $488$ cases is there an abstract pattern with the given rotations that
@@ -156,12 +157,13 @@ cases reproduced with identical digests, and corrupted/mismatched proofs rejecte
 \emph{What has to be trusted:} (1)~the paper proofs of Proposition~3 and the reduction to the
 $244$ graphs and $488$ cases (with $C_4$ exclusion~\cite{LPS97}); (2)~the $\sim325$-line Lean
 statement of (T), (K) and the cases, plus \texttt{Edges.lean}, \texttt{Stream.lean} ($121$
-lines) and theorem statements (\texttt{formulaOf\_noZero} is proved in Lean; the $249$-line
-\texttt{StreamCheck.lean} sits outside the TCB); and (3)~Lean's kernel (standard axioms only),
-compiler/runtime, and log completeness. Unlike $n\le15$ (which alone yields
-$m\le\lfloor(19n-20)/15\rfloor$ from archived dual-checked proofs), the $524$~GiB of $n=16$
-proofs were not kept and were checked once by \texttt{streamcheck}. An independent enumeration
-and Lean's \texttt{speccheck} verified all $488$ cases through $n=16$, and extensive tests through $n=14$ validated the byte-identical encoder
+lines), theorem statements, and the brief lookup and reporting glue in \texttt{Main.lean} and
+\texttt{StreamCheck.lean} (\texttt{formulaOf\_noZero} is proved in Lean; parsing and
+renumbering sit outside the TCB); and (3)~Lean's kernel (standard axioms only),
+compiler/runtime, and log completeness. Unlike $n\le15$ (archived dual-checked DRAT proofs;
+$46$~GB), the $524$~GiB of $n=16$ proofs were not kept and were checked once by
+\texttt{streamcheck}. An independent enumeration and Lean's \texttt{speccheck} verified all
+$488$ cases through $n=16$, and extensive tests through $n=14$ validated the byte-identical encoder
 against drawing counts ($2,16,184,5088$ for $C_5$--$C_8$), $3170$ random thrackles, a second
 encoder, and direct evaluation of (T) and (K) on all $296$ formulas.
 
@@ -199,11 +201,12 @@ and a face of length $d\ge18$ has $h\le6$ (one hexagon) or $h\le d-12$ ($\ge2$ h
 losing at most $\frac{d}{4}+\frac{5}{12}h\le d-10$ since $5h\le 9d-120$ holds in both cases.
 Thus $2m\ge10f=10(m-n+\chi)$, giving $m\le\frac{5}{4}(n-\chi)$.
 
-This constant is best possible for (H): subdividing two of the three parallel edge directions
-of the regular hexagonal lattice into paths of length~$2$ (Figure~5) yields a bipartite plane
-graph of decagons with $m/n=5/4$ whose only cycles of length $\le14$ are decagonal face
-boundaries, so every connected subgraph with two cycles has at least $17$ vertices (proved
-analytically in the full version).
+This constant is best possible for (H) and cellular surface embeddings with even face lengths
+$\ge6$: subdividing two of the three parallel edge directions of the regular hexagonal lattice
+into paths of length~$2$ (Figure~5) yields a bipartite plane lattice of decagons with ratio
+$5/4$ per period (and $m/n\to5/4$ on finite patches) whose only cycles of length $\le14$ are
+decagonal face boundaries, so every connected subgraph with two cycles has at least $17$
+vertices (proved analytically in the full version).
 
 \vspace{1.0mm}\noindent{\footnotesize\textbf{Full version, code, data and acknowledgements.}
 Full version, Lean sources, logs and SHA-256 digests through $n=16$:

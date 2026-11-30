@@ -47,13 +47,14 @@ holds for all graphs with at most $16$ vertices, extending the previous threshol
 the Jordan curve theorem we derive two purely local necessary conditions on the crossing
 pattern of a thrackle and encode them as Boolean formulas; for $244$ minimal graphs ($488$
 rotation-system cases), a satisfiability solver refutes every formula. For all $384$ cases up
-to $15$ vertices, archived LRAT certificates are checked by Lean's standard-library checker
-against formulas generated directly by a Lean encoder; for the $104$ cases at $16$ vertices,
-where proofs reach $18.4$~GiB, the solver streams LRAT proofs directly into a streaming Lean
-checker built on the same verified primitives. Soundness of the encoder and of both checkers is
-proved in Lean's kernel, with checking executed as compiled code; an elementary
-$H_1(S^2;\FF)=0$ parity lemma independently excludes $250$ of the $488$ cases ($50$ of the
-$104$ at $16$ vertices) without computation. A face-only discharging argument then yields
+to $15$ vertices, archived DRAT (\texttt{.drup}) certificates are rewritten to LRAT by
+\texttt{drat-trim} and checked by Lean's standard-library checker against formulas generated
+directly by a Lean encoder; for the $104$ cases at $16$ vertices, where proofs reach
+$18.4$~GiB, the solver streams LRAT proofs directly into a streaming Lean checker built on the
+same verified primitives. Soundness of the encoder and of both checkers is proved in Lean's
+kernel, with checking executed as compiled code; the classical mod-$2$ parity lemmas of
+Lov\'asz, Pach and Szegedy independently exclude $250$ of the $488$ cases ($50$ of the $104$ at
+$16$ vertices) without computation. A face-only discharging argument then yields
 $m\le\lfloor\frac{5}{4}(n-1)\rfloor$ for every thrackleable graph with $n\ge5$ vertices and
 $m$ edges (and $m\le\lfloor\frac{5}{4}(n-2)\rfloor$ if bipartite with $n\ge10$), improving the
 previous best constant $4/3$ from $2026$. Finally, we prove analytically that the constant
@@ -64,9 +65,11 @@ via a stretched all-decagon hexagonal lattice.
 \section{Introduction}
 
 A \emph{drawing} of a finite simple graph represents the vertices by distinct points of the
-plane and the edges by simple arcs that join their ends and pass through no other vertex. A
-drawing is a \emph{thrackle} if any two edges have exactly one point in common: a common end, or
-a point at which they cross (Figure~\ref{fig:thrackle}); touching is not allowed. A graph with
+plane and the edges by simple arcs that join their ends and pass through no other vertex. Two
+arcs \emph{cross} at a shared interior point if, in a small neighbourhood of that point, one
+arc passes from one side of the other to the other side (as in \cite{LPS97}); touching is not
+allowed. A drawing is a \emph{thrackle} if any two edges have exactly one point in common: a
+common end, or a point at which they cross (Figure~\ref{fig:thrackle}). A graph with
 such a drawing is \emph{thrackleable}. Conway conjectured in the 1960s that a thrackleable
 graph has at most as many edges as vertices; see \cite{Woodall71}.
 
@@ -103,9 +106,9 @@ which it follows by a short face-only discharging argument (Section~\ref{sec:bou
 $n\le16$, Theorem~\ref{thm:P16} gives the stronger bound $m\le n$, so Theorem~\ref{thm:bound}
 is of interest for $n\ge17$; its leading constant is $\frac{5}{4}=1.25$ (for $n=100$, at most
 $123$ edges, or $122$ if bipartite, against $132$ from $\frac43$; for $n=1000$, at most $1248$
-against $1332$). In contrast to the intermediate $15$-vertex threshold---which already yields
-$m\le\lfloor(19n-20)/15\rfloor$ ($\frac{19}{15}\approx1.2667$, leaving a small gap above a
-$43/34\approx1.2647$ plane-graph construction; Remark~\ref{rem:n15})---the constant $\frac54$
+against $1332$). In contrast to the intermediate $15$-vertex threshold---which can be shown to
+yield $m\le\lfloor(19n-20)/15\rfloor$ ($\frac{19}{15}\approx1.2667$, leaving a small gap above
+a $43/34\approx1.2647$ plane-graph construction; Remark~\ref{rem:n15})---the constant $\frac54$
 is \emph{exact} for the $16$-vertex threshold: no argument using only Theorem~\ref{thm:P16} and
 the cellular-embedding properties of Lemma~\ref{lem:faces} can improve the asymptotic constant
 below $\frac54$ (Proposition~\ref{prop:sharp}).
@@ -123,8 +126,9 @@ graphs and each of two rotation systems, which suffice by symmetry
 \textup{(T)} and \textup{(K)} have no solution, and a formal proof shows that every
 \emph{abstract pattern} that satisfies \textup{(T)} and \textup{(K)} would give a solution. So
 there is no such pattern (Proposition~\ref{prop:unsat}); an abstract pattern is a choice of
-the combinatorial data, whether or not it comes from a drawing. In addition, an elementary
-mod-$2$ homology lemma (Lemma~\ref{lem:parity-all}) independently excludes $250$ of the $488$
+the combinatorial data, whether or not it comes from a drawing. In addition, the mod-$2$
+crossing-parity lemmas of Lov\'asz, Pach and Szegedy \cite[Lemmas~2.1(ii), 2.2 and~2.3]{LPS97}
+(recast in our notation in Lemma~\ref{lem:parity-all}) independently exclude $250$ of the $488$
 rotation-system cases ($50$ of the $104$ at $16$ vertices) without computation.
 
 Conceptually, this approach sits at the junction of topological graph theory and certified
@@ -152,22 +156,24 @@ formula built by our Lean function \nolinkurl{formulaOf}, together with
 Combining these with the kernel-proved soundness of Lean's standard-library LRAT checker yields
 two kernel-checked theorems with no side condition on the formula:
 \begin{itemize}
-\item \nolinkurl{no_pattern_of_lrat} for whole proof files, executed as compiled code on all
-  $384$ archived certificates for $5\le n\le15$ (after \texttt{drat-trim} rewriting);
+\item \nolinkurl{no_pattern_of_lrat} for whole proof files, applied to compiled
+  \texttt{formula check} runs on all $384$ archived DRAT (\texttt{.drup}) certificates for
+  $5\le n\le15$ (after \texttt{drat-trim} rewriting to LRAT);
 \item \nolinkurl{no_pattern_of_steps} for step-by-step streaming checks
-  (\nolinkurl{Stream.lean}, $121$ lines), executed compiled (\texttt{streamcheck}) on
+  (\nolinkurl{Stream.lean}, $121$ lines), applied to compiled \texttt{streamcheck} runs on
   all $104$ cases at $n=16$ directly as the solver emits LRAT steps, reducing peak memory from
   $\sim31$~GiB at $n=15$ to at most $2.2$~GiB at $n=16$.
 \end{itemize}
 What has to be trusted is therefore: the paper-only mathematics of Sections~\ref{sec:conditions}
 and~\ref{sec:check} (specifically Proposition~\ref{prop:necessity} and Lemmas~\ref{lem:shapes}
 and~\ref{lem:rotations}); the formal statement of \textup{(T)}, \textup{(K)} and of the $488$
-cases ($\approx325$ lines, plus \nolinkurl{Edges.lean}, \nolinkurl{Stream.lean} and the theorem
-statements) together with the well-formedness of those graph definitions; and Lean's kernel
-together with Lean's compiler, C toolchain, execution environment and verification logs across
-all $488$ cases. Section~\ref{sec:trust} gives full details, including the exact verification
-differences between the archived $n\le15$ certificates and the streamed $n=16$ run (whose
-$524$~GB of raw proofs were not stored on disk, only their SHA-256 digests). The computation
+cases ($\approx325$ lines, plus \nolinkurl{Edges.lean}, \nolinkurl{Stream.lean}, the theorem
+statements, and the brief case-lookup and verdict-reporting glue in \nolinkurl{Main.lean} and
+\nolinkurl{StreamCheck.lean}) together with the well-formedness of those graph definitions; and
+Lean's kernel together with Lean's compiler, C toolchain, execution environment and
+verification logs across all $488$ cases. Section~\ref{sec:trust} gives full details, including
+the exact verification differences between the archived $n\le15$ certificates and the streamed
+$n=16$ run (whose $524$~GiB of raw proofs were not stored on disk, only their SHA-256 digests). The computation
 covers all graphs with at most $16$ vertices, so \cite{Pammer14} is not used.
 
 \section{Two conditions on the crossing pattern}\label{sec:conditions}
@@ -183,9 +189,11 @@ disc $D$ whose boundary records the crossings along $r$ and the rotations at its
 \textup{(K1)} requires the half-edges leaving any other vertex to reach $\partial D$ in cyclic
 rotation order, and \textup{(K2)} equates the integer-valued algebraic intersection number of
 two two-leg chords in $D$ to the separation of their endpoints on $\partial D$. Crucially, both
-conditions are purely local: every individual constraint of \textup{(T)} or \textup{(K)}
-involves at most five edges, which allows them to be encoded as compact Boolean formulas
-without global planarity tests.
+conditions are purely local: every individual constraint of our encoding (for \textup{(K1)},
+\textup{(K2)} and the tail-referenced equations of \textup{(T)}) involves at most five edges
+(while a crossing-to-crossing equation of \textup{(T)} is the modulo-$2$ sum of two
+tail-referenced ones and involves at most six edges), which allows them to be encoded as compact
+Boolean formulas without global planarity tests.
 
 \subsection{Drawings and patterns}\label{sec:drawings}
 
@@ -201,9 +209,11 @@ In this paper the edges of a drawing are polygonal arcs in the plane, identified
 $S^2\setminus\{\infty\}$ for a fixed point $\infty\in S^2$ off the drawing. This is no
 restriction: in a thrackle with arbitrary simple arcs, any two edges have at most one common
 point, so the vertices, the crossings and the pieces of the edges between them form a simple
-topological plane graph, and by the Jordan--Sch\"onflies theorem \cite[Sections~2.1--2.2]{MT01}
-an orientation-preserving ambient homeomorphism of the plane carries it to a polygonal drawing
-preserving all crossings and cyclic orders at vertices and crossings (see also
+topological plane graph; augmenting it inside faces with auxiliary arcs to a $2$-connected
+triangulation (if needed), applying a piecewise-linear embedding together with the
+Jordan--Sch\"onflies extension \cite[Sections~2.1--2.2]{MT01} and deleting the auxiliary arcs
+gives an orientation-preserving ambient homeomorphism of the plane carrying the drawing to a
+polygonal drawing preserving all crossings and cyclic orders at vertices and crossings (see also
 \cite[Section~4.1]{Diestel} for the polygonal framework). Adding $\infty$ back to the unique
 unbounded component of $\mathbb{R}^2\setminus X$ for any compact union $X$ of polygons induces
 a frontier-preserving bijection between components of $\mathbb{R}^2\setminus X$ and components
@@ -469,10 +479,10 @@ The crossing pattern of every thrackle satisfies \textup{(K)}.
 \begin{proof}
 Fix $r$. Every edge other than $r$ has at most one point in common with $r$ and is straight
 near this point. We build a closed polygonal neighbourhood $N$ of $r$ in two scales. First
-choose small disjoint closed polygonal discs $B_x,B_y$ centred at $x$ and $y$, small enough
-that neither meets any crossing, any other vertex, or any bend of $r$ or of an edge incident
-to $x$ or $y$; thus $B_x$ and $B_y$ meet $r$ and each edge adjacent to $r$ in a single radial
-segment from the centre to the boundary. Outside $\operatorname{int}(B_x)\cup\operatorname{int}(B_y)$,
+choose small disjoint closed convex polygonal discs $B_x,B_y$ centred at $x$ and $y$, small
+enough that neither meets any crossing, any other vertex, any edge not incident to its centre,
+or any bend of $r$ or of an edge incident to its centre; thus $B_x$ and $B_y$ meet $r$ and each
+edge adjacent to $r$ in a single radial segment from the centre to the boundary. Outside $\operatorname{int}(B_x)\cup\operatorname{int}(B_y)$,
 every edge adjacent to $r$ and every vertex other than $x,y$ has positive distance from $r$,
 and every crossing of an independent edge with $r$ lies in the interior of a segment of $r$
 (away from its bends). Therefore we may choose $\varepsilon$ much smaller than the radii of
@@ -763,45 +773,50 @@ handled in the same way. By Lemmas~\ref{lem:rotations} and~\ref{lem:symmetry} it
 matter which representatives are chosen. The files of the computation call the two systems
 \texttt{rot0} and \texttt{rot1}, and a figure-eight a \texttt{wedge}.
 
-Half of these rotation-system pairs are in fact ruled out directly by mod-$2$ intersection
-parity on the sphere, without any computation; we record this as an independent analytical
-cross-check (and a reduction for independent re-verification).
+Half of these rotation-system pairs are already ruled out without computation by the mod-$2$
+crossing-parity lemmas of Lov\'asz, Pach and Szegedy \cite[Section~2]{LPS97}; we recast them
+in our notation as an independent analytical cross-check (and to identify the $40$ distinct
+$n=16$ cases that are not settled by parity).
 
-\begin{lemma}\label{lem:parity-all}
+\begin{lemma}[{\cite[Lemmas~2.1(ii), 2.2 and~2.3]{LPS97}}]\label{lem:parity-all}
 Every general-position polygonal thrackle on the sphere satisfies:
 \begin{itemize}
 \item[\textup{(a)}] for a figure-eight with cycle lengths $p,q\ge3$ and rotation system
-  $\rho\in\{\rho_0,\rho_1\}$, $(pq-4)+\mathbf{1}_{\rho=\rho_1}\equiv 0\pmod 2$;
+  $\rho\in\{\rho_0,\rho_1\}$, $(pq-4)+\mathbf{1}_{\rho=\rho_1}\equiv 0\pmod 2$
+  \textup{(}\cite[Lemma~2.2]{LPS97}\textup{)};
 \item[\textup{(b)}] for a dumbbell with cycle lengths $p,q\ge3$ and path length $\ell\ge1$,
-  $pq\equiv 0\pmod 2$ \textup{(}the classical odd--odd dumbbell exclusion
-  \cite[Lemma~2.1(ii)]{LPS97}\textup{)};
+  $pq\equiv 0\pmod 2$ \textup{(}\cite[Lemma~2.1(ii)]{LPS97}\textup{)};
 \item[\textup{(c)}] for a theta graph with path lengths $1\le a\le b\le c$ \textup{(}$b\ge2$\textup{)}
-  and rotation system $\rho\in\{\rho_0,\rho_1\}$, $ab+bc+ca+\mathbf{1}_{\rho=\rho_0}\equiv 0\pmod 2$.
+  and rotation system $\rho\in\{\rho_0,\rho_1\}$, $ab+bc+ca+\mathbf{1}_{\rho=\rho_0}\equiv 0\pmod 2$
+  \textup{(}\cite[Lemma~2.3]{LPS97}\textup{)}.
 \end{itemize}
 In particular, among the $488$ pairs $(G,\rho)$ of Lemma~\ref{lem:shapes}, exactly $250$ are
 excluded unconditionally by parity \textup{(}$50$ of the $104$ at $n=16$: $5$ figure-eights,
-$24$ odd--odd dumbbell cases and $21$ theta cases\textup{)}. Together with
-Lemma~\ref{lem:rotations} for the remaining $14$ dumbbells at $n=16$, only $40$ distinct cases
-at $n=16$ genuinely require SAT refutation.
+$24$ odd--odd dumbbell cases and $21$ theta cases\textup{)}, settling $12$ of the $52$ graphs
+at $n=16$ \textup{(}the odd--odd dumbbells\textup{)}. Together with Lemma~\ref{lem:rotations}
+for the remaining $14$ dumbbells at $n=16$, each of the other $40$ graphs at $n=16$ leaves one
+distinct case requiring SAT refutation.
 \end{lemma}
 
 \begin{proof}
-Because $H_1(S^2;\FF)=0$, any two closed polygonal curves on $S^2$ meeting transversely cross an
-even number of times.
+We include a short self-contained proof in our notation for completeness. Because
+$H_1(S^2;\FF)=0$, any two closed polygonal curves on $S^2$ meeting transversely cross an even
+number of times.
 For \textup{(b)}, the two cycles are vertex-disjoint closed curves that cross $pq$ times, so
 $pq\equiv 0\pmod 2$.
 For \textup{(a)}, pushing one cycle slightly off the degree-$4$ hub inside a small
 crossing-free disc adds $0$ crossings with the other cycle under $\rho_0$ (touching) and $1$
 under $\rho_1$ (crossing), on top of the $pq-4$ crossings between independent edges outside
 the disc.
-For \textup{(c)}, orient the three paths $A,B,C$ (of lengths $a,b,c$) from one degree-$3$
-vertex $u$ to the other $v$, with incident edges $A_u,B_u,C_u$ at $u$ and $A_v,B_v,C_v$ at $v$,
-labelled so that $\rot(u)=(A_u,B_u,C_u)$. Let $\gamma_1=A\cup C$, and form $\gamma_2=B\cup C'$
+For \textup{(c)}, let $A$ be a shortest path (of length $a$), orient all three paths from one
+degree-$3$ vertex $u$ to the other $v$, and name the remaining two paths $B,C$ (of lengths
+$b,c\ge2$, in some order) so that $\rot(u)=(A_u,B_u,C_u)$ for the incident edges $A_u,B_u,C_u$
+at $u$ (and $A_v,B_v,C_v$ at $v$). Let $\gamma_1=A\cup C$, and form $\gamma_2=B\cup C'$
 by shifting a parallel copy $C'$ slightly to the right of $C$ outside small crossing-free
 discs $U_u,U_v$ around $u,v$. Each self-crossing of $C$ produces $2\equiv 0\pmod 2$ crossings
 between $C$ and $C'$. Since $b,c\ge2$, the end edges $B_u\ne B_v$ and $C_u\ne C_v$ are
 distinct even when $a=1$, so outside $U_u\cup U_v$ the independent edge pairs between $A,C'$,
-$A,B$ and $C,B$ contribute $(ac-2)+(ab-2)+(bc-2)$ crossings. Inside $U_u$, $B_u$ immediately
+$A,B$ and $C,B$ contribute $(ac-2)+(ab-2)+(bc-2)$ crossings (symmetric in $b$ and $c$). Inside $U_u$, $B_u$ immediately
 follows $C_u$ clockwise (to the right of $C_u$ leaving $u$), so $C'$ joins $B_u$ with $0$
 crossings. Inside $U_v$, $C'$ arrives immediately counterclockwise after $C_v$ (to the right
 of $C_v$ entering $v$): under $\rho_0$, $\rot(v)=(C_v,A_v,B_v)$, so joining $C'$ to $B_v$
@@ -840,7 +855,7 @@ $e$ and each further coloured point of $e$; if an end of $e$ is $u$, which has n
 further unknown takes the place of its colour. A program translates these conditions into a
 formula $\Phi(G,\rho)$ in conjunctive normal form by the Tseitin transformation, with
 auxiliary unknowns for the subexpressions; at $n=16$ each formula has $427\,636$ to $436\,389$
-variables and $1\,419\,845$ to $1\,449\,946$ clauses ($2.9$~GB across all $104$ formulas). The
+variables and $1\,419\,845$ to $1\,449\,946$ clauses ($3.0$~GB across all $104$ formulas). The
 numbering of the vertices and edges and the directions of the edges are fixed in the program;
 by Lemma~\ref{lem:symmetry} they do not matter.
 
@@ -1025,11 +1040,15 @@ toolchain, the runtime environment and the verification logs covering all $488$ 
 Crucially, the streaming I/O, LRAT parser and clause-ID renumbering in
 \nolinkurl{StreamCheck.lean} ($249$ lines) lie \emph{outside} the soundness TCB: its
 \nolinkurl{Verdict.verified} constructor carries a kernel-typed proof of unsatisfiability that
-can only be produced by a valid empty-clause step inside \nolinkurl{Stream.lean} (detailed in
-the forensic TCB audit \nolinkurl{paper/reviews/track-3c-stream-tcb-audit.md}). Keeping both \textup{(E)} and the LRAT check inside Lean
-avoids cross-system translation at the cost of trusting Lean's compiler, whereas tools such as
-\texttt{cake\_lpr} \cite{TanHeuleMyreen23} verify LRAT checking down to machine code via
-CakeML and can independently re-check the archived $n\le15$ formulas and LRAT certificates.
+can only be produced by a valid empty-clause step inside \nolinkurl{Stream.lean} (only the
+brief case-lookup, state-initialisation and verdict-printing wrapper in
+\nolinkurl{StreamCheck.lean} connects a log entry to the intended graph $G$; detailed in
+the forensic TCB audit \nolinkurl{paper/reviews/track-3c-stream-tcb-audit.md}). Keeping both
+\textup{(E)} and the LRAT check inside Lean avoids cross-system translation at the cost of
+trusting Lean's compiler, whereas tools such as \texttt{cake\_lpr} \cite{TanHeuleMyreen23}
+verify LRAT checking down to machine code via CakeML and can independently re-check the
+archived $n\le15$ formulas and DRAT (\texttt{.drup}) certificates after \texttt{drat-trim}
+rewriting to LRAT.
 
 \emph{Verification tiers ($n\le15$ vs.\ $n=16$).} We record transparently three ways in which
 the $n=16$ streaming run offers a lighter audit trail than the $n\le15$ run:
@@ -1044,12 +1063,15 @@ the $n=16$ streaming run offers a lighter audit trail than the $n\le15$ run:
   $121$-line \nolinkurl{Stream.lean} wrapper around Lean's standard-library LRAT step
   functions.
 \end{itemize}
-Two independent safeguards mitigate these differences: first, the $384$ archived dual-checked
-certificates for $n\le15$ alone already yield $m\le\lfloor(19n-20)/15\rfloor$
-(Remark~\ref{rem:n15}); second, Lemma~\ref{lem:parity-all} independently confirms
-non-thrackleability for $50$ of the $104$ cases at $n=16$ without any computation, leaving
-only $40$ distinct cases (up to Lemma~\ref{lem:rotations}) for an independent second solver
-pass.
+Two contextual remarks clarify the scope of these differences. First, the $384$ archived
+dual-checked certificates for $n\le15$ do not share this lighter audit trail (and can be shown
+to yield $m\le\lfloor(19n-20)/15\rfloor$; Remark~\ref{rem:n15}). Second,
+Lemma~\ref{lem:parity-all} (\cite{LPS97}) independently settles $12$ of the $52$ graphs at
+$n=16$ (the odd--odd dumbbells, accounting for $24$ of the $50$ parity-excluded cases); each of
+the remaining $40$ graphs ($5$ figure-eights, $14$ dumbbells, $21$ theta graphs) still relies
+on one single-pass streamed proof for its surviving rotation class, though any independent
+second-solver re-check need only cover those $40$ distinct cases (which accounted for $138.2$
+core-hours and $191$~GiB of proof in the recorded run).
 
 \emph{The first program and its tests.} Before \textup{(E)} was proved, the computation
 depended on the Python program that writes the formulas (about $520$ lines), and we tested
@@ -1443,8 +1465,13 @@ symmetric difference has length $20-2w\ge16>14$, a contradiction. Thus $\Gamma$ 
 Finally, let $G_k$ be the union of the boundary cycles of all faces of $\Gamma$ within dual
 distance $k$ of a fixed face. Then $G_k$ is a finite connected bipartite plane graph of
 minimum degree at least $2$ and girth $10$---so every face of $G_k$, including its outer face,
-has even length at least $10$---satisfying \textup{(H)} as a subgraph of $\Gamma$, with
-$m(G_k)/n(G_k)\to\frac{5}{4}$ as $k\to\infty$.
+has even length at least $10$---satisfying \textup{(H)} as a subgraph of $\Gamma$. Counting the
+central face and $6j$ cells in each dual ring $1\le j\le k$ gives $A_k=1+3k(k+1)$ bounded
+decagonal faces; before subdivision the outer boundary has $6(2k+1)$ honeycomb edges divided
+equally among the three parallel directions, so after subdivision the outer face has length
+$B_k=10(2k+1)$. Face-edge incidence ($2m=10A_k+B_k$) and Euler's formula ($n-m+A_k+1=2$) yield
+$m(G_k)=5A_k+B_k/2$ and $n(G_k)=4A_k+B_k/2+1$, whence $m(G_k)/n(G_k)\to\frac{5}{4}$ as
+$k\to\infty$.
 \end{proof}
 
 We do not claim that the graphs $G_k$ of Proposition~\ref{prop:sharp} are thrackleable.
@@ -1478,7 +1505,7 @@ Lemma~\ref{lem:faces}.}
 threshold $k$ & lower bound & upper bound & status & source\\
 \midrule
 $12$ & $\frac43\approx1.3333$ & $\frac43\approx1.3333$ & proved, sharp & \cite{Simon26} (see also \cite{Tomar26})\\
-$15$ & $\frac{43}{34}\approx1.2647$ & $\frac{19}{15}\approx1.2667$ & proved & Remark~\ref{rem:n15}\\
+$15$ & $\frac{43}{34}\approx1.2647$ & $\frac{19}{15}\approx1.2667$ & recorded & Remark~\ref{rem:n15}\\
 $16$ & $\frac54=1.2500$ & $\frac54=1.2500$ & proved, sharp & Thm.~\ref{thm:bound}, Prop.~\ref{prop:sharp}\\
 \bottomrule
 \end{tabular}}
@@ -1509,9 +1536,9 @@ Our results leave three natural directions open.
   forces $2p+2q-1\ge17$, i.e.\ $p+q\ge9$, making $C_6\vee C_{12}$ and $C_8\vee C_{10}$ the
   smallest open cases. In this regime, any crossing-parity law modulo~$2$---for instance, the
   cycle rank-parity identity observed along the way, that for independent edges $a_i,a_j$ of a
-  thrackled $n$-cycle at cyclic distance $d=j-i$, the sum of the crossing's ranks along $a_i$
-  and $a_j$ equals $(d-1)(n-d-1)+n\pmod 2$ (verified across all $16$ drawings of $C_6$ and
-  all $5088$ drawings of $C_8$)---cannot by itself exclude an even--even figure-eight, because
+  consistently oriented thrackled $n$-cycle at cyclic distance $d=j-i$, the sum of the
+  crossing's ranks along $a_i$ and $a_j$ equals $(d-1)(n-d-1)+n\pmod 2$ (verified across all
+  $16$ drawings of $C_6$ and all $5088$ drawings of $C_8$)---cannot by itself exclude an even--even figure-eight, because
   bipartite planar graphs admit generalised thrackles \cite{CN00}. Pushing beyond finite
   verification will therefore require a uniform invariant that genuinely couples the signed
   integer geometry of~\textup{(K2)} with simultaneous closure of both cycles.
@@ -1536,7 +1563,7 @@ every formula and every proof (including \nolinkurl{data/n16/summary_16.txt},
 Section~\ref{sec:trust} with their recorded outputs; the enumeration check through $16$ vertices
 (\nolinkurl{graphs_check_16.txt}); and independent checks of Lemma~\ref{lem:parity-all}
 (\nolinkurl{tests/parity_check_16.py}) and Proposition~\ref{prop:sharp}
-(\nolinkurl{tests/sharpness_check_16.py}). The archived certificates for $5\le n\le15$ take $46$~GB
+(\nolinkurl{tests/sharpness_check_16.py}). The archived DRAT (\texttt{.drup}) certificates for $5\le n\le15$ take $46$~GB
 ($14.2$~GB for $5\le n\le14$ and $31.8$~GB for $n=15$): \todo{permanent archive DOI}; the
 $524$~GiB of streamed proofs for $n=16$ were not stored on disk, only their SHA-256 digests.
 

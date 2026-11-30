@@ -13,7 +13,7 @@ Standalone reproducibility repository for the paper:
 
 ## Main results
 
-1. **Theorem 1.1 (computer-assisted):** No graph with at most $16$ vertices and more edges than vertices is thrackleable (`244` minimal $C_4$-free graphs / `488` rotation-system cases for $5 \le n \le 16$; `250/488` overall and `50/104` at $n = 16$ are also independently ruled out without computation by the mod-$2$ parity lemma, Lemma 3.3).
+1. **Theorem 1.1 (computer-assisted):** No graph with at most $16$ vertices and more edges than vertices is thrackleable (`244` minimal $C_4$-free graphs / `488` rotation-system cases for $5 \le n \le 16$; `250/488` overall and `50/104` at $n = 16$ are independently ruled out without computation by the mod-$2$ parity lemmas of Lovász, Pach, and Szegedy 1997, Lemmas 2.1(ii), 2.2, and 2.3 — recast in Lemma 3.3).
 2. **Theorem 1.2 (computer-assisted):** Every thrackleable graph with $n \ge 5$ vertices and $m$ edges satisfies
    $$m \le \left\lfloor \frac{5(n-1)}{4} \right\rfloor,$$
    and if bipartite with $n \ge 10$, then $m \le \lfloor 5(n-2)/4 \rfloor$.
@@ -47,7 +47,7 @@ All `488` cases are certified: `296` in [`data/lean_check/`](data/lean_check/) (
 | `make quick` | ~2–3 min / <1 GB | Builds `lean/formula` and `lean/lratcheck`; checks `#print axioms` (standard axioms only, no `sorry`); runs `speccheck instances` (`488` cases, `0` problems); checks graph enumeration through $n=16$ (`graphs_check.py --max 16`), Lemma 3.3 parity counts (`parity_check_16.py`), Prop. 4.5 sharpness (`sharpness_check_16.py`), recorded $n=16$ logs (`stream_summary.py`), formula digests for $n=5..9$; runs live SAT + Lean `streamcheck` end-to-end on all 48 cases for $n=5..9$ plus negative proof-corruption tests (`stream_wrong_proofs.py`). |
 | `make formulas` | ~15 min | Regenerates all 488 CNFs ($n=5..16$) with Python and compares SHA-256 digests against `data/` manifests. |
 | `make verify N=12 WORKERS=4` | ~15 min (4 cores) | Writes formulas with Lean `formula write` and runs streaming SAT + Lean `streamcheck` for any vertex count `N` (add `ONLY=tag1,tag2` for individual cases; default solver is Lean's bundled CaDiCaL 2.1.2, or pass `SOLVER=cadical195`). |
-| `make verify-n16-40 WORKERS=4` | ~150 core-h | Independently solves and Lean-verifies just the **40** distinct non-parity-excluded $n=16$ cases sufficient by Lemmas 3.2 and 3.3. |
+| `make verify-n16-40 WORKERS=4` | ~138 core-h | Independently solves and Lean-verifies just the **40** distinct non-parity-excluded $n=16$ cases sufficient by Lemmas 3.2 and 3.3 (`138.2` core-h / `191 GiB` in the recorded run). |
 | `make paper` | ~10 s | Recompiles [`paper/article/thrackles.pdf`](paper/article/thrackles.pdf) and [`paper/short/thrackles-short.pdf`](paper/short/thrackles-short.pdf) with `pdflatex` (`make figures` regenerates `fig4` and `fig5` via `figs.py` + `rsvg-convert`). |
 
 ### Step-by-step manual checks (without `make`)
@@ -93,14 +93,14 @@ KEEP=0 python3 verify_stream.py out 4 out/run 10
 Theorem 1.1 rests on three items:
 
 1. **The paper's mathematical proofs:** Proposition 2.7 (`(T)` and `(K)` hold for every thrackle) and Lemmas 3.1–3.2 (reduction to the `244` graphs and `488` rotation-system cases), plus standard facts cited from Diestel, Lovász–Pach–Szegedy (1997), and Mohar–Thomassen (2001).
-2. **The ~450-line Lean formal statement & streaming wrapper:** [`Spec.lean`](lean/formula/ThrackleFormula/Spec.lean) (185 lines), [`Graphs.lean`](lean/formula/ThrackleFormula/Graphs.lean) (84 lines), [`Edges.lean`](lean/formula/ThrackleFormula/Edges.lean) (85 lines), the graph helpers in [`Conditions.lean`](lean/formula/ThrackleFormula/Conditions.lean), [`Theorem.lean`](lean/formula/ThrackleFormula/Theorem.lean) (88 lines), and [`Stream.lean`](lean/formula/ThrackleFormula/Stream.lean) (121 lines). The 249-line parser and clause-ID renumbering in [`StreamCheck.lean`](lean/formula/StreamCheck.lean) lie **outside** the soundness TCB (see [`paper/reviews/track-3c-stream-tcb-audit.md`](paper/reviews/track-3c-stream-tcb-audit.md)).
+2. **The ~450-line Lean formal statement, streaming wrapper & driver glue:** [`Spec.lean`](lean/formula/ThrackleFormula/Spec.lean) (185 lines), [`Graphs.lean`](lean/formula/ThrackleFormula/Graphs.lean) (84 lines), [`Edges.lean`](lean/formula/ThrackleFormula/Edges.lean) (85 lines), the graph helpers in [`Conditions.lean`](lean/formula/ThrackleFormula/Conditions.lean), [`Theorem.lean`](lean/formula/ThrackleFormula/Theorem.lean) (88 lines), [`Stream.lean`](lean/formula/ThrackleFormula/Stream.lean) (121 lines), and the brief case-lookup, state-initialization, and verdict-reporting glue in [`Main.lean`](lean/formula/Main.lean) and [`StreamCheck.lean`](lean/formula/StreamCheck.lean). The LRAT parser and clause-ID renumbering in [`StreamCheck.lean`](lean/formula/StreamCheck.lean) lie **outside** the soundness TCB (see [`paper/reviews/track-3c-stream-tcb-audit.md`](paper/reviews/track-3c-stream-tcb-audit.md)).
 3. **Lean 4.33.1 and verification logs:** Lean's kernel (standard axioms only), compiler/runtime, and completeness of the verification logs covering all `488` cases.
 
 **Not trusted:** CaDiCaL, `drat-trim`, PySAT, the Python formula encoder, disk `.cnf` files, and LRAT parsing/renumbering.
 
 ## Archived certificates & companion research
 
-- **46 GB $n \le 15$ DRAT/LRAT archive:** Too large for Git; intended for permanent archival (Zenodo DOI to be linked upon public release). SHA-256 manifests (`data/SHA256SUMS`, `data/n15/SHA256SUMS`) and `lean_check.py` allow re-verifying any archived certificate directly with `lean/formula`.
+- **46 GB $n \le 15$ DRAT (`.drup`) archive:** Too large for Git; intended for permanent archival (DOI/link to be added upon public release). SHA-256 manifests (`data/SHA256SUMS`, `data/n15/SHA256SUMS`) and `lean_check.py` (which rewrites `.drup` to LRAT via `drat-trim` before invoking `lean/formula`) allow re-verifying any archived certificate directly with `lean/formula`.
 - **Optional companion formalizations (not needed for Theorem 1.1):** Exploratory Lean formalizations not required for Theorem 1.1 (a Mathlib-based proof of Lemma 2.3 on top of `schoenflies-lean`, a cut-collar formalization of Lemma 2.6, and the converse of `(E)`) are omitted so this reproducibility repository stays lightweight (~3.5 MB) and 100% standalone-buildable with zero external Lean packages.
 
 ## Repository contents
