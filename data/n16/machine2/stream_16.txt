@@ -1,0 +1,1 @@
+N=16: 104 formulas (0 already verified, 10 to do, 94 left for a later run); solver CaDiCaL 1.9.5 of PySAT 1.9.dev7 writing LRAT, checked step by step by streamcheck, which makes the formula itself; an answer counts when it is VERIFIED(steps)

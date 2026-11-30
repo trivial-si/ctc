@@ -1,0 +1,22 @@
+name = "formula"
+version = "0.1.0"
+defaultTargets = ["ThrackleFormula", "formula", "cases", "speccheck", "streamcheck"]
+
+[[lean_lib]]
+name = "ThrackleFormula"
+
+[[lean_exe]]
+name = "formula"
+root = "Main"
+
+[[lean_exe]]
+name = "cases"
+root = "Cases"
+
+[[lean_exe]]
+name = "speccheck"
+root = "SpecCheck"
+
+[[lean_exe]]
+name = "streamcheck"
+root = "StreamCheck"

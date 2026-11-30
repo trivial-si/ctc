@@ -1,0 +1,24 @@
+1. Lemma 3.1: connected graphs with N vertices, N + 1 edges, minimum degree >= 2, no cycle of length 4
+    N  trees  graphs  list   (figure-eights, dumbbells, theta graphs)
+    5      3       1     1   (1, 0, 0)   same
+    6      5       2     2   (0, 1, 1)   same
+    7      8       4     4   (1, 1, 2)   same
+    8     13       7     7   (1, 2, 4)   same
+    9     20      10    10   (2, 3, 5)   same
+   10     31      14    14   (2, 5, 7)   same
+   11     45      19    19   (3, 7, 9)   same
+   12     65      24    24   (3, 10, 11)   same
+   13     91      30    30   (4, 13, 13)   same
+   14    125      37    37   (4, 17, 16)   same
+   15    167      44    44   (5, 21, 18)   same
+   all: 192 graphs
+   with cycles of length 4 allowed, at most 12 vertices: 126 graphs (the paper says 126)
+2. Lemma 3.2: orbits of rotation systems under reversal and automorphisms
+    26 figure-eights: [6] rotation systems, [2] orbits, up to 8 automorphisms; the two rotation systems of the list meet every orbit
+    80 dumbbells: [4] rotation systems, [1] orbits, up to 8 automorphisms; the two rotation systems of the list meet every orbit
+    86 theta graphs: [4] rotation systems, [2] orbits, up to 12 automorphisms; the two rotation systems of the list meet every orbit
+3. The cases as defined in Lean (lean/formula/ThrackleFormula/Graphs.lean)
+   384 cases in Lean, 384 in thrackle/graphs.py: identical
+[24 s]
+RESULT: the list of cases is complete, without repetitions, and the same in both programs
+# exit status 0

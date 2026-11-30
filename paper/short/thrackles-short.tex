@@ -1,0 +1,286 @@
+% Three-page version of "Conway's thrackle conjecture: an upper bound of 5n/4".
+% Compiled directly with pdflatex into exactly 3 A4 pages (2 pages text + 1 page figures).
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,top=13mm,bottom=12.5mm,left=17mm,right=17mm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{4mm}
+\setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{0.96}\selectfont
+
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcommand{\secHeading}[1]{\par\vspace{1.4mm}\noindent{\bfseries\normalsize #1}\par\vspace{0.4mm}\noindent\ignorespaces}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Conway's thrackle conjecture: an upper bound of $5n/4$\par}
+\vspace{1.0mm}
+{\small Ivan Filkovi\'c (\href{https://trivial.si}{trivial.si})\par}
+{\footnotesize three-page version, draft of 30 November 2026\par}
+\end{center}
+\vspace{0.4mm}
+
+{\small\noindent\textbf{Abstract.}
+A thrackle is a drawing of a graph in the plane in which every two edges meet exactly once,
+either at a common endpoint or at a proper crossing. Conway conjectured that a thrackleable
+graph has at most as many edges as vertices. We prove, with computer assistance, that this
+holds up to $16$ vertices (extending the previous threshold of $12$): a SAT solver refutes all
+$488$ rotation-system cases ($244$ minimal graphs) under two local conditions forced by the
+Jordan curve theorem, with LRAT proofs checked compiled by Lean's standard-library checker
+against formulas from a Lean encoder (archived proofs through $n=15$, and streamed step by
+step via \texttt{streamcheck} at $n=16$; soundness of the encoder and both checkers is proved
+in Lean's kernel). An elementary $H_1(S^2;\mathbb{F}_2)=0$ parity lemma independently rules
+out $250$ of the $488$ cases ($50$ of $104$ at $n=16$) without computation. Face-only
+discharging then yields $m\le\lfloor 5(n-1)/4\rfloor$ for $n\ge5$ (and
+$m\le\lfloor 5(n-2)/4\rfloor$ if bipartite with $n\ge10$), improving $4/3$, and a stretched
+decagonal honeycomb proves that $5/4$ is best possible from the $16$-vertex threshold alone.\par}
+
+\secHeading{1. Results}
+A \emph{drawing} of a finite simple graph represents the vertices by distinct points of the
+plane and the edges by simple arcs between their ends that avoid all other vertices. It is a
+\emph{thrackle} if any two edges have exactly one point in common: a common end, or a point at
+which they cross; touching is not allowed (Figure~1). A graph with such a drawing is
+\emph{thrackleable}. Conway's conjecture says that a thrackleable graph with $n$ vertices and
+$m$ edges has $m\le n$. After $m\le 2n-3$ ($n\ge2$)~\cite{LPS97} and
+$m\le 3(n-1)/2$~\cite{CN00}, discharging and computer-assisted refinements
+\cite{FP11,GX17,FP19,Xu21,Toth26,Scoppetto26} lowered the constant from $1.428$ to $1.385$. In
+2026 Simon~\cite{Simon26} (using Pammer's verification~\cite{Pammer14} up to $12$ vertices,
+optimal for $4/3$ in that framework) and, independently, Tomar~\cite{Tomar26} (excluding $23$
+targeted graphs on $\le12$ vertices, with a Lean~4 proof) proved
+$m\le\lfloor 4(n-1)/3\rfloor$ for $n\ge4$.
+
+\vspace{0.7mm}\noindent\textbf{Theorem 1} (computer-assisted).
+\emph{A graph with at most $16$ vertices and more edges than vertices is not thrackleable.}
+
+\vspace{0.4mm}\noindent\textbf{Theorem 2} (computer-assisted).
+\emph{Every thrackleable graph with $n\ge5$ vertices has
+$m\le\lfloor 5(n-1)/4\rfloor$ edges (and $m\le\lfloor 5(n-2)/4\rfloor$ if bipartite with
+$n\ge10$).}
+
+\vspace{0.7mm}\noindent
+Theorem~2 follows from Theorem~1 by a short face-only discharging argument (Section~4), and
+its constant $5/4=1.25$ is exact for Theorem~1 plus surface embeddings (Figure~5). Theorem~1
+follows from Proposition~3 (proved in the full version) and a certified computation
+(Section~3), where soundness of the formula generator and of both the whole-file and streaming
+LRAT checkers is proved in Lean's kernel and checking runs compiled. It covers all graphs up
+to $16$ vertices; \cite{Pammer14} is not used.
+
+\secHeading{2. Two conditions on the crossing pattern}
+Drawings are on the sphere, polygonal and in general position (transversal crossings in segment
+interiors, no three edges at one crossing); this is no restriction. Orient the sphere and
+direct every edge. Edges without a common end are \emph{independent}; in a thrackle they cross
+once. The \emph{crossing pattern} of a thrackle consists of: for independent edges $e,f$ the
+sign $\sgn(e,f)=-\sgn(f,e)$, which is $+1$ if $e$ crosses $f$ from the left of $f$ to its
+right and $-1$ otherwise (Figure~2); for every edge $e$ the linear order $<_e$ in which $e$,
+run in its direction, meets the edges it crosses; and at every vertex the counterclockwise order
+of the edges, the \emph{rotation}. An \emph{abstract pattern} is any choice of such signs,
+orders and rotations.
+
+\begin{itemize}[leftmargin=7.2mm,labelsep=1.6mm,topsep=0.8mm,itemsep=0.6mm,parsep=0pt]
+\item[(T)] \emph{Triangles.} Let $e_1,e_2$ be different edges with a common end $u$ and $r$ an
+  edge independent of both. In a thrackle, the pieces of $e_1,e_2$ between $u$ and $r$ and the
+  piece of $r$ between $e_1$ and $e_2$ form a simple closed curve $\Gamma$ (Figure~1). It has
+  two sides, and another edge changes sides exactly where it crosses $\Gamma$. The orders tell
+  which crossings lie on $\Gamma$: an edge $e$ meets $r$ on $\Gamma$ iff it crosses $r$ between
+  $e_1$ and $e_2$ in $<_r$, and meets $e_i$ on $\Gamma$ iff it crosses $e_i$ between $u$ and
+  $r$. \textbf{Condition:} the vertices other than $u$ and the crossings of two independent
+  edges other than $e_1,e_2,r$ can be $2$-coloured so that two of these points on one such edge
+  agree in colour iff the edge crosses $\Gamma$ an even number of times between them (linear
+  equations over $\mathbb{F}_2$).
+\item[(K)] \emph{Cuts.} Let $r$ be an edge from $x$ to $y$. Cutting the sphere along $r$
+  leaves a disc $D$ whose boundary, traversed with $D$ on the left, consists of the left side
+  of $r$ from $x$ to $y$, an arc around $y$, the right side from $y$ to $x$, and an arc
+  around $x$ (Figure~2). An edge $e$ independent of $r$ splits into two \emph{legs}; the tail
+  leg arrives on the left side of $r$ if $\sgn(e,r)=+1$, else on the right, the other opposite.
+  An edge ending at $x$ or $y$ is one leg; these arrive around that vertex in clockwise order
+  after $r$. With $<_r$ this fixes the cyclic order of arrival points on $\partial D$. Hence
+  for every vertex $z\notin\{x,y\}$: \textbf{(K1)} along $\partial D$ the legs at $z$ arrive
+  in the order of the rotation at $z$; \textbf{(K2)} if $A$ is the chord formed by two legs
+  at $z$, directed from $P_1$ through $z$ to $P_2$, and $B$ such a chord at $w\notin\{x,y,z\}$,
+  from $Q_1$ to $Q_2$, then
+  $\sum\varepsilon\,\sgn(e,f)=[Q_1\in(P_1,P_2)]-[Q_2\in(P_1,P_2)]$, summed over independent
+  edges $e$ of $A$, $f$ of $B$ meeting on these legs ($f$ meets an adjacent-to-$r$ leg always,
+  a tail leg iff $f<_e r$, a head leg iff $r<_e f$), where $\varepsilon=+1$ if $A,B$ run along
+  $e,f$ both in or both against their directions, else $-1$.
+\end{itemize}
+
+\vspace{0.6mm}\noindent\textbf{Proposition 3.}
+\emph{The crossing pattern of every thrackle satisfies \textup{(T)} for every such triple
+$e_1,e_2,r$ and \textup{(K)} for every edge $r$.}
+
+\vspace{0.5mm}\noindent
+The proof (full version) follows the reasons above. Only this implication is used; whether a
+pattern comes from a drawing never matters. (T) is also proved in a separate Mathlib-based
+Lean development (for polygonal drawings, on top of~\cite{Begue}), not formally linked to the
+standalone formula proof; (K) has no full formal proof from drawings.
+
+\secHeading{3. The finite verification}
+A graph with $m>n$ contains a subgraph of one of the three shapes of Figure~3, and a
+thrackleable graph has no $4$-cycle~\cite{LPS97}. So Theorem~1 says: none of the $244$
+such $C_4$-free graphs on $5$--$16$ vertices ($31$ figure-eights, $106$ dumbbells, $107$ theta
+graphs) is thrackleable. Up to reflection and automorphisms, figure-eights and theta graphs
+have two rotation orbits and dumbbells one; treating two uniformly yields $488$ cases ($384$
+for $n\le15$, $104$ for $n=16$). An elementary mod-$2$ parity lemma (full version)
+independently excludes $250/488$ cases ($50/104$ at $n=16$: $5$ wedges, $24$ odd--odd
+dumbbell cases, $21$ thetas) without computation, leaving $40$ distinct $n=16$ cases up to
+dumbbell symmetry, though all $488$ were refuted uniformly.
+
+\vspace{0.6mm}\noindent\textbf{Claim 4} (computer-assisted; see below).
+\emph{In none of these $488$ cases is there an abstract pattern with the given rotations that
+satisfies \textup{(T)} and \textup{(K)} throughout.}
+
+\vspace{0.5mm}\noindent
+At $n=16$ a pattern uses $1562$--$1586$ unknowns; with colours and Tseitin auxiliaries,
+formulas reach $436\,389$ variables and $1\,449\,946$ clauses. CaDiCaL~1.9.5~\cite{BiereCadical}
+refutes all $488$ formulas. For $n\le15$ ($384$ cases; $32$ core-h for $n\le14$ and $131$
+recorded core-h at $n=15$; $46$~GB archived), DRAT certificates are checked by~\cite{DRATtrim}
+into LRAT~\cite{LRAT} and accepted by Lean's checker directly against \texttt{formulaOf}
+(\texttt{no\_pattern\_of\_lrat}). At $n=16$ ($104$ cases; $383.7$ core-h in $36.9$~h wall time;
+streamed proofs $524$~GiB, $1.33$B added clauses, max $18.4$~GiB), CaDiCaL emits LRAT over a
+$1$~MiB pipe into \texttt{streamcheck} (\texttt{Stream.lean}, $121$ lines, soundness
+\texttt{no\_pattern\_of\_steps}), keeping peak RAM at $0.6$--$2.2$~GB. All $104$ cases
+returned \texttt{VERIFIED(steps)}, with formula/proof SHA-256 digests archived, $8$ short
+cases reproduced with identical digests, and corrupted/mismatched proofs rejected.
+
+\emph{What has to be trusted:} (1)~the paper proofs of Proposition~3 and the reduction to the
+$244$ graphs and $488$ cases (with $C_4$ exclusion~\cite{LPS97}); (2)~the $\sim325$-line Lean
+statement of (T), (K) and the cases, plus \texttt{Edges.lean}, \texttt{Stream.lean} ($121$
+lines) and theorem statements (\texttt{formulaOf\_noZero} is proved in Lean; the $249$-line
+\texttt{StreamCheck.lean} sits outside the TCB); and (3)~Lean's kernel (standard axioms only),
+compiler/runtime, and log completeness. Unlike $n\le15$ (which alone yields
+$m\le\lfloor(19n-20)/15\rfloor$ from archived dual-checked proofs), the $524$~GiB of $n=16$
+proofs were not kept and were checked once by \texttt{streamcheck}. An independent enumeration
+and Lean's \texttt{speccheck} verified all $488$ cases through $n=16$, and extensive tests through $n=14$ validated the byte-identical encoder
+against drawing counts ($2,16,184,5088$ for $C_5$--$C_8$), $3170$ random thrackles, a second
+encoder, and direct evaluation of (T) and (K) on all $296$ formulas.
+
+\secHeading{4. From Theorem 1 to Theorem 2}
+We follow Simon~\cite{Simon26}, using only this consequence of Theorem~1: \textbf{(H)} every
+connected subgraph with at most $16$ vertices of a thrackleable graph has at most one cycle.
+Deleting degree-$1$ vertices and summing over components reduces Theorem~2 (since
+$n\le(5n-b)/4\iff n\ge b$, with $b=5$ in general and $b=10$ if bipartite) to proving
+$m\le\frac{5}{4}(n-\chi)$ for a connected thrackleable graph $G$ of minimum degree at least $2$
+that is not a cycle, where $\chi=2$ if $G$ is bipartite and $\chi=1$ otherwise. Then $G$ embeds
+cellularly in the sphere~\cite{LPS97} or projective plane~\cite{CN09} with $f$ faces of even
+length $\ge6$, $n-m+f=\chi$, and total face length $2m$. By (H), every face of length $\le16$
+is bounded by a simple cycle (different faces giving different cycles); two cycles with $s\ge1$
+common vertices satisfy $|C|+|C'|\ge17+s$, and two disjoint cycles joined by an $\ell$-edge
+walk satisfy $|C|+|C'|\ge18-\ell$. Thus: a hexagon shares no vertex with a hexagon, octagon or
+decagon, has walk distance $\ge6$ to another hexagon and $\ge4$ to an octagon, and shares $0$
+sides with a $12$-gon, $\le2$ with a $14$-gon and $\le4$ with a $16$-gon; two octagons share no
+vertex and have walk distance $\ge2$; an octagon shares $0$ sides with a decagon and $\le2$
+with a $12$-gon.
+
+Give each face its length as charge; faces of length $\ge14$ pass $\frac{2}{3}$ across each
+hexagon side, and faces of length $\ge12$ pass $\frac{1}{4}$ across each octagon side
+(Figure~4). Every face then has final charge at least $10$:
+hexagons reach $6+6\cdot\frac{2}{3}=10$;
+octagons reach $8+8\cdot\frac{1}{4}=10$;
+decagons neither give nor receive ($10$);
+a $12$-gon has $h=0$ and shares sides with either $\le1$ octagon ($o\le2$) or $k\ge2$ distinct
+octagons separated by $\ge2$ non-octagon sides ($o\le\min(2k,12-2k)\le6$), losing
+$\le\frac{6}{4}<2$;
+a $14$-gon has $h\le2$, losing $\le\frac{14}{4}<4$ if $h=0$, $\le\frac{4}{3}$ if $o=0$, and
+otherwise $h+o\le14-2\cdot4=6$ (two $\ge4$-edge hexagon--octagon gaps) so loss
+$\le\frac{2}{3}h+\frac{1}{4}(6-h)\le\frac{7}{3}<4$;
+a $16$-gon has $h\le4$, losing $\le\frac{2}{3}h+\frac{1}{4}(16-h)\le\frac{17}{3}<6$;
+and a face of length $d\ge18$ has $h\le6$ (one hexagon) or $h\le d-12$ ($\ge2$ hexagons),
+losing at most $\frac{d}{4}+\frac{5}{12}h\le d-10$ since $5h\le 9d-120$ holds in both cases.
+Thus $2m\ge10f=10(m-n+\chi)$, giving $m\le\frac{5}{4}(n-\chi)$.
+
+This constant is best possible for (H): subdividing two of the three parallel edge directions
+of the regular hexagonal lattice into paths of length~$2$ (Figure~5) yields a bipartite plane
+graph of decagons with $m/n=5/4$ whose only cycles of length $\le14$ are decagonal face
+boundaries, so every connected subgraph with two cycles has at least $17$ vertices (proved
+analytically in the full version).
+
+\vspace{1.0mm}\noindent{\footnotesize\textbf{Full version, code, data and acknowledgements.}
+Full version, Lean sources, logs and SHA-256 digests through $n=16$:
+\url{https://github.com/trivial-si/ctc} (archived $n\le15$ certificates, $46$~GB:
+\todo{archive DOI}). The author thanks the AI systems Astra (OpenAI), Fable (Anthropic) and
+Neon (Google) for extensive assistance with exploration, encoder/checker engineering, Lean~4
+formalisation, discharging proofs and manuscript drafting; the author takes full responsibility
+for the paper.\par}
+
+\vspace{1.0mm}\noindent{\bfseries\normalsize References}\par\vspace{-1.8mm}
+{\scriptsize
+\begin{multicols}{2}
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{16}
+\setlength{\itemsep}{0.3pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\bibitem{Begue} \'A. Begu\'e, \emph{schoenflies-lean} (Lean 4: Jordan--Sch\"onflies theorem), github.com/alonamaloh/schoenflies-lean, 2026.
+\bibitem{BiereCadical} A. Biere et al., CaDiCaL, Kissat, Paracooba, Plingeling and Treengeling entering the SAT Competition 2020, 51--53.
+\bibitem{CN00} G. Cairns, Y. Nikolayevsky, Bounds for generalized thrackles, Discrete Comput. Geom. 23 (2000), 191--206.
+\bibitem{CN09} G. Cairns, Y. Nikolayevsky, Generalized thrackle drawings of non-bipartite graphs, Discrete Comput. Geom. 41 (2009), 119--134.
+\bibitem{LRAT} L. Cruz-Filipe et al., Efficient certified RAT verification, CADE 26, LNCS 10395 (2017), 220--236.
+\bibitem{FP11} R. Fulek, J. Pach, A computational approach to Conway's thrackle conjecture, Comput. Geom. 44 (2011), 345--355.
+\bibitem{FP19} R. Fulek, J. Pach, Thrackles: An improved upper bound, Discrete Appl. Math. 259 (2019), 226--231.
+\bibitem{GX17} L. Goddyn, Y. Xu, On the bounds of Conway's thrackles, Discrete Comput. Geom. 58 (2017), 410--416.
+\bibitem{LPS97} L. Lov\'asz, J. Pach, M. Szegedy, On Conway's thrackle conjecture, Discrete Comput. Geom. 18 (1997), 369--376.
+\bibitem{Pammer14} J. Pammer, Rotation systems and good drawings, Master's thesis, TU Graz, 2014.
+\bibitem{Scoppetto26} T. Scoppetto, Another brick in the wall, arXiv:2610.17508, 2026.
+\bibitem{Simon26} D. G. Simon, Conway's thrackle conjecture: a new upper bound of $4n/3$, arXiv:2610.31589, 2026.
+\bibitem{Tomar26} T. S. Tomar, A thrackle on $n$ vertices has fewer than $4n/3$ edges, Zenodo, 2026.
+\bibitem{Toth26} M. T\'oth, Thrackle drawings of graphs, Bachelor's thesis, Charles University, Prague, 2026.
+\bibitem{DRATtrim} N. Wetzler, M. Heule, W. Hunt, DRAT-trim, SAT 2014, LNCS 8561, 422--429.
+\bibitem{Xu21} Y. Xu, A new upper bound for Conway's thrackles, Appl. Math. Comput. 389 (2021), 125573.
+\end{thebibliography}
+\end{multicols}}
+
+\newpage
+% ================================================ Page 3: the five drawings
+\noindent
+\begin{minipage}[t]{0.43\textwidth}
+  \vspace{0pt}
+  \centering\includegraphics[width=\textwidth]{fig1}
+  \par\vspace{1.5mm}{\footnotesize\raggedright\textbf{Figure 1.} A thrackle of the $6$-cycle
+  $v_1v_2\dots v_5u$ (nine crossings marked, two by open circles). Condition (T) for
+  $e_1=uv_1$, $e_2=uv_5$, $r=v_2v_3$: the thick sides bound the shaded triangle; $e=v_4v_5$
+  crosses twice and lies inside between them.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}
+  \vspace{0pt}
+  \centering\includegraphics[width=\textwidth]{fig2}
+  \par\vspace{1.5mm}{\footnotesize\raggedright\textbf{Figure 2.} Condition (K). Cutting along
+  $r$ from $x$ to $y$ leaves a disc $D$. Crossing edges split into two legs (second dotted);
+  $e_2$ ends at $y$. Paths $A$ (from $P_1$ through $z$ to $P_2$) and $B$ (from $Q_1$ through
+  $w$ to $Q_2$) cross once with right-hand side $-1$. Bottom left: crossing sign.\par}
+\end{minipage}
+
+\vspace{7mm}
+\begin{center}
+  \includegraphics[width=0.72\textwidth]{fig3}
+  \par\vspace{1.5mm}{\footnotesize\textbf{Figure 3.} A graph with more edges than vertices
+  has a subgraph of one of these three shapes: a figure-eight, a dumbbell, or a theta graph.\par}
+\end{center}
+
+\vspace{7mm}
+\noindent
+\begin{minipage}[t]{0.56\textwidth}
+  \vspace{0pt}
+  \centering\includegraphics[width=\textwidth]{fig4}
+  \par\vspace{1.5mm}{\footnotesize\raggedright\textbf{Figure 4.} Charge transfers in
+  Section~4: hexagons receive $2/3$ from faces of length $\ge14$, octagons receive $1/4$
+  from faces of length $\ge12$, and decagons neither give nor receive.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+  \vspace{0pt}
+  \centering\includegraphics[width=\textwidth]{fig5}
+  \par\vspace{1.5mm}{\footnotesize\raggedright\textbf{Figure 5.} Stretched decagonal honeycomb:
+  each cell has $6$ solid degree-$3$ and $4$ open degree-$2$ vertices (a $10$-cycle). A
+  fundamental period (dashed) has $1$ decagon, $4$ vertices and $5$ edges ($m/n=5/4$), and
+  every two-cycle connected subgraph has at least $17$ vertices.\par}
+\end{minipage}
+
+\end{document}

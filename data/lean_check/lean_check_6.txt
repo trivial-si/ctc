@@ -1,0 +1,6 @@
+N=6: 4 formulas (0 already verified, 4 to do); the formula is made by the Lean program, the proof comes from the stored certificate; an answer counts when it is VERIFIED(formulaOf)
+dumbbell_3_3_1_rot1          VERIFIED(formulaOf)  cnf 1a902343935ad2ef proof a03da4a16bbe2ce8  [replay 0s, lean+wait 0s, proof 0 MB, lrat 0 MB]
+theta_1_2_4_rot1             VERIFIED(formulaOf)  cnf 59c555fd33b66193 proof 650ee32266745f31  [replay 0s, lean+wait 0s, proof 0 MB, lrat 0 MB]
+theta_1_2_4_rot0             VERIFIED(formulaOf)  cnf 9a617440df44ef55 proof d4d3034ac2d57af4  [replay 0s, lean+wait 2s, proof 0 MB, lrat 0 MB]
+dumbbell_3_3_1_rot0          VERIFIED(formulaOf)  cnf c4b728f4c66eea4a proof 4efb8d36162712de  [replay 0s, lean+wait 2s, proof 0 MB, lrat 0 MB]
+N=6: 4 formulas, without a verified proof: 0

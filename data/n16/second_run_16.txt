@@ -1,0 +1,13 @@
+Eight cases of the run for 16 vertices solved a second time (28 November 2026, 19:45, on the same
+machine, while twelve other cases were being solved): CaDiCaL 1.9.5 of PySAT through solve_lrat.py,
+the proof written to a file, its SHA-256 digest compared with the one in stream_16.sha256.
+
+dumbbell_3_3_11_rot0     solver exit code 20, proof 48572803 bytes, SHA-256 4868bf72a63baa94: the same as in the run  [29s]
+dumbbell_3_3_11_rot1     solver exit code 20, proof 51042569 bytes, SHA-256 038f49476090ecce: the same as in the run  [27s]
+dumbbell_3_5_9_rot1      solver exit code 20, proof 51356944 bytes, SHA-256 215853c141bc6d40: the same as in the run  [32s]
+dumbbell_3_7_7_rot0      solver exit code 20, proof 59494452 bytes, SHA-256 8666ef1b137f87c7: the same as in the run  [51s]
+dumbbell_3_7_7_rot1      solver exit code 20, proof 48942555 bytes, SHA-256 20760992d73b600f: the same as in the run  [29s]
+dumbbell_3_9_5_rot0      solver exit code 20, proof 54894692 bytes, SHA-256 f05c844c902e9186: the same as in the run  [36s]
+dumbbell_3_9_5_rot1      solver exit code 20, proof 47939059 bytes, SHA-256 612e6148bb4b7213: the same as in the run  [24s]
+dumbbell_3_11_3_rot1     solver exit code 20, proof 49560514 bytes, SHA-256 e9f68d9a5c47354a: the same as in the run  [29s]
+8 cases solved a second time, proofs that differ from those of the run: 0

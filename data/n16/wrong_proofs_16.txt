@@ -1,0 +1,23 @@
+A test of the test: streamcheck is given proofs that are wrong (tests/stream_wrong_proofs.py, 28 November 2026).
+
+$ SOLVER=cadical195 python3 tests/stream_wrong_proofs.py out 16 dumbbell_3_3_11_rot0 dumbbell_3_5_9_rot0 work
+N=16, case dumbbell_3_3_11_rot0, proof of 48572803 bytes (cadical195 of PySAT, formula through the programming interface)
+  as it must be  the proof, for dumbbell_3_3_11_rot0: accepted
+  as it must be  the proof, for dumbbell_3_3_11_rot1: rejected (step 37980 was rejected)
+  as it must be  the proof, for dumbbell_3_5_9_rot0: rejected (step 37980 was rejected)
+  as it must be  the first half of the proof, for dumbbell_3_3_11_rot0: rejected (uncaught exception: the proof cannot be read near byte 24286398: unexpected end of input)
+  as it must be  the proof without its last step, for dumbbell_3_3_11_rot0: rejected (the proof ends before the empty clause is derived)
+  as it must be  one hint removed from the step at byte 24286424, for dumbbell_3_3_11_rot0: rejected (step 2302428 was rejected)
+  as it must be  one literal negated in the clause of the step at byte 24286424, for dumbbell_3_3_11_rot0: rejected (step 2302428 was rejected)
+7 questions, answers that are not as they must be: 0
+
+$ SOLVER=cli python3 tests/stream_wrong_proofs.py out 16 dumbbell_3_3_11_rot0 dumbbell_3_5_9_rot0 work
+N=16, case dumbbell_3_3_11_rot0, proof of 48577242 bytes (CaDiCaL 2.1.2, formula from the file)
+  as it must be  the proof, for dumbbell_3_3_11_rot0: accepted
+  as it must be  the proof, for dumbbell_3_3_11_rot1: rejected (step 1449791 was rejected)
+  as it must be  the proof, for dumbbell_3_5_9_rot0: rejected (step 1449791 was rejected)
+  as it must be  the first half of the proof, for dumbbell_3_3_11_rot0: rejected (uncaught exception: the proof cannot be read near byte 24288609: unexpected end of input)
+  as it must be  the proof without its last step, for dumbbell_3_3_11_rot0: rejected (the proof ends before the empty clause is derived)
+  as it must be  one hint removed from the step at byte 24288635, for dumbbell_3_3_11_rot0: rejected (step 2302362 was rejected)
+  as it must be  one literal negated in the clause of the step at byte 24288635, for dumbbell_3_3_11_rot0: rejected (step 2302362 was rejected)
+7 questions, answers that are not as they must be: 0

@@ -1,0 +1,48 @@
+exhaustive comparison (every abstract pattern)
+  5-cycle: 1,024 abstract patterns (32 systems of orders, 32 satisfy (T)); printed conditions accept 2, formula has 2 solutions: SAME SET  [0s]
+  two triangles with a common vertex, rotation 0: 1,152 abstract patterns (36 systems of orders, 36 satisfy (T)); printed conditions accept 0, formula has 0 solutions: SAME SET  [0s]
+  two triangles with a common vertex, rotation 1: 1,152 abstract patterns (36 systems of orders, 36 satisfy (T)); printed conditions accept 0, formula has 0 solutions: SAME SET  [0s]
+  two triangles with a common vertex, rotation 2: 1,152 abstract patterns (36 systems of orders, 36 satisfy (T)); printed conditions accept 0, formula has 0 solutions: SAME SET  [0s]
+  triangle with a path of 2 edges, rotation 0: 192 abstract patterns (12 systems of orders, 12 satisfy (T)); printed conditions accept 2, formula has 2 solutions: SAME SET  [0s]
+  triangle with a path of 2 edges, rotation 1: 192 abstract patterns (12 systems of orders, 12 satisfy (T)); printed conditions accept 2, formula has 2 solutions: SAME SET  [0s]
+  triangle with a path of 3 edges, rotation 0: 1,769,472 abstract patterns (6,912 systems of orders, 80 satisfy (T)); printed conditions accept 10, formula has 10 solutions: SAME SET  [1s]
+  triangle with a path of 3 edges, rotation 1: 1,769,472 abstract patterns (6,912 systems of orders, 80 satisfy (T)); printed conditions accept 10, formula has 10 solutions: SAME SET  [1s]
+  two triangles joined by an edge: skipped (too many systems of orders)
+  two triangles joined by an edge: skipped (too many systems of orders)
+  theta graph with paths of 1, 2, 4 edges: skipped (too many systems of orders)
+  theta graph with paths of 1, 2, 4 edges: skipped (too many systems of orders)
+  5-cycle with a pendant edge, rotation 0: 1,327,104 abstract patterns (5,184 systems of orders, 152 satisfy (T)); printed conditions accept 8, formula has 8 solutions: SAME SET  [1s]
+  5-cycle with a pendant edge, rotation 1: 1,327,104 abstract patterns (5,184 systems of orders, 152 satisfy (T)); printed conditions accept 8, formula has 8 solutions: SAME SET  [1s]
+  6-cycle: 23,887,872 abstract patterns (46,656 systems of orders, 1,441 satisfy (T)); printed conditions accept 16, formula has 16 solutions: SAME SET  [20s]
+random comparison (solutions of the formula, changed in one to three places)
+  5-cycle: 2 solutions of the formula all accepted; 3,000 changed patterns, 62 still solutions, verdicts equal in 3,000: AGREE  [0s]
+  two triangles with a common vertex, rotation 0: the formula has no solution, nothing to change
+  two triangles with a common vertex, rotation 1: the formula has no solution, nothing to change
+  two triangles with a common vertex, rotation 2: the formula has no solution, nothing to change
+  triangle with a path of 2 edges, rotation 0: 2 solutions of the formula all accepted; 3,000 changed patterns, 122 still solutions, verdicts equal in 3,000: AGREE  [0s]
+  triangle with a path of 2 edges, rotation 1: 2 solutions of the formula all accepted; 3,000 changed patterns, 132 still solutions, verdicts equal in 3,000: AGREE  [0s]
+  triangle with a path of 3 edges, rotation 0: 10 solutions of the formula all accepted; 3,000 changed patterns, 55 still solutions, verdicts equal in 3,000: AGREE  [1s]
+  triangle with a path of 3 edges, rotation 1: 10 solutions of the formula all accepted; 3,000 changed patterns, 50 still solutions, verdicts equal in 3,000: AGREE  [1s]
+  two triangles joined by an edge, rotation 0: the formula has no solution, nothing to change
+  two triangles joined by an edge, rotation 1: the formula has no solution, nothing to change
+  theta graph with paths of 1, 2, 4 edges, rotation 0: the formula has no solution, nothing to change
+  theta graph with paths of 1, 2, 4 edges, rotation 1: the formula has no solution, nothing to change
+  5-cycle with a pendant edge, rotation 0: 8 solutions of the formula all accepted; 3,000 changed patterns, 44 still solutions, verdicts equal in 3,000: AGREE  [1s]
+  5-cycle with a pendant edge, rotation 1: 8 solutions of the formula all accepted; 3,000 changed patterns, 45 still solutions, verdicts equal in 3,000: AGREE  [1s]
+  6-cycle: 16 solutions of the formula all accepted; 3,000 changed patterns, 28 still solutions, verdicts equal in 3,000: AGREE  [1s]
+  7-cycle: 184 solutions of the formula all accepted; 3,000 changed patterns, 23 still solutions, verdicts equal in 3,000: AGREE  [2s]
+  8-cycle: 400 solutions of the formula all accepted; 3,000 changed patterns, 16 still solutions, verdicts equal in 3,000: AGREE  [7s]
+  6-cycle with a path of 2 edges, rotation 0: 400 solutions of the formula all accepted; 3,000 changed patterns, 14 still solutions, verdicts equal in 3,000: AGREE  [6s]
+  6-cycle with a path of 2 edges, rotation 1: 400 solutions of the formula all accepted; 3,000 changed patterns, 15 still solutions, verdicts equal in 3,000: AGREE  [5s]
+  5-cycle with a path of 3 edges, rotation 0: 400 solutions of the formula all accepted; 3,000 changed patterns, 17 still solutions, verdicts equal in 3,000: AGREE  [6s]
+  5-cycle with a path of 3 edges, rotation 1: 400 solutions of the formula all accepted; 3,000 changed patterns, 21 still solutions, verdicts equal in 3,000: AGREE  [5s]
+  7-cycle with a pendant edge, rotation 0: 400 solutions of the formula all accepted; 3,000 changed patterns, 15 still solutions, verdicts equal in 3,000: AGREE  [6s]
+  7-cycle with a pendant edge, rotation 1: 400 solutions of the formula all accepted; 3,000 changed patterns, 21 still solutions, verdicts equal in 3,000: AGREE  [6s]
+  5-cycle with paths of 3 and 1 edges at one vertex, rotation 0: 400 solutions of the formula all accepted; 3,000 changed patterns, 14 still solutions, verdicts equal in 3,000: AGREE  [14s]
+  5-cycle with paths of 3 and 1 edges at one vertex, rotation 1: 400 solutions of the formula all accepted; 3,000 changed patterns, 11 still solutions, verdicts equal in 3,000: AGREE  [15s]
+  5-cycle with paths of 3 and 1 edges at one vertex, rotation 2: 400 solutions of the formula all accepted; 3,000 changed patterns, 11 still solutions, verdicts equal in 3,000: AGREE  [13s]
+  5-cycle and 6-cycle joined by an edge, one edge of the 6-cycle deleted, rotation 0: 400 solutions of the formula all accepted; 3,000 changed patterns, 8 still solutions, verdicts equal in 3,000: AGREE  [39s]
+  5-cycle and 6-cycle joined by an edge, one edge of the 6-cycle deleted, rotation 1: 400 solutions of the formula all accepted; 3,000 changed patterns, 6 still solutions, verdicts equal in 3,000: AGREE  [34s]
+  theta graph with paths of 2, 3, 4 edges, one edge of the longest path deleted, rotation 0: 400 solutions of the formula all accepted; 3,000 changed patterns, 14 still solutions, verdicts equal in 3,000: AGREE  [5s]
+  theta graph with paths of 2, 3, 4 edges, one edge of the longest path deleted, rotation 1: 400 solutions of the formula all accepted; 3,000 changed patterns, 26 still solutions, verdicts equal in 3,000: AGREE  [5s]
+RESULT: the printed conditions and the formula agree in every test

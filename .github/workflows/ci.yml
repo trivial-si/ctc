@@ -1,0 +1,70 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python test dependency (networkx)
+        run: pip install networkx
+
+      - name: Build Lean formalization (lean/formula)
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean/formula
+          auto-config: "false"
+          build: "true"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "false"
+
+      - name: Build Lean whole-file LRAT checker (lean/lratcheck)
+        run: cd lean/lratcheck && lake build
+
+      - name: Check Lean kernel axioms (standard axioms only, no sorry/native_decide)
+        run: |
+          (cd lean/formula && lake env lean ThrackleFormula/Theorem.lean 2>&1) | tee theorem_axioms.log
+          (cd lean/formula && lake env lean ThrackleFormula/Stream.lean 2>&1) | tee stream_axioms.log
+          grep -q "'Thrackle.formula_sat' depends on axioms: \[propext, Classical.choice, Quot.sound\]" theorem_axioms.log
+          grep -q "'Thrackle.formulaOf_noZero' depends on axioms: \[propext, Classical.choice, Quot.sound\]" theorem_axioms.log
+          grep -q "'Thrackle.no_pattern_of_lrat' depends on axioms: \[propext, Classical.choice, Quot.sound\]" theorem_axioms.log
+          grep -q "'Thrackle.no_pattern_of_steps' depends on axioms: \[propext, Classical.choice, Quot.sound\]" stream_axioms.log
+
+      - name: Verify all 488 Lean graph instances (N = 5..16)
+        run: |
+          OUT=$(lean/formula/.lake/build/bin/speccheck instances)
+          echo "$OUT"
+          echo "$OUT" | grep -q "^INSTANCES 488 with a problem 0$"
+
+      - name: Verify graph enumeration, parity lemma, sharpness, and n=16 logs
+        run: |
+          python3 tests/graphs_check.py --max 16
+          python3 tests/parity_check_16.py
+          python3 tests/sharpness_check_16.py
+          python3 stream_summary.py 16 \
+            data/n16/machine1/stream_16.txt \
+            data/n16/machine1/copies_16.txt \
+            data/n16/machine2/stream_16.txt
+
+      - name: Verify formula SHA-256 digests and live streaming SAT + Lean check (n = 5..9)
+        run: |
+          python3 formulas.py -j 2 5 6 7 8 9
+          lean/formula/.lake/build/bin/formula write out/ci 5 6 7 8 9
+          SOLVER=cli KEEP=0 python3 verify_stream.py out/ci 2 out/ci/run 5 6 7 8 9
+          SOLVER=cli python3 tests/stream_wrong_proofs.py out/ci 7 wedge_3_5_rot0 theta_2_3_3_rot0 out/ci/wrong

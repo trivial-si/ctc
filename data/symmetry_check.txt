@@ -1,0 +1,32 @@
+  5-cycle: 20 patterns, 5 redirections and the reflection of each: SAME
+  two triangles with a common vertex, rotation 0: 24 patterns, 6 redirections and the reflection of each: SAME
+  two triangles with a common vertex, rotation 1: 24 patterns, 6 redirections and the reflection of each: SAME
+  two triangles with a common vertex, rotation 2: 24 patterns, 6 redirections and the reflection of each: SAME
+  triangle with a path of 2 edges, rotation 0: 20 patterns, 5 redirections and the reflection of each: SAME
+  triangle with a path of 2 edges, rotation 1: 20 patterns, 5 redirections and the reflection of each: SAME
+  triangle with a path of 3 edges, rotation 0: 24 patterns, 6 redirections and the reflection of each: SAME
+  triangle with a path of 3 edges, rotation 1: 24 patterns, 6 redirections and the reflection of each: SAME
+  two triangles joined by an edge, rotation 0: 24 patterns, 7 redirections and the reflection of each: SAME
+  two triangles joined by an edge, rotation 1: 24 patterns, 7 redirections and the reflection of each: SAME
+  theta graph with paths of 1, 2, 4 edges, rotation 0: 24 patterns, 7 redirections and the reflection of each: SAME
+  theta graph with paths of 1, 2, 4 edges, rotation 1: 24 patterns, 7 redirections and the reflection of each: SAME
+  5-cycle with a pendant edge, rotation 0: 24 patterns, 6 redirections and the reflection of each: SAME
+  5-cycle with a pendant edge, rotation 1: 24 patterns, 6 redirections and the reflection of each: SAME
+  6-cycle: 24 patterns, 6 redirections and the reflection of each: SAME
+  7-cycle: 24 patterns, 7 redirections and the reflection of each: SAME
+  8-cycle: 24 patterns, 8 redirections and the reflection of each: SAME
+  6-cycle with a path of 2 edges, rotation 0: 24 patterns, 8 redirections and the reflection of each: SAME
+  6-cycle with a path of 2 edges, rotation 1: 24 patterns, 8 redirections and the reflection of each: SAME
+  5-cycle with a path of 3 edges, rotation 0: 24 patterns, 8 redirections and the reflection of each: SAME
+  5-cycle with a path of 3 edges, rotation 1: 24 patterns, 8 redirections and the reflection of each: SAME
+  7-cycle with a pendant edge, rotation 0: 24 patterns, 8 redirections and the reflection of each: SAME
+  7-cycle with a pendant edge, rotation 1: 24 patterns, 8 redirections and the reflection of each: SAME
+  5-cycle with paths of 3 and 1 edges at one vertex, rotation 0: 24 patterns, 9 redirections and the reflection of each: SAME
+  5-cycle with paths of 3 and 1 edges at one vertex, rotation 1: 24 patterns, 9 redirections and the reflection of each: SAME
+  5-cycle with paths of 3 and 1 edges at one vertex, rotation 2: 24 patterns, 9 redirections and the reflection of each: SAME
+  5-cycle and 6-cycle joined by an edge, one edge of the 6-cycle deleted, rotation 0: 24 patterns, 11 redirections and the reflection of each: SAME
+  5-cycle and 6-cycle joined by an edge, one edge of the 6-cycle deleted, rotation 1: 24 patterns, 11 redirections and the reflection of each: SAME
+  theta graph with paths of 2, 3, 4 edges, one edge of the longest path deleted, rotation 0: 24 patterns, 8 redirections and the reflection of each: SAME
+  theta graph with paths of 2, 3, 4 edges, one edge of the longest path deleted, rotation 1: 24 patterns, 8 redirections and the reflection of each: SAME
+patterns 708 (accepted by the printed conditions: 131); verdicts compared 219,456 (true 125,685, false 93,771); differences 0  [20s]
+RESULT: the verdicts never change

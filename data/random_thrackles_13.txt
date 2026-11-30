@@ -1,0 +1,143 @@
+wedge     (3, 11)      minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+wedge     (3, 11)      minus edge  1 (1, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+wedge     (3, 11)      minus edge  3 (0, 3)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+wedge     (3, 11)      minus edge  8 (7, 8)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+wedge     (5, 9)       minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+wedge     (5, 9)       minus edge  2 (2, 3)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+wedge     (5, 9)       minus edge  5 (0, 5)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+wedge     (5, 9)       minus edge  9 (8, 9)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+wedge     (6, 8)       minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+wedge     (6, 8)       minus edge  3 (3, 4)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+wedge     (6, 8)       minus edge  6 (0, 6)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+wedge     (6, 8)       minus edge 10 (9, 10)  : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+wedge     (7, 7)       minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+wedge     (7, 7)       minus edge  3 (3, 4)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+wedge     (7, 7)       minus edge  7 (0, 7)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+wedge     (7, 7)       minus edge 10 (9, 10)  : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 3, 8)    minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 3, 8)    minus edge  1 (1, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 3, 8)    minus edge 11 (10, 11) : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 3, 8)    minus edge 12 (11, 12) : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 5, 6)    minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 5, 6)    minus edge  1 (1, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 5, 6)    minus edge  9 (8, 9)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 5, 6)    minus edge 11 (10, 11) : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 6, 5)    minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 6, 5)    minus edge  1 (1, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 6, 5)    minus edge  8 (7, 8)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 6, 5)    minus edge 11 (10, 11) : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 7, 4)    minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 7, 4)    minus edge  1 (1, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 7, 4)    minus edge  7 (6, 7)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 7, 4)    minus edge 10 (9, 10)  : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 8, 3)    minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 8, 3)    minus edge  1 (1, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 8, 3)    minus edge  6 (5, 6)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 8, 3)    minus edge 10 (9, 10)  : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 9, 2)    minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 9, 2)    minus edge  1 (1, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 9, 2)    minus edge  5 (4, 5)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 9, 2)    minus edge  9 (8, 9)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 10, 1)   minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 10, 1)   minus edge  1 (1, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 10, 1)   minus edge  4 (3, 4)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (3, 10, 1)   minus edge  9 (8, 9)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (5, 5, 4)    minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (5, 5, 4)    minus edge  2 (2, 3)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (5, 5, 4)    minus edge  9 (8, 9)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (5, 5, 4)    minus edge 11 (10, 11) : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (5, 6, 3)    minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (5, 6, 3)    minus edge  2 (2, 3)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (5, 6, 3)    minus edge  8 (7, 8)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (5, 6, 3)    minus edge 11 (10, 11) : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (5, 7, 2)    minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (5, 7, 2)    minus edge  2 (2, 3)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (5, 7, 2)    minus edge  7 (6, 7)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (5, 7, 2)    minus edge 10 (9, 10)  : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (5, 8, 1)    minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (5, 8, 1)    minus edge  2 (2, 3)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (5, 8, 1)    minus edge  6 (5, 6)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (5, 8, 1)    minus edge 10 (9, 10)  : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (6, 6, 2)    minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (6, 6, 2)    minus edge  3 (3, 4)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (6, 6, 2)    minus edge  8 (7, 8)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (6, 6, 2)    minus edge 11 (10, 11) : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (6, 7, 1)    minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (6, 7, 1)    minus edge  3 (3, 4)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (6, 7, 1)    minus edge  7 (6, 7)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+dumbbell  (6, 7, 1)    minus edge 10 (9, 10)  : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (1, 2, 11)   minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed  10  ok
+theta     (1, 2, 11)   minus edge  1 (0, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (1, 2, 11)   minus edge  2 (2, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (1, 2, 11)   minus edge  3 (0, 3)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (1, 2, 11)   minus edge  8 (7, 8)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (1, 4, 9)    minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed  10  ok
+theta     (1, 4, 9)    minus edge  1 (0, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (1, 4, 9)    minus edge  3 (3, 4)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (1, 4, 9)    minus edge  5 (0, 5)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (1, 4, 9)    minus edge  9 (8, 9)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (1, 5, 8)    minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed  10  ok
+theta     (1, 5, 8)    minus edge  1 (0, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (1, 5, 8)    minus edge  3 (3, 4)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (1, 5, 8)    minus edge  6 (0, 6)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (1, 5, 8)    minus edge 10 (9, 10)  : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (1, 6, 7)    minus edge  0 (0, 1)   : thrackles  10, accepted  10, accepted with signs reversed  10  ok
+theta     (1, 6, 7)    minus edge  1 (0, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (1, 6, 7)    minus edge  4 (4, 5)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (1, 6, 7)    minus edge  7 (0, 7)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (1, 6, 7)    minus edge 10 (9, 10)  : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 3, 9)    minus edge  0 (0, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 3, 9)    minus edge  1 (2, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 3, 9)    minus edge  2 (0, 3)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 3, 9)    minus edge  3 (3, 4)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 3, 9)    minus edge  5 (0, 5)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 3, 9)    minus edge  9 (8, 9)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 4, 8)    minus edge  0 (0, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 4, 8)    minus edge  1 (2, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 4, 8)    minus edge  2 (0, 3)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 4, 8)    minus edge  4 (4, 5)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 4, 8)    minus edge  6 (0, 6)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 4, 8)    minus edge 10 (9, 10)  : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 5, 7)    minus edge  0 (0, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 5, 7)    minus edge  1 (2, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 5, 7)    minus edge  2 (0, 3)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 5, 7)    minus edge  4 (4, 5)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 5, 7)    minus edge  7 (0, 7)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 5, 7)    minus edge 10 (9, 10)  : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 6, 6)    minus edge  0 (0, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 6, 6)    minus edge  1 (2, 1)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 6, 6)    minus edge  2 (0, 3)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 6, 6)    minus edge  5 (5, 6)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 6, 6)    minus edge  8 (0, 8)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (2, 6, 6)    minus edge 11 (10, 11) : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 3, 8)    minus edge  0 (0, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 3, 8)    minus edge  1 (2, 3)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 3, 8)    minus edge  3 (0, 4)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 3, 8)    minus edge  4 (4, 5)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 3, 8)    minus edge  6 (0, 6)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 3, 8)    minus edge 10 (9, 10)  : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 4, 7)    minus edge  0 (0, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 4, 7)    minus edge  1 (2, 3)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 4, 7)    minus edge  3 (0, 4)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 4, 7)    minus edge  5 (5, 6)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 4, 7)    minus edge  7 (0, 7)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 4, 7)    minus edge 10 (9, 10)  : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 5, 6)    minus edge  0 (0, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 5, 6)    minus edge  1 (2, 3)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 5, 6)    minus edge  3 (0, 4)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 5, 6)    minus edge  5 (5, 6)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 5, 6)    minus edge  8 (0, 8)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (3, 5, 6)    minus edge 11 (10, 11) : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (4, 4, 6)    minus edge  0 (0, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (4, 4, 6)    minus edge  2 (3, 4)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (4, 4, 6)    minus edge  4 (0, 5)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (4, 4, 6)    minus edge  6 (6, 7)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (4, 4, 6)    minus edge  8 (0, 8)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (4, 4, 6)    minus edge 11 (10, 11) : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (4, 5, 5)    minus edge  0 (0, 2)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (4, 5, 5)    minus edge  2 (3, 4)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (4, 5, 5)    minus edge  4 (0, 5)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (4, 5, 5)    minus edge  6 (6, 7)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (4, 5, 5)    minus edge  9 (0, 9)   : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+theta     (4, 5, 5)    minus edge 11 (10, 11) : thrackles  10, accepted  10, accepted with signs reversed   0  ok
+N=13: 142 graphs, 1420 thrackles, rejected 0, accepted with signs reversed 40, graphs with fewer than 10 samples: 0  [1005s]

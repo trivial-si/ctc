@@ -1,0 +1,12 @@
+C4                                            expected    0  obtained    0  per rotation [0]  OK  (0.0s)
+C5                                            expected    2  obtained    2  per rotation [2]  OK  (0.0s)
+C6                                            expected   16  obtained   16  per rotation [16]  OK  (0.0s)
+C7                                            expected  184  obtained  184  per rotation [184]  OK  (0.2s)
+C3 + tail of 2                                expected    4  obtained    4  per rotation [2, 2]  OK  (0.0s)
+C3 + tail of 3                                expected   20  obtained   20  per rotation [10, 10]  OK  (0.0s)
+C5 + tail of 1                                expected   16  obtained   16  per rotation [8, 8]  OK  (0.0s)
+C5 + pendants at 0,1                          expected  202  obtained  202  per rotation [54, 47, 47, 54]  OK  (0.2s)
+C5 + pendants at 0,2                          expected  158  obtained  158  per rotation [38, 41, 41, 38]  OK  (0.2s)
+C3 + pendants at 0,1                          expected    6  obtained    6  per rotation [2, 1, 1, 2]  OK  (0.0s)
+double star (edge + 2 pendants at each end)   expected   72  obtained   72  per rotation [18, 18, 18, 18]  OK  (0.0s)
+ALL OK

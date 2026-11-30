@@ -1,0 +1,8 @@
+N=16: 104 formulas (0 already verified, 6 to do, 98 left for a later run); solver CaDiCaL 1.9.5 of PySAT 1.9.dev7 writing LRAT, checked step by step by streamcheck, which makes the formula itself; an answer counts when it is VERIFIED(steps)
+theta_1_7_9_rot1             VERIFIED(steps)      cnf 858f0a5d7c091a67 proof 6dfc43cb7ab2d11b  [solve+check 20623s, proof 9601 MB, 16969698 clauses added]
+theta_3_7_7_rot1             VERIFIED(steps)      cnf b28f7725f6d7fcfa proof 7ec486d68aeb6db5  [solve+check 22361s, proof 8581 MB, 18269368 clauses added]
+theta_4_5_8_rot0             VERIFIED(steps)      cnf 1910ea1830ead3be proof c4aba94749934bdd  [solve+check 23305s, proof 8510 MB, 20305647 clauses added]
+theta_3_5_9_rot1             VERIFIED(steps)      cnf c1b68734d484a1ae proof c98369ba431a2bb0  [solve+check 25041s, proof 10784 MB, 21398579 clauses added]
+theta_3_4_10_rot0            VERIFIED(steps)      cnf 49d66a3d82a25a92 proof 3e0e0739b4e7dbd8  [solve+check 26550s, proof 10872 MB, 26929493 clauses added]
+wedge_8_9_rot1               VERIFIED(steps)      cnf c54fbf4c491c3f46 proof f04d673615687791  [solve+check 11437s, proof 8284 MB, 15803367 clauses added]
+N=16: 104 formulas, without a verified proof here: 98 (98 of them not yet examined)

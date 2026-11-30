@@ -1,0 +1,10 @@
+N=7: 4 graphs; solver cadical195, triangle families ip; an answer counts when it is VERIFIED+LEAN
+wedge_3_5_rot0               VERIFIED+LEAN cnf dd39b7a1917b140e proof 74e19c034f6afc97  [1s]
+wedge_3_5_rot1               VERIFIED+LEAN cnf f60b79c71ef6ee05 proof 435c71fa3b12eaa6  [1s]
+theta_2_3_3_rot0             VERIFIED+LEAN cnf 969b270fff451010 proof 8588b47e6914dbae  [1s]
+theta_2_3_3_rot1             VERIFIED+LEAN cnf 5f3a2bfb604e84c5 proof 2eba5924ace56404  [1s]
+dumbbell_3_3_2_rot0          VERIFIED+LEAN cnf a02dca4055f61c31 proof 5e405f4986f9ec76  [1s]
+dumbbell_3_3_2_rot1          VERIFIED+LEAN cnf 84a0b25b2d655b83 proof 9722138140662f3f  [1s]
+theta_1_2_5_rot0             VERIFIED+LEAN cnf 21c08148635e8276 proof a5f15aca41aca671  [1s]
+theta_1_2_5_rot1             VERIFIED+LEAN cnf 7ae3d3f73e02b07b proof 27d66df36de4a0a1  [1s]
+N=7: 4 graphs, answers without a verified proof: 0

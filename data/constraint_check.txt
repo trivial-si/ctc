@@ -1,0 +1,648 @@
+(a) 296 instances of the theorem, 6 random patterns each;  (b) 317 graphs with one edge deleted, 2 thrackles each, every thrackle also changed 5 times
+statements are matched by their labels: (K1) cut edge, vertex, three edges up to cyclic rotation; (K2) cut edge and two paths (vertex, two edges), in either order of the paths and of the two edges of a path; (T) corner, its two edges in either order, third edge
+(a) n5/wedge_3_3_rot0: (K1) 48/26/0  (K2) 228/102/0  (T) 36/36/0   formula as certified   ok
+(a) n5/wedge_3_3_rot1: (K1) 48/18/0  (K2) 228/89/0  (T) 36/36/0   formula as certified   ok
+(a) n6/dumbbell_3_3_1_rot0: (K1) 48/18/0  (K2) 588/246/0  (T) 132/33/0   formula as certified   ok
+(a) n6/dumbbell_3_3_1_rot1: (K1) 48/26/0  (K2) 588/210/0  (T) 132/38/0   formula as certified   ok
+(a) n6/theta_1_2_4_rot0: (K1) 48/27/0  (K2) 588/233/0  (T) 114/31/0   formula as certified   ok
+(a) n6/theta_1_2_4_rot1: (K1) 48/27/0  (K2) 588/229/0  (T) 114/23/0   formula as certified   ok
+(a) n7/wedge_3_5_rot0: (K1) 96/42/0  (K2) 960/426/0  (T) 186/22/0   formula as certified   ok
+(a) n7/wedge_3_5_rot1: (K1) 96/50/0  (K2) 960/393/0  (T) 186/21/0   formula as certified   ok
+(a) n7/dumbbell_3_3_2_rot0: (K1) 60/33/0  (K2) 1008/417/0  (T) 228/18/0   formula as certified   ok
+(a) n7/dumbbell_3_3_2_rot1: (K1) 60/35/0  (K2) 1008/456/0  (T) 228/13/0   formula as certified   ok
+(a) n7/theta_1_2_5_rot0: (K1) 60/35/0  (K2) 1032/436/0  (T) 198/14/0   formula as certified   ok
+(a) n7/theta_1_2_5_rot1: (K1) 60/32/0  (K2) 1032/396/0  (T) 198/18/0   formula as certified   ok
+(a) n7/theta_2_3_3_rot0: (K1) 60/29/0  (K2) 1008/358/0  (T) 192/17/0   formula as certified   ok
+(a) n7/theta_2_3_3_rot1: (K1) 60/27/0  (K2) 1008/366/0  (T) 192/13/0   formula as certified   ok
+(a) n8/wedge_3_6_rot0: (K1) 120/58/0  (K2) 1560/578/0  (T) 288/4/0   formula as certified   ok
+(a) n8/wedge_3_6_rot1: (K1) 120/50/0  (K2) 1560/594/0  (T) 288/15/0   formula as certified   ok
+(a) n8/dumbbell_3_3_3_rot0: (K1) 72/36/0  (K2) 1602/602/0  (T) 324/15/0   formula as certified   ok
+(a) n8/dumbbell_3_3_3_rot1: (K1) 72/32/0  (K2) 1602/678/0  (T) 324/10/0   formula as certified   ok
+(a) n8/dumbbell_3_5_1_rot0: (K1) 72/39/0  (K2) 1626/602/0  (T) 294/8/0   formula as certified   ok
+(a) n8/dumbbell_3_5_1_rot1: (K1) 72/33/0  (K2) 1626/704/0  (T) 294/16/0   formula as certified   ok
+(a) n8/theta_1_2_6_rot0: (K1) 72/34/0  (K2) 1626/629/0  (T) 294/8/0   formula as certified   ok
+(a) n8/theta_1_2_6_rot1: (K1) 72/38/0  (K2) 1626/652/0  (T) 294/10/0   formula as certified   ok
+(a) n8/theta_1_4_4_rot0: (K1) 72/39/0  (K2) 1626/651/0  (T) 276/9/0   formula as certified   ok
+(a) n8/theta_1_4_4_rot1: (K1) 72/39/0  (K2) 1626/666/0  (T) 276/17/0   formula as certified   ok
+(a) n8/theta_2_3_4_rot0: (K1) 72/38/0  (K2) 1602/599/0  (T) 288/12/0   formula as certified   ok
+(a) n8/theta_2_3_4_rot1: (K1) 72/30/0  (K2) 1602/553/0  (T) 288/4/0   formula as certified   ok
+(a) n8/theta_3_3_3_rot0: (K1) 72/36/0  (K2) 1602/643/0  (T) 288/2/0   formula as certified   ok
+(a) n8/theta_3_3_3_rot1: (K1) 72/35/0  (K2) 1602/604/0  (T) 288/4/0   formula as certified   ok
+(a) n9/wedge_3_7_rot0: (K1) 144/70/0  (K2) 2340/993/0  (T) 402/7/0   formula as certified   ok
+(a) n9/wedge_3_7_rot1: (K1) 144/70/0  (K2) 2340/967/0  (T) 402/9/0   formula as certified   ok
+(a) n9/wedge_5_5_rot0: (K1) 144/68/0  (K2) 2340/906/0  (T) 384/7/0   formula as certified   ok
+(a) n9/wedge_5_5_rot1: (K1) 144/74/0  (K2) 2340/886/0  (T) 384/9/0   formula as certified   ok
+(a) n9/dumbbell_3_3_4_rot0: (K1) 84/42/0  (K2) 2364/917/0  (T) 432/9/0   formula as certified   ok
+(a) n9/dumbbell_3_3_4_rot1: (K1) 84/44/0  (K2) 2364/908/0  (T) 432/2/0   formula as certified   ok
+(a) n9/dumbbell_3_5_2_rot0: (K1) 84/50/0  (K2) 2364/876/0  (T) 414/3/0   formula as certified   ok
+(a) n9/dumbbell_3_5_2_rot1: (K1) 84/36/0  (K2) 2364/975/0  (T) 414/4/0   formula as certified   ok
+(a) n9/dumbbell_3_6_1_rot0: (K1) 84/50/0  (K2) 2388/926/0  (T) 402/4/0   formula as certified   ok
+(a) n9/dumbbell_3_6_1_rot1: (K1) 84/37/0  (K2) 2388/961/0  (T) 402/10/0   formula as certified   ok
+(a) n9/theta_1_2_7_rot0: (K1) 84/39/0  (K2) 2388/917/0  (T) 402/4/0   formula as certified   ok
+(a) n9/theta_1_2_7_rot1: (K1) 84/43/0  (K2) 2388/907/0  (T) 402/4/0   formula as certified   ok
+(a) n9/theta_1_4_5_rot0: (K1) 84/42/0  (K2) 2388/946/0  (T) 384/4/0   formula as certified   ok
+(a) n9/theta_1_4_5_rot1: (K1) 84/47/0  (K2) 2388/956/0  (T) 384/7/0   formula as certified   ok
+(a) n9/theta_2_3_5_rot0: (K1) 84/48/0  (K2) 2364/849/0  (T) 396/5/0   formula as certified   ok
+(a) n9/theta_2_3_5_rot1: (K1) 84/34/0  (K2) 2364/900/0  (T) 396/5/0   formula as certified   ok
+(a) n9/theta_2_4_4_rot0: (K1) 84/48/0  (K2) 2364/887/0  (T) 396/6/0   formula as certified   ok
+(a) n9/theta_2_4_4_rot1: (K1) 84/37/0  (K2) 2364/893/0  (T) 396/4/0   formula as certified   ok
+(a) n9/theta_3_3_4_rot0: (K1) 84/38/0  (K2) 2364/878/0  (T) 396/8/0   formula as certified   ok
+(a) n9/theta_3_3_4_rot1: (K1) 84/42/0  (K2) 2364/899/0  (T) 396/2/0   formula as certified   ok
+(a) n10/wedge_3_8_rot0: (K1) 168/92/0  (K2) 3318/1329/0  (T) 528/4/0   formula as certified   ok
+(a) n10/wedge_3_8_rot1: (K1) 168/84/0  (K2) 3318/1297/0  (T) 528/4/0   formula as certified   ok
+(a) n10/wedge_5_6_rot0: (K1) 168/90/0  (K2) 3318/1337/0  (T) 510/8/0   formula as certified   ok
+(a) n10/wedge_5_6_rot1: (K1) 168/78/0  (K2) 3318/1290/0  (T) 510/1/0   formula as certified   ok
+(a) n10/dumbbell_3_3_5_rot0: (K1) 96/49/0  (K2) 3312/1329/0  (T) 552/4/0   formula as certified   ok
+(a) n10/dumbbell_3_3_5_rot1: (K1) 96/45/0  (K2) 3312/1273/0  (T) 552/7/0   formula as certified   ok
+(a) n10/dumbbell_3_5_3_rot0: (K1) 96/47/0  (K2) 3312/1179/0  (T) 534/3/0   formula as certified   ok
+(a) n10/dumbbell_3_5_3_rot1: (K1) 96/59/0  (K2) 3312/1203/0  (T) 534/1/0   formula as certified   ok
+(a) n10/dumbbell_3_6_2_rot0: (K1) 96/51/0  (K2) 3312/1317/0  (T) 534/3/0   formula as certified   ok
+(a) n10/dumbbell_3_6_2_rot1: (K1) 96/49/0  (K2) 3312/1256/0  (T) 534/6/0   formula as certified   ok
+(a) n10/dumbbell_3_7_1_rot0: (K1) 96/48/0  (K2) 3336/1312/0  (T) 522/5/0   formula as certified   ok
+(a) n10/dumbbell_3_7_1_rot1: (K1) 96/56/0  (K2) 3336/1311/0  (T) 522/3/0   formula as certified   ok
+(a) n10/dumbbell_5_5_1_rot0: (K1) 96/47/0  (K2) 3336/1363/0  (T) 504/5/0   formula as certified   ok
+(a) n10/dumbbell_5_5_1_rot1: (K1) 96/50/0  (K2) 3336/1266/0  (T) 504/1/0   formula as certified   ok
+(a) n10/theta_1_2_8_rot0: (K1) 96/43/0  (K2) 3336/1220/0  (T) 522/0/0   formula as certified   ok
+(a) n10/theta_1_2_8_rot1: (K1) 96/47/0  (K2) 3336/1279/0  (T) 522/6/0   formula as certified   ok
+(a) n10/theta_1_4_6_rot0: (K1) 96/53/0  (K2) 3336/1292/0  (T) 504/2/0   formula as certified   ok
+(a) n10/theta_1_4_6_rot1: (K1) 96/50/0  (K2) 3336/1273/0  (T) 504/7/0   formula as certified   ok
+(a) n10/theta_1_5_5_rot0: (K1) 96/39/0  (K2) 3336/1173/0  (T) 504/3/0   formula as certified   ok
+(a) n10/theta_1_5_5_rot1: (K1) 96/45/0  (K2) 3336/1290/0  (T) 504/7/0   formula as certified   ok
+(a) n10/theta_2_3_6_rot0: (K1) 96/55/0  (K2) 3312/1309/0  (T) 516/6/0   formula as certified   ok
+(a) n10/theta_2_3_6_rot1: (K1) 96/48/0  (K2) 3312/1372/0  (T) 516/4/0   formula as certified   ok
+(a) n10/theta_2_4_5_rot0: (K1) 96/57/0  (K2) 3312/1282/0  (T) 516/4/0   formula as certified   ok
+(a) n10/theta_2_4_5_rot1: (K1) 96/43/0  (K2) 3312/1256/0  (T) 516/5/0   formula as certified   ok
+(a) n10/theta_3_3_5_rot0: (K1) 96/52/0  (K2) 3312/1280/0  (T) 516/3/0   formula as certified   ok
+(a) n10/theta_3_3_5_rot1: (K1) 96/51/0  (K2) 3312/1297/0  (T) 516/4/0   formula as certified   ok
+(a) n10/theta_3_4_4_rot0: (K1) 96/53/0  (K2) 3312/1330/0  (T) 516/4/0   formula as certified   ok
+(a) n10/theta_3_4_4_rot1: (K1) 96/48/0  (K2) 3312/1260/0  (T) 516/4/0   formula as certified   ok
+(a) n11/wedge_3_9_rot0: (K1) 192/102/0  (K2) 4512/1794/0  (T) 666/4/0   formula as certified   ok
+(a) n11/wedge_3_9_rot1: (K1) 192/108/0  (K2) 4512/1701/0  (T) 666/3/0   formula as certified   ok
+(a) n11/wedge_5_7_rot0: (K1) 192/98/0  (K2) 4512/1748/0  (T) 648/2/0   formula as certified   ok
+(a) n11/wedge_5_7_rot1: (K1) 192/100/0  (K2) 4512/1733/0  (T) 648/3/0   formula as certified   ok
+(a) n11/wedge_6_6_rot0: (K1) 192/92/0  (K2) 4512/1712/0  (T) 648/2/0   formula as certified   ok
+(a) n11/wedge_6_6_rot1: (K1) 192/94/0  (K2) 4512/1748/0  (T) 648/1/0   formula as certified   ok
+(a) n11/dumbbell_3_3_6_rot0: (K1) 108/59/0  (K2) 4464/1781/0  (T) 684/6/0   formula as certified   ok
+(a) n11/dumbbell_3_3_6_rot1: (K1) 108/61/0  (K2) 4464/1721/0  (T) 684/4/0   formula as certified   ok
+(a) n11/dumbbell_3_5_4_rot0: (K1) 108/55/0  (K2) 4464/1702/0  (T) 666/2/0   formula as certified   ok
+(a) n11/dumbbell_3_5_4_rot1: (K1) 108/61/0  (K2) 4464/1755/0  (T) 666/2/0   formula as certified   ok
+(a) n11/dumbbell_3_6_3_rot0: (K1) 108/63/0  (K2) 4464/1740/0  (T) 666/2/0   formula as certified   ok
+(a) n11/dumbbell_3_6_3_rot1: (K1) 108/58/0  (K2) 4464/1735/0  (T) 666/6/0   formula as certified   ok
+(a) n11/dumbbell_3_7_2_rot0: (K1) 108/57/0  (K2) 4464/1809/0  (T) 666/0/0   formula as certified   ok
+(a) n11/dumbbell_3_7_2_rot1: (K1) 108/58/0  (K2) 4464/1822/0  (T) 666/8/0   formula as certified   ok
+(a) n11/dumbbell_3_8_1_rot0: (K1) 108/50/0  (K2) 4488/1701/0  (T) 654/5/0   formula as certified   ok
+(a) n11/dumbbell_3_8_1_rot1: (K1) 108/50/0  (K2) 4488/1782/0  (T) 654/2/0   formula as certified   ok
+(a) n11/dumbbell_5_5_2_rot0: (K1) 108/54/0  (K2) 4464/1762/0  (T) 648/2/0   formula as certified   ok
+(a) n11/dumbbell_5_5_2_rot1: (K1) 108/53/0  (K2) 4464/1751/0  (T) 648/2/0   formula as certified   ok
+(a) n11/dumbbell_5_6_1_rot0: (K1) 108/55/0  (K2) 4488/1760/0  (T) 636/3/0   formula as certified   ok
+(a) n11/dumbbell_5_6_1_rot1: (K1) 108/50/0  (K2) 4488/1802/0  (T) 636/4/0   formula as certified   ok
+(a) n11/theta_1_2_9_rot0: (K1) 108/56/0  (K2) 4488/1746/0  (T) 654/2/0   formula as certified   ok
+(a) n11/theta_1_2_9_rot1: (K1) 108/51/0  (K2) 4488/1698/0  (T) 654/1/0   formula as certified   ok
+(a) n11/theta_1_4_7_rot0: (K1) 108/55/0  (K2) 4488/1761/0  (T) 636/4/0   formula as certified   ok
+(a) n11/theta_1_4_7_rot1: (K1) 108/47/0  (K2) 4488/1721/0  (T) 636/2/0   formula as certified   ok
+(a) n11/theta_1_5_6_rot0: (K1) 108/54/0  (K2) 4488/1726/0  (T) 636/3/0   formula as certified   ok
+(a) n11/theta_1_5_6_rot1: (K1) 108/47/0  (K2) 4488/1709/0  (T) 636/4/0   formula as certified   ok
+(a) n11/theta_2_3_7_rot0: (K1) 108/63/0  (K2) 4464/1778/0  (T) 648/7/0   formula as certified   ok
+(a) n11/theta_2_3_7_rot1: (K1) 108/57/0  (K2) 4464/1672/0  (T) 648/0/0   formula as certified   ok
+(a) n11/theta_2_4_6_rot0: (K1) 108/51/0  (K2) 4464/1693/0  (T) 648/3/0   formula as certified   ok
+(a) n11/theta_2_4_6_rot1: (K1) 108/39/0  (K2) 4464/1698/0  (T) 648/2/0   formula as certified   ok
+(a) n11/theta_2_5_5_rot0: (K1) 108/56/0  (K2) 4464/1852/0  (T) 648/4/0   formula as certified   ok
+(a) n11/theta_2_5_5_rot1: (K1) 108/60/0  (K2) 4464/1763/0  (T) 648/2/0   formula as certified   ok
+(a) n11/theta_3_3_6_rot0: (K1) 108/51/0  (K2) 4464/1650/0  (T) 648/2/0   formula as certified   ok
+(a) n11/theta_3_3_6_rot1: (K1) 108/51/0  (K2) 4464/1729/0  (T) 648/3/0   formula as certified   ok
+(a) n11/theta_3_4_5_rot0: (K1) 108/52/0  (K2) 4464/1791/0  (T) 648/2/0   formula as certified   ok
+(a) n11/theta_3_4_5_rot1: (K1) 108/44/0  (K2) 4464/1707/0  (T) 648/2/0   formula as certified   ok
+(a) n11/theta_4_4_4_rot0: (K1) 108/52/0  (K2) 4464/1681/0  (T) 648/3/0   formula as certified   ok
+(a) n11/theta_4_4_4_rot1: (K1) 108/52/0  (K2) 4464/1768/0  (T) 648/5/0   formula as certified   ok
+(a) n12/wedge_3_10_rot0: (K1) 216/106/0  (K2) 5940/2363/0  (T) 816/4/0   formula as certified   ok
+(a) n12/wedge_3_10_rot1: (K1) 216/104/0  (K2) 5940/2296/0  (T) 816/2/0   formula as certified   ok
+(a) n12/wedge_5_8_rot0: (K1) 216/94/0  (K2) 5940/2306/0  (T) 798/0/0   formula as certified   ok
+(a) n12/wedge_5_8_rot1: (K1) 216/112/0  (K2) 5940/2305/0  (T) 798/2/0   formula as certified   ok
+(a) n12/wedge_6_7_rot0: (K1) 216/100/0  (K2) 5940/2371/0  (T) 798/3/0   formula as certified   ok
+(a) n12/wedge_6_7_rot1: (K1) 216/112/0  (K2) 5940/2248/0  (T) 798/4/0   formula as certified   ok
+(a) n12/dumbbell_3_3_7_rot0: (K1) 120/56/0  (K2) 5838/2377/0  (T) 828/4/0   formula as certified   ok
+(a) n12/dumbbell_3_3_7_rot1: (K1) 120/55/0  (K2) 5838/2296/0  (T) 828/2/0   formula as certified   ok
+(a) n12/dumbbell_3_5_5_rot0: (K1) 120/67/0  (K2) 5838/2377/0  (T) 810/4/0   formula as certified   ok
+(a) n12/dumbbell_3_5_5_rot1: (K1) 120/62/0  (K2) 5838/2227/0  (T) 810/0/0   formula as certified   ok
+(a) n12/dumbbell_3_6_4_rot0: (K1) 120/59/0  (K2) 5838/2302/0  (T) 810/1/0   formula as certified   ok
+(a) n12/dumbbell_3_6_4_rot1: (K1) 120/60/0  (K2) 5838/2262/0  (T) 810/1/0   formula as certified   ok
+(a) n12/dumbbell_3_7_3_rot0: (K1) 120/53/0  (K2) 5838/2310/0  (T) 810/2/0   formula as certified   ok
+(a) n12/dumbbell_3_7_3_rot1: (K1) 120/61/0  (K2) 5838/2300/0  (T) 810/1/0   formula as certified   ok
+(a) n12/dumbbell_3_8_2_rot0: (K1) 120/64/0  (K2) 5838/2246/0  (T) 810/1/0   formula as certified   ok
+(a) n12/dumbbell_3_8_2_rot1: (K1) 120/66/0  (K2) 5838/2253/0  (T) 810/1/0   formula as certified   ok
+(a) n12/dumbbell_3_9_1_rot0: (K1) 120/56/0  (K2) 5862/2404/0  (T) 798/1/0   formula as certified   ok
+(a) n12/dumbbell_3_9_1_rot1: (K1) 120/63/0  (K2) 5862/2267/0  (T) 798/4/0   formula as certified   ok
+(a) n12/dumbbell_5_5_3_rot0: (K1) 120/59/0  (K2) 5838/2159/0  (T) 792/1/0   formula as certified   ok
+(a) n12/dumbbell_5_5_3_rot1: (K1) 120/66/0  (K2) 5838/2264/0  (T) 792/0/0   formula as certified   ok
+(a) n12/dumbbell_5_6_2_rot0: (K1) 120/61/0  (K2) 5838/2176/0  (T) 792/3/0   formula as certified   ok
+(a) n12/dumbbell_5_6_2_rot1: (K1) 120/56/0  (K2) 5838/2158/0  (T) 792/2/0   formula as certified   ok
+(a) n12/dumbbell_5_7_1_rot0: (K1) 120/72/0  (K2) 5862/2190/0  (T) 780/4/0   formula as certified   ok
+(a) n12/dumbbell_5_7_1_rot1: (K1) 120/56/0  (K2) 5862/2211/0  (T) 780/2/0   formula as certified   ok
+(a) n12/dumbbell_6_6_1_rot0: (K1) 120/57/0  (K2) 5862/2356/0  (T) 780/2/0   formula as certified   ok
+(a) n12/dumbbell_6_6_1_rot1: (K1) 120/64/0  (K2) 5862/2223/0  (T) 780/5/0   formula as certified   ok
+(a) n12/theta_1_2_10_rot0: (K1) 120/62/0  (K2) 5862/2278/0  (T) 798/1/0   formula as certified   ok
+(a) n12/theta_1_2_10_rot1: (K1) 120/63/0  (K2) 5862/2267/0  (T) 798/3/0   formula as certified   ok
+(a) n12/theta_1_4_8_rot0: (K1) 120/59/0  (K2) 5862/2364/0  (T) 780/2/0   formula as certified   ok
+(a) n12/theta_1_4_8_rot1: (K1) 120/62/0  (K2) 5862/2258/0  (T) 780/4/0   formula as certified   ok
+(a) n12/theta_1_5_7_rot0: (K1) 120/61/0  (K2) 5862/2246/0  (T) 780/0/0   formula as certified   ok
+(a) n12/theta_1_5_7_rot1: (K1) 120/63/0  (K2) 5862/2375/0  (T) 780/3/0   formula as certified   ok
+(a) n12/theta_1_6_6_rot0: (K1) 120/52/0  (K2) 5862/2282/0  (T) 780/5/0   formula as certified   ok
+(a) n12/theta_1_6_6_rot1: (K1) 120/61/0  (K2) 5862/2143/0  (T) 780/3/0   formula as certified   ok
+(a) n12/theta_2_3_8_rot0: (K1) 120/63/0  (K2) 5838/2270/0  (T) 792/3/0   formula as certified   ok
+(a) n12/theta_2_3_8_rot1: (K1) 120/60/0  (K2) 5838/2268/0  (T) 792/1/0   formula as certified   ok
+(a) n12/theta_2_4_7_rot0: (K1) 120/47/0  (K2) 5838/2262/0  (T) 792/1/0   formula as certified   ok
+(a) n12/theta_2_4_7_rot1: (K1) 120/48/0  (K2) 5838/2247/0  (T) 792/4/0   formula as certified   ok
+(a) n12/theta_2_5_6_rot0: (K1) 120/54/0  (K2) 5838/2291/0  (T) 792/3/0   formula as certified   ok
+(a) n12/theta_2_5_6_rot1: (K1) 120/56/0  (K2) 5838/2188/0  (T) 792/0/0   formula as certified   ok
+(a) n12/theta_3_3_7_rot0: (K1) 120/59/0  (K2) 5838/2277/0  (T) 792/4/0   formula as certified   ok
+(a) n12/theta_3_3_7_rot1: (K1) 120/46/0  (K2) 5838/2376/0  (T) 792/0/0   formula as certified   ok
+(a) n12/theta_3_4_6_rot0: (K1) 120/65/0  (K2) 5838/2182/0  (T) 792/0/0   formula as certified   ok
+(a) n12/theta_3_4_6_rot1: (K1) 120/56/0  (K2) 5838/2187/0  (T) 792/0/0   formula as certified   ok
+(a) n12/theta_3_5_5_rot0: (K1) 120/56/0  (K2) 5838/2257/0  (T) 792/2/0   formula as certified   ok
+(a) n12/theta_3_5_5_rot1: (K1) 120/65/0  (K2) 5838/2254/0  (T) 792/1/0   formula as certified   ok
+(a) n12/theta_4_4_5_rot0: (K1) 120/67/0  (K2) 5838/2111/0  (T) 792/6/0   formula as certified   ok
+(a) n12/theta_4_4_5_rot1: (K1) 120/59/0  (K2) 5838/2210/0  (T) 792/1/0   formula as certified   ok
+(a) n13/wedge_3_11_rot0: (K1) 240/116/0  (K2) 7620/2929/0  (T) 978/1/0   formula as certified   ok
+(a) n13/wedge_3_11_rot1: (K1) 240/128/0  (K2) 7620/3064/0  (T) 978/3/0   formula as certified   ok
+(a) n13/wedge_5_9_rot0: (K1) 240/126/0  (K2) 7620/2919/0  (T) 960/2/0   formula as certified   ok
+(a) n13/wedge_5_9_rot1: (K1) 240/128/0  (K2) 7620/2857/0  (T) 960/3/0   formula as certified   ok
+(a) n13/wedge_6_8_rot0: (K1) 240/120/0  (K2) 7620/2878/0  (T) 960/2/0   formula as certified   ok
+(a) n13/wedge_6_8_rot1: (K1) 240/112/0  (K2) 7620/2938/0  (T) 960/2/0   formula as certified   ok
+(a) n13/wedge_7_7_rot0: (K1) 240/126/0  (K2) 7620/2933/0  (T) 960/1/0   formula as certified   ok
+(a) n13/wedge_7_7_rot1: (K1) 240/128/0  (K2) 7620/2952/0  (T) 960/0/0   formula as certified   ok
+(a) n13/dumbbell_3_3_8_rot0: (K1) 132/58/0  (K2) 7452/2927/0  (T) 984/1/0   formula as certified   ok
+(a) n13/dumbbell_3_3_8_rot1: (K1) 132/54/0  (K2) 7452/2995/0  (T) 984/3/0   formula as certified   ok
+(a) n13/dumbbell_3_5_6_rot0: (K1) 132/61/0  (K2) 7452/2967/0  (T) 966/3/0   formula as certified   ok
+(a) n13/dumbbell_3_5_6_rot1: (K1) 132/69/0  (K2) 7452/2846/0  (T) 966/1/0   formula as certified   ok
+(a) n13/dumbbell_3_6_5_rot0: (K1) 132/74/0  (K2) 7452/2855/0  (T) 966/3/0   formula as certified   ok
+(a) n13/dumbbell_3_6_5_rot1: (K1) 132/65/0  (K2) 7452/2952/0  (T) 966/1/0   formula as certified   ok
+(a) n13/dumbbell_3_7_4_rot0: (K1) 132/64/0  (K2) 7452/2873/0  (T) 966/0/0   formula as certified   ok
+(a) n13/dumbbell_3_7_4_rot1: (K1) 132/66/0  (K2) 7452/2949/0  (T) 966/1/0   formula as certified   ok
+(a) n13/dumbbell_3_8_3_rot0: (K1) 132/67/0  (K2) 7452/2954/0  (T) 966/2/0   formula as certified   ok
+(a) n13/dumbbell_3_8_3_rot1: (K1) 132/69/0  (K2) 7452/3012/0  (T) 966/2/0   formula as certified   ok
+(a) n13/dumbbell_3_9_2_rot0: (K1) 132/63/0  (K2) 7452/2938/0  (T) 966/2/0   formula as certified   ok
+(a) n13/dumbbell_3_9_2_rot1: (K1) 132/70/0  (K2) 7452/2925/0  (T) 966/6/0   formula as certified   ok
+(a) n13/dumbbell_3_10_1_rot0: (K1) 132/63/0  (K2) 7476/2998/0  (T) 954/0/0   formula as certified   ok
+(a) n13/dumbbell_3_10_1_rot1: (K1) 132/59/0  (K2) 7476/3005/0  (T) 954/2/0   formula as certified   ok
+(a) n13/dumbbell_5_5_4_rot0: (K1) 132/73/0  (K2) 7452/2832/0  (T) 948/1/0   formula as certified   ok
+(a) n13/dumbbell_5_5_4_rot1: (K1) 132/65/0  (K2) 7452/2796/0  (T) 948/0/0   formula as certified   ok
+(a) n13/dumbbell_5_6_3_rot0: (K1) 132/70/0  (K2) 7452/2861/0  (T) 948/2/0   formula as certified   ok
+(a) n13/dumbbell_5_6_3_rot1: (K1) 132/64/0  (K2) 7452/2848/0  (T) 948/7/0   formula as certified   ok
+(a) n13/dumbbell_5_7_2_rot0: (K1) 132/60/0  (K2) 7452/2875/0  (T) 948/0/0   formula as certified   ok
+(a) n13/dumbbell_5_7_2_rot1: (K1) 132/70/0  (K2) 7452/2818/0  (T) 948/3/0   formula as certified   ok
+(a) n13/dumbbell_5_8_1_rot0: (K1) 132/68/0  (K2) 7476/2881/0  (T) 936/1/0   formula as certified   ok
+(a) n13/dumbbell_5_8_1_rot1: (K1) 132/64/0  (K2) 7476/2937/0  (T) 936/0/0   formula as certified   ok
+(a) n13/dumbbell_6_6_2_rot0: (K1) 132/67/0  (K2) 7452/2945/0  (T) 948/5/0   formula as certified   ok
+(a) n13/dumbbell_6_6_2_rot1: (K1) 132/56/0  (K2) 7452/2791/0  (T) 948/1/0   formula as certified   ok
+(a) n13/dumbbell_6_7_1_rot0: (K1) 132/57/0  (K2) 7476/2855/0  (T) 936/4/0   formula as certified   ok
+(a) n13/dumbbell_6_7_1_rot1: (K1) 132/64/0  (K2) 7476/2880/0  (T) 936/0/0   formula as certified   ok
+(a) n13/theta_1_2_11_rot0: (K1) 132/63/0  (K2) 7476/3037/0  (T) 954/3/0   formula as certified   ok
+(a) n13/theta_1_2_11_rot1: (K1) 132/57/0  (K2) 7476/2854/0  (T) 954/1/0   formula as certified   ok
+(a) n13/theta_1_4_9_rot0: (K1) 132/56/0  (K2) 7476/2932/0  (T) 936/5/0   formula as certified   ok
+(a) n13/theta_1_4_9_rot1: (K1) 132/69/0  (K2) 7476/2913/0  (T) 936/2/0   formula as certified   ok
+(a) n13/theta_1_5_8_rot0: (K1) 132/58/0  (K2) 7476/2838/0  (T) 936/1/0   formula as certified   ok
+(a) n13/theta_1_5_8_rot1: (K1) 132/66/0  (K2) 7476/2782/0  (T) 936/0/0   formula as certified   ok
+(a) n13/theta_1_6_7_rot0: (K1) 132/75/0  (K2) 7476/2856/0  (T) 936/5/0   formula as certified   ok
+(a) n13/theta_1_6_7_rot1: (K1) 132/68/0  (K2) 7476/2829/0  (T) 936/4/0   formula as certified   ok
+(a) n13/theta_2_3_9_rot0: (K1) 132/68/0  (K2) 7452/2870/0  (T) 948/0/0   formula as certified   ok
+(a) n13/theta_2_3_9_rot1: (K1) 132/62/0  (K2) 7452/2746/0  (T) 948/0/0   formula as certified   ok
+(a) n13/theta_2_4_8_rot0: (K1) 132/69/0  (K2) 7452/2836/0  (T) 948/2/0   formula as certified   ok
+(a) n13/theta_2_4_8_rot1: (K1) 132/67/0  (K2) 7452/2839/0  (T) 948/4/0   formula as certified   ok
+(a) n13/theta_2_5_7_rot0: (K1) 132/69/0  (K2) 7452/2873/0  (T) 948/1/0   formula as certified   ok
+(a) n13/theta_2_5_7_rot1: (K1) 132/60/0  (K2) 7452/2742/0  (T) 948/2/0   formula as certified   ok
+(a) n13/theta_2_6_6_rot0: (K1) 132/60/0  (K2) 7452/2921/0  (T) 948/1/0   formula as certified   ok
+(a) n13/theta_2_6_6_rot1: (K1) 132/59/0  (K2) 7452/2807/0  (T) 948/1/0   formula as certified   ok
+(a) n13/theta_3_3_8_rot0: (K1) 132/61/0  (K2) 7452/2877/0  (T) 948/3/0   formula as certified   ok
+(a) n13/theta_3_3_8_rot1: (K1) 132/67/0  (K2) 7452/2873/0  (T) 948/1/0   formula as certified   ok
+(a) n13/theta_3_4_7_rot0: (K1) 132/61/0  (K2) 7452/2749/0  (T) 948/2/0   formula as certified   ok
+(a) n13/theta_3_4_7_rot1: (K1) 132/68/0  (K2) 7452/2844/0  (T) 948/1/0   formula as certified   ok
+(a) n13/theta_3_5_6_rot0: (K1) 132/72/0  (K2) 7452/2784/0  (T) 948/3/0   formula as certified   ok
+(a) n13/theta_3_5_6_rot1: (K1) 132/75/0  (K2) 7452/2898/0  (T) 948/3/0   formula as certified   ok
+(a) n13/theta_4_4_6_rot0: (K1) 132/69/0  (K2) 7452/2735/0  (T) 948/3/0   formula as certified   ok
+(a) n13/theta_4_4_6_rot1: (K1) 132/75/0  (K2) 7452/2738/0  (T) 948/2/0   formula as certified   ok
+(a) n13/theta_4_5_5_rot0: (K1) 132/72/0  (K2) 7452/2762/0  (T) 948/3/0   formula as certified   ok
+(a) n13/theta_4_5_5_rot1: (K1) 132/70/0  (K2) 7452/2832/0  (T) 948/1/0   formula as certified   ok
+(a) n14/wedge_3_12_rot0: (K1) 264/122/0  (K2) 9570/3755/0  (T) 1152/1/0   formula as certified   ok
+(a) n14/wedge_3_12_rot1: (K1) 264/124/0  (K2) 9570/3692/0  (T) 1152/3/0   formula as certified   ok
+(a) n14/wedge_5_10_rot0: (K1) 264/140/0  (K2) 9570/3616/0  (T) 1134/2/0   formula as certified   ok
+(a) n14/wedge_5_10_rot1: (K1) 264/126/0  (K2) 9570/3606/0  (T) 1134/0/0   formula as certified   ok
+(a) n14/wedge_6_9_rot0: (K1) 264/128/0  (K2) 9570/3704/0  (T) 1134/2/0   formula as certified   ok
+(a) n14/wedge_6_9_rot1: (K1) 264/130/0  (K2) 9570/3727/0  (T) 1134/4/0   formula as certified   ok
+(a) n14/wedge_7_8_rot0: (K1) 264/130/0  (K2) 9570/3658/0  (T) 1134/2/0   formula as certified   ok
+(a) n14/wedge_7_8_rot1: (K1) 264/120/0  (K2) 9570/3782/0  (T) 1134/2/0   formula as certified   ok
+(a) n14/dumbbell_3_3_9_rot0: (K1) 144/73/0  (K2) 9324/3639/0  (T) 1152/0/0   formula as certified   ok
+(a) n14/dumbbell_3_3_9_rot1: (K1) 144/77/0  (K2) 9324/3630/0  (T) 1152/2/0   formula as certified   ok
+(a) n14/dumbbell_3_5_7_rot0: (K1) 144/84/0  (K2) 9324/3670/0  (T) 1134/1/0   formula as certified   ok
+(a) n14/dumbbell_3_5_7_rot1: (K1) 144/66/0  (K2) 9324/3618/0  (T) 1134/2/0   formula as certified   ok
+(a) n14/dumbbell_3_6_6_rot0: (K1) 144/78/0  (K2) 9324/3673/0  (T) 1134/1/0   formula as certified   ok
+(a) n14/dumbbell_3_6_6_rot1: (K1) 144/79/0  (K2) 9324/3713/0  (T) 1134/2/0   formula as certified   ok
+(a) n14/dumbbell_3_7_5_rot0: (K1) 144/79/0  (K2) 9324/3585/0  (T) 1134/5/0   formula as certified   ok
+(a) n14/dumbbell_3_7_5_rot1: (K1) 144/73/0  (K2) 9324/3767/0  (T) 1134/1/0   formula as certified   ok
+(a) n14/dumbbell_3_8_4_rot0: (K1) 144/69/0  (K2) 9324/3448/0  (T) 1134/2/0   formula as certified   ok
+(a) n14/dumbbell_3_8_4_rot1: (K1) 144/73/0  (K2) 9324/3541/0  (T) 1134/4/0   formula as certified   ok
+(a) n14/dumbbell_3_9_3_rot0: (K1) 144/76/0  (K2) 9324/3600/0  (T) 1134/0/0   formula as certified   ok
+(a) n14/dumbbell_3_9_3_rot1: (K1) 144/70/0  (K2) 9324/3645/0  (T) 1134/1/0   formula as certified   ok
+(a) n14/dumbbell_3_10_2_rot0: (K1) 144/69/0  (K2) 9324/3628/0  (T) 1134/0/0   formula as certified   ok
+(a) n14/dumbbell_3_10_2_rot1: (K1) 144/81/0  (K2) 9324/3569/0  (T) 1134/1/0   formula as certified   ok
+(a) n14/dumbbell_3_11_1_rot0: (K1) 144/69/0  (K2) 9348/3838/0  (T) 1122/4/0   formula as certified   ok
+(a) n14/dumbbell_3_11_1_rot1: (K1) 144/72/0  (K2) 9348/3702/0  (T) 1122/1/0   formula as certified   ok
+(a) n14/dumbbell_5_5_5_rot0: (K1) 144/74/0  (K2) 9324/3724/0  (T) 1116/2/0   formula as certified   ok
+(a) n14/dumbbell_5_5_5_rot1: (K1) 144/79/0  (K2) 9324/3537/0  (T) 1116/1/0   formula as certified   ok
+(a) n14/dumbbell_5_6_4_rot0: (K1) 144/68/0  (K2) 9324/3634/0  (T) 1116/2/0   formula as certified   ok
+(a) n14/dumbbell_5_6_4_rot1: (K1) 144/76/0  (K2) 9324/3409/0  (T) 1116/4/0   formula as certified   ok
+(a) n14/dumbbell_5_7_3_rot0: (K1) 144/73/0  (K2) 9324/3511/0  (T) 1116/1/0   formula as certified   ok
+(a) n14/dumbbell_5_7_3_rot1: (K1) 144/64/0  (K2) 9324/3564/0  (T) 1116/1/0   formula as certified   ok
+(a) n14/dumbbell_5_8_2_rot0: (K1) 144/70/0  (K2) 9324/3709/0  (T) 1116/4/0   formula as certified   ok
+(a) n14/dumbbell_5_8_2_rot1: (K1) 144/80/0  (K2) 9324/3679/0  (T) 1116/3/0   formula as certified   ok
+(a) n14/dumbbell_5_9_1_rot0: (K1) 144/73/0  (K2) 9348/3651/0  (T) 1104/2/0   formula as certified   ok
+(a) n14/dumbbell_5_9_1_rot1: (K1) 144/66/0  (K2) 9348/3677/0  (T) 1104/1/0   formula as certified   ok
+(a) n14/dumbbell_6_6_3_rot0: (K1) 144/68/0  (K2) 9324/3458/0  (T) 1116/1/0   formula as certified   ok
+(a) n14/dumbbell_6_6_3_rot1: (K1) 144/77/0  (K2) 9324/3615/0  (T) 1116/0/0   formula as certified   ok
+(a) n14/dumbbell_6_7_2_rot0: (K1) 144/76/0  (K2) 9324/3503/0  (T) 1116/4/0   formula as certified   ok
+(a) n14/dumbbell_6_7_2_rot1: (K1) 144/71/0  (K2) 9324/3648/0  (T) 1116/2/0   formula as certified   ok
+(a) n14/dumbbell_6_8_1_rot0: (K1) 144/74/0  (K2) 9348/3648/0  (T) 1104/4/0   formula as certified   ok
+(a) n14/dumbbell_6_8_1_rot1: (K1) 144/75/0  (K2) 9348/3806/0  (T) 1104/1/0   formula as certified   ok
+(a) n14/dumbbell_7_7_1_rot0: (K1) 144/62/0  (K2) 9348/3543/0  (T) 1104/3/0   formula as certified   ok
+(a) n14/dumbbell_7_7_1_rot1: (K1) 144/67/0  (K2) 9348/3477/0  (T) 1104/4/0   formula as certified   ok
+(a) n14/theta_1_2_12_rot0: (K1) 144/73/0  (K2) 9348/3763/0  (T) 1122/2/0   formula as certified   ok
+(a) n14/theta_1_2_12_rot1: (K1) 144/72/0  (K2) 9348/3690/0  (T) 1122/2/0   formula as certified   ok
+(a) n14/theta_1_4_10_rot0: (K1) 144/73/0  (K2) 9348/3626/0  (T) 1104/2/0   formula as certified   ok
+(a) n14/theta_1_4_10_rot1: (K1) 144/72/0  (K2) 9348/3679/0  (T) 1104/2/0   formula as certified   ok
+(a) n14/theta_1_5_9_rot0: (K1) 144/62/0  (K2) 9348/3604/0  (T) 1104/3/0   formula as certified   ok
+(a) n14/theta_1_5_9_rot1: (K1) 144/75/0  (K2) 9348/3682/0  (T) 1104/3/0   formula as certified   ok
+(a) n14/theta_1_6_8_rot0: (K1) 144/79/0  (K2) 9348/3594/0  (T) 1104/1/0   formula as certified   ok
+(a) n14/theta_1_6_8_rot1: (K1) 144/71/0  (K2) 9348/3661/0  (T) 1104/1/0   formula as certified   ok
+(a) n14/theta_1_7_7_rot0: (K1) 144/72/0  (K2) 9348/3627/0  (T) 1104/2/0   formula as certified   ok
+(a) n14/theta_1_7_7_rot1: (K1) 144/71/0  (K2) 9348/3677/0  (T) 1104/2/0   formula as certified   ok
+(a) n14/theta_2_3_10_rot0: (K1) 144/62/0  (K2) 9324/3565/0  (T) 1116/2/0   formula as certified   ok
+(a) n14/theta_2_3_10_rot1: (K1) 144/73/0  (K2) 9324/3458/0  (T) 1116/3/0   formula as certified   ok
+(a) n14/theta_2_4_9_rot0: (K1) 144/69/0  (K2) 9324/3628/0  (T) 1116/3/0   formula as certified   ok
+(a) n14/theta_2_4_9_rot1: (K1) 144/73/0  (K2) 9324/3639/0  (T) 1116/0/0   formula as certified   ok
+(a) n14/theta_2_5_8_rot0: (K1) 144/63/0  (K2) 9324/3469/0  (T) 1116/0/0   formula as certified   ok
+(a) n14/theta_2_5_8_rot1: (K1) 144/80/0  (K2) 9324/3621/0  (T) 1116/4/0   formula as certified   ok
+(a) n14/theta_2_6_7_rot0: (K1) 144/73/0  (K2) 9324/3748/0  (T) 1116/3/0   formula as certified   ok
+(a) n14/theta_2_6_7_rot1: (K1) 144/75/0  (K2) 9324/3688/0  (T) 1116/2/0   formula as certified   ok
+(a) n14/theta_3_3_9_rot0: (K1) 144/68/0  (K2) 9324/3518/0  (T) 1116/0/0   formula as certified   ok
+(a) n14/theta_3_3_9_rot1: (K1) 144/75/0  (K2) 9324/3528/0  (T) 1116/0/0   formula as certified   ok
+(a) n14/theta_3_4_8_rot0: (K1) 144/71/0  (K2) 9324/3656/0  (T) 1116/1/0   formula as certified   ok
+(a) n14/theta_3_4_8_rot1: (K1) 144/71/0  (K2) 9324/3437/0  (T) 1116/2/0   formula as certified   ok
+(a) n14/theta_3_5_7_rot0: (K1) 144/77/0  (K2) 9324/3698/0  (T) 1116/5/0   formula as certified   ok
+(a) n14/theta_3_5_7_rot1: (K1) 144/76/0  (K2) 9324/3634/0  (T) 1116/5/0   formula as certified   ok
+(a) n14/theta_3_6_6_rot0: (K1) 144/68/0  (K2) 9324/3550/0  (T) 1116/2/0   formula as certified   ok
+(a) n14/theta_3_6_6_rot1: (K1) 144/76/0  (K2) 9324/3546/0  (T) 1116/1/0   formula as certified   ok
+(a) n14/theta_4_4_7_rot0: (K1) 144/69/0  (K2) 9324/3612/0  (T) 1116/3/0   formula as certified   ok
+(a) n14/theta_4_4_7_rot1: (K1) 144/80/0  (K2) 9324/3578/0  (T) 1116/2/0   formula as certified   ok
+(a) n14/theta_4_5_6_rot0: (K1) 144/73/0  (K2) 9324/3555/0  (T) 1116/3/0   formula as certified   ok
+(a) n14/theta_4_5_6_rot1: (K1) 144/78/0  (K2) 9324/3593/0  (T) 1116/2/0   formula as certified   ok
+(a) n14/theta_5_5_5_rot0: (K1) 144/70/0  (K2) 9324/3538/0  (T) 1116/1/0   formula as certified   ok
+(a) n14/theta_5_5_5_rot1: (K1) 144/62/0  (K2) 9324/3693/0  (T) 1116/2/0   formula as certified   ok
+(b) n13/wedge_3_11 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/100/0  (K2) 7770/7475/0  (T) 1210/997/0   ok
+(b) n13/wedge_3_11 minus edge 1 (1, 2): (K1) 72/72/0  (K2) 1692/1692/0  (T) 268/268/0   changed: (K1) 360/350/0  (K2) 8460/8142/0  (T) 1340/1148/0   ok
+(b) n13/wedge_3_11 minus edge 3 (0, 3): (K1) 20/20/0  (K2) 1554/1554/0  (T) 248/248/0   changed: (K1) 100/98/0  (K2) 7770/7413/0  (T) 1240/1009/0   ok
+(b) n13/wedge_3_11 minus edge 8 (7, 8): (K1) 72/72/0  (K2) 1712/1712/0  (T) 258/258/0   changed: (K1) 360/354/0  (K2) 8560/8312/0  (T) 1290/925/0   ok
+(b) n13/wedge_5_9 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/100/0  (K2) 7770/7477/0  (T) 1210/983/0   ok
+(b) n13/wedge_5_9 minus edge 2 (2, 3): (K1) 72/72/0  (K2) 1712/1712/0  (T) 252/252/0   changed: (K1) 360/354/0  (K2) 8560/8282/0  (T) 1260/1068/0   ok
+(b) n13/wedge_5_9 minus edge 5 (0, 5): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/100/0  (K2) 7770/7455/0  (T) 1210/1052/0   ok
+(b) n13/wedge_5_9 minus edge 9 (8, 9): (K1) 72/72/0  (K2) 1712/1712/0  (T) 252/252/0   changed: (K1) 360/356/0  (K2) 8560/8279/0  (T) 1260/1067/0   ok
+(b) n13/wedge_6_8 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/99/0  (K2) 7770/7528/0  (T) 1210/1001/0   ok
+(b) n13/wedge_6_8 minus edge 3 (3, 4): (K1) 72/72/0  (K2) 1712/1712/0  (T) 252/252/0   changed: (K1) 360/356/0  (K2) 8560/8289/0  (T) 1260/1119/0   ok
+(b) n13/wedge_6_8 minus edge 6 (0, 6): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/96/0  (K2) 7770/7434/0  (T) 1210/1049/0   ok
+(b) n13/wedge_6_8 minus edge 10 (9, 10): (K1) 72/72/0  (K2) 1712/1712/0  (T) 252/252/0   changed: (K1) 360/354/0  (K2) 8560/8170/0  (T) 1260/1157/0   ok
+(b) n13/wedge_7_7 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7510/0  (T) 1210/1092/0   ok
+(b) n13/wedge_7_7 minus edge 3 (3, 4): (K1) 72/72/0  (K2) 1712/1712/0  (T) 252/252/0   changed: (K1) 360/352/0  (K2) 8560/8267/0  (T) 1260/1011/0   ok
+(b) n13/wedge_7_7 minus edge 7 (0, 7): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/99/0  (K2) 7770/7609/0  (T) 1210/935/0   ok
+(b) n13/wedge_7_7 minus edge 10 (9, 10): (K1) 72/72/0  (K2) 1712/1712/0  (T) 252/252/0   changed: (K1) 360/356/0  (K2) 8560/8298/0  (T) 1260/1100/0   ok
+(b) n13/dumbbell_3_3_8 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 248/248/0   changed: (K1) 100/97/0  (K2) 7770/7532/0  (T) 1240/952/0   ok
+(b) n13/dumbbell_3_3_8 minus edge 1 (1, 2): (K1) 40/40/0  (K2) 1676/1676/0  (T) 264/264/0   changed: (K1) 200/195/0  (K2) 8380/8127/0  (T) 1320/1119/0   ok
+(b) n13/dumbbell_3_3_8 minus edge 11 (10, 11): (K1) 20/20/0  (K2) 1554/1554/0  (T) 248/248/0   changed: (K1) 100/100/0  (K2) 7770/7535/0  (T) 1240/1031/0   ok
+(b) n13/dumbbell_3_3_8 minus edge 12 (11, 12): (K1) 40/40/0  (K2) 1676/1676/0  (T) 264/264/0   changed: (K1) 200/196/0  (K2) 8380/8125/0  (T) 1320/1095/0   ok
+(b) n13/dumbbell_3_5_6 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7484/0  (T) 1210/1021/0   ok
+(b) n13/dumbbell_3_5_6 minus edge 1 (1, 2): (K1) 40/40/0  (K2) 1676/1676/0  (T) 258/258/0   changed: (K1) 200/198/0  (K2) 8380/8058/0  (T) 1290/1067/0   ok
+(b) n13/dumbbell_3_5_6 minus edge 9 (8, 9): (K1) 20/20/0  (K2) 1554/1554/0  (T) 248/248/0   changed: (K1) 100/100/0  (K2) 7770/7562/0  (T) 1240/1057/0   ok
+(b) n13/dumbbell_3_5_6 minus edge 11 (10, 11): (K1) 40/40/0  (K2) 1684/1684/0  (T) 256/256/0   changed: (K1) 200/195/0  (K2) 8420/8056/0  (T) 1280/1053/0   ok
+(b) n13/dumbbell_3_6_5 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7480/0  (T) 1210/1050/0   ok
+(b) n13/dumbbell_3_6_5 minus edge 1 (1, 2): (K1) 40/40/0  (K2) 1676/1676/0  (T) 258/258/0   changed: (K1) 200/198/0  (K2) 8380/8005/0  (T) 1290/1177/0   ok
+(b) n13/dumbbell_3_6_5 minus edge 8 (7, 8): (K1) 20/20/0  (K2) 1554/1554/0  (T) 248/248/0   changed: (K1) 100/99/0  (K2) 7770/7461/0  (T) 1240/1074/0   ok
+(b) n13/dumbbell_3_6_5 minus edge 11 (10, 11): (K1) 40/40/0  (K2) 1684/1684/0  (T) 256/256/0   changed: (K1) 200/195/0  (K2) 8420/8083/0  (T) 1280/1166/0   ok
+(b) n13/dumbbell_3_7_4 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/95/0  (K2) 7770/7486/0  (T) 1210/965/0   ok
+(b) n13/dumbbell_3_7_4 minus edge 1 (1, 2): (K1) 40/40/0  (K2) 1676/1676/0  (T) 258/258/0   changed: (K1) 200/198/0  (K2) 8380/8076/0  (T) 1290/1137/0   ok
+(b) n13/dumbbell_3_7_4 minus edge 7 (6, 7): (K1) 20/20/0  (K2) 1554/1554/0  (T) 248/248/0   changed: (K1) 100/98/0  (K2) 7770/7537/0  (T) 1240/1080/0   ok
+(b) n13/dumbbell_3_7_4 minus edge 10 (9, 10): (K1) 40/40/0  (K2) 1684/1684/0  (T) 256/256/0   changed: (K1) 200/198/0  (K2) 8420/8160/0  (T) 1280/1171/0   ok
+(b) n13/dumbbell_3_8_3 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/99/0  (K2) 7770/7548/0  (T) 1210/979/0   ok
+(b) n13/dumbbell_3_8_3 minus edge 1 (1, 2): (K1) 40/40/0  (K2) 1676/1676/0  (T) 258/258/0   changed: (K1) 200/196/0  (K2) 8380/8152/0  (T) 1290/1068/0   ok
+(b) n13/dumbbell_3_8_3 minus edge 6 (5, 6): (K1) 20/20/0  (K2) 1554/1554/0  (T) 248/248/0   changed: (K1) 100/100/0  (K2) 7770/7479/0  (T) 1240/1068/0   ok
+(b) n13/dumbbell_3_8_3 minus edge 10 (9, 10): (K1) 40/40/0  (K2) 1684/1684/0  (T) 256/256/0   changed: (K1) 200/197/0  (K2) 8420/8017/0  (T) 1280/1062/0   ok
+(b) n13/dumbbell_3_9_2 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7565/0  (T) 1210/1089/0   ok
+(b) n13/dumbbell_3_9_2 minus edge 1 (1, 2): (K1) 40/40/0  (K2) 1676/1676/0  (T) 258/258/0   changed: (K1) 200/196/0  (K2) 8380/8106/0  (T) 1290/1142/0   ok
+(b) n13/dumbbell_3_9_2 minus edge 5 (4, 5): (K1) 20/20/0  (K2) 1554/1554/0  (T) 248/248/0   changed: (K1) 100/97/0  (K2) 7770/7419/0  (T) 1240/1163/0   ok
+(b) n13/dumbbell_3_9_2 minus edge 9 (8, 9): (K1) 40/40/0  (K2) 1684/1684/0  (T) 256/256/0   changed: (K1) 200/198/0  (K2) 8420/8103/0  (T) 1280/1080/0   ok
+(b) n13/dumbbell_3_10_1 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/96/0  (K2) 7770/7464/0  (T) 1210/1006/0   ok
+(b) n13/dumbbell_3_10_1 minus edge 1 (1, 2): (K1) 40/40/0  (K2) 1684/1684/0  (T) 254/254/0   changed: (K1) 200/195/0  (K2) 8420/8117/0  (T) 1270/1132/0   ok
+(b) n13/dumbbell_3_10_1 minus edge 4 (3, 4): (K1) 20/20/0  (K2) 1554/1554/0  (T) 248/248/0   changed: (K1) 100/97/0  (K2) 7770/7523/0  (T) 1240/1026/0   ok
+(b) n13/dumbbell_3_10_1 minus edge 9 (8, 9): (K1) 40/40/0  (K2) 1692/1692/0  (T) 252/252/0   changed: (K1) 200/198/0  (K2) 8460/8242/0  (T) 1260/1109/0   ok
+(b) n13/dumbbell_5_5_4 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/99/0  (K2) 7770/7545/0  (T) 1210/973/0   ok
+(b) n13/dumbbell_5_5_4 minus edge 2 (2, 3): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/197/0  (K2) 8420/8026/0  (T) 1250/1088/0   ok
+(b) n13/dumbbell_5_5_4 minus edge 9 (8, 9): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/100/0  (K2) 7770/7534/0  (T) 1210/956/0   ok
+(b) n13/dumbbell_5_5_4 minus edge 11 (10, 11): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/197/0  (K2) 8420/8130/0  (T) 1250/964/0   ok
+(b) n13/dumbbell_5_6_3 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7514/0  (T) 1210/1075/0   ok
+(b) n13/dumbbell_5_6_3 minus edge 2 (2, 3): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/198/0  (K2) 8420/8233/0  (T) 1250/1042/0   ok
+(b) n13/dumbbell_5_6_3 minus edge 8 (7, 8): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7266/0  (T) 1210/1038/0   ok
+(b) n13/dumbbell_5_6_3 minus edge 11 (10, 11): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/199/0  (K2) 8420/8245/0  (T) 1250/1056/0   ok
+(b) n13/dumbbell_5_7_2 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/99/0  (K2) 7770/7467/0  (T) 1210/1051/0   ok
+(b) n13/dumbbell_5_7_2 minus edge 2 (2, 3): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/197/0  (K2) 8420/8003/0  (T) 1250/1055/0   ok
+(b) n13/dumbbell_5_7_2 minus edge 7 (6, 7): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/100/0  (K2) 7770/7485/0  (T) 1210/992/0   ok
+(b) n13/dumbbell_5_7_2 minus edge 10 (9, 10): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/198/0  (K2) 8420/7985/0  (T) 1250/1017/0   ok
+(b) n13/dumbbell_5_8_1 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/97/0  (K2) 7770/7590/0  (T) 1210/1003/0   ok
+(b) n13/dumbbell_5_8_1 minus edge 2 (2, 3): (K1) 40/40/0  (K2) 1692/1692/0  (T) 246/246/0   changed: (K1) 200/196/0  (K2) 8460/8123/0  (T) 1230/1080/0   ok
+(b) n13/dumbbell_5_8_1 minus edge 6 (5, 6): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7463/0  (T) 1210/929/0   ok
+(b) n13/dumbbell_5_8_1 minus edge 10 (9, 10): (K1) 40/40/0  (K2) 1692/1692/0  (T) 246/246/0   changed: (K1) 200/198/0  (K2) 8460/8234/0  (T) 1230/1133/0   ok
+(b) n13/dumbbell_6_6_2 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/96/0  (K2) 7770/7547/0  (T) 1210/976/0   ok
+(b) n13/dumbbell_6_6_2 minus edge 3 (3, 4): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/197/0  (K2) 8420/8110/0  (T) 1250/1106/0   ok
+(b) n13/dumbbell_6_6_2 minus edge 8 (7, 8): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/99/0  (K2) 7770/7380/0  (T) 1210/1051/0   ok
+(b) n13/dumbbell_6_6_2 minus edge 11 (10, 11): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/195/0  (K2) 8420/7957/0  (T) 1250/1148/0   ok
+(b) n13/dumbbell_6_7_1 minus edge 0 (0, 1): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/99/0  (K2) 7770/7547/0  (T) 1210/1036/0   ok
+(b) n13/dumbbell_6_7_1 minus edge 3 (3, 4): (K1) 40/40/0  (K2) 1692/1692/0  (T) 246/246/0   changed: (K1) 200/197/0  (K2) 8460/8128/0  (T) 1230/1001/0   ok
+(b) n13/dumbbell_6_7_1 minus edge 7 (6, 7): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7464/0  (T) 1210/1071/0   ok
+(b) n13/dumbbell_6_7_1 minus edge 10 (9, 10): (K1) 40/40/0  (K2) 1692/1692/0  (T) 246/246/0   changed: (K1) 200/199/0  (K2) 8460/8287/0  (T) 1230/1113/0   ok
+(b) n13/theta_1_2_11 minus edge 0 (0, 1): (K1) 0/0/0  (K2) 1430/1430/0  (T) 234/234/0   changed: (K1) 0/0/0  (K2) 7150/6876/0  (T) 1170/975/0   ok
+(b) n13/theta_1_2_11 minus edge 1 (0, 2): (K1) 20/20/0  (K2) 1550/1550/0  (T) 246/246/0   changed: (K1) 100/100/0  (K2) 7750/7421/0  (T) 1230/1048/0   ok
+(b) n13/theta_1_2_11 minus edge 2 (2, 1): (K1) 20/20/0  (K2) 1550/1550/0  (T) 246/246/0   changed: (K1) 100/97/0  (K2) 7750/7433/0  (T) 1230/1090/0   ok
+(b) n13/theta_1_2_11 minus edge 3 (0, 3): (K1) 20/20/0  (K2) 1554/1554/0  (T) 248/248/0   changed: (K1) 100/99/0  (K2) 7770/7445/0  (T) 1240/1024/0   ok
+(b) n13/theta_1_2_11 minus edge 8 (7, 8): (K1) 40/40/0  (K2) 1692/1692/0  (T) 252/252/0   changed: (K1) 200/196/0  (K2) 8460/8133/0  (T) 1260/965/0   ok
+(b) n13/theta_1_4_9 minus edge 0 (0, 1): (K1) 0/0/0  (K2) 1430/1430/0  (T) 234/234/0   changed: (K1) 0/0/0  (K2) 7150/6936/0  (T) 1170/922/0   ok
+(b) n13/theta_1_4_9 minus edge 1 (0, 2): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/99/0  (K2) 7770/7439/0  (T) 1210/970/0   ok
+(b) n13/theta_1_4_9 minus edge 3 (3, 4): (K1) 40/40/0  (K2) 1688/1688/0  (T) 250/250/0   changed: (K1) 200/197/0  (K2) 8440/8157/0  (T) 1250/1079/0   ok
+(b) n13/theta_1_4_9 minus edge 5 (0, 5): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/100/0  (K2) 7770/7362/0  (T) 1210/1021/0   ok
+(b) n13/theta_1_4_9 minus edge 9 (8, 9): (K1) 40/40/0  (K2) 1692/1692/0  (T) 246/246/0   changed: (K1) 200/198/0  (K2) 8460/8233/0  (T) 1230/918/0   ok
+(b) n13/theta_1_5_8 minus edge 0 (0, 1): (K1) 0/0/0  (K2) 1430/1430/0  (T) 234/234/0   changed: (K1) 0/0/0  (K2) 7150/6907/0  (T) 1170/986/0   ok
+(b) n13/theta_1_5_8 minus edge 1 (0, 2): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/96/0  (K2) 7770/7428/0  (T) 1210/1028/0   ok
+(b) n13/theta_1_5_8 minus edge 3 (3, 4): (K1) 40/40/0  (K2) 1692/1692/0  (T) 246/246/0   changed: (K1) 200/196/0  (K2) 8460/8042/0  (T) 1230/1053/0   ok
+(b) n13/theta_1_5_8 minus edge 6 (0, 6): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/96/0  (K2) 7770/7555/0  (T) 1210/1048/0   ok
+(b) n13/theta_1_5_8 minus edge 10 (9, 10): (K1) 40/40/0  (K2) 1692/1692/0  (T) 246/246/0   changed: (K1) 200/199/0  (K2) 8460/8210/0  (T) 1230/961/0   ok
+(b) n13/theta_1_6_7 minus edge 0 (0, 1): (K1) 0/0/0  (K2) 1430/1430/0  (T) 234/234/0   changed: (K1) 0/0/0  (K2) 7150/6909/0  (T) 1170/982/0   ok
+(b) n13/theta_1_6_7 minus edge 1 (0, 2): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7442/0  (T) 1210/1062/0   ok
+(b) n13/theta_1_6_7 minus edge 4 (4, 5): (K1) 40/40/0  (K2) 1692/1692/0  (T) 246/246/0   changed: (K1) 200/199/0  (K2) 8460/8238/0  (T) 1230/1038/0   ok
+(b) n13/theta_1_6_7 minus edge 7 (0, 7): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7444/0  (T) 1210/1009/0   ok
+(b) n13/theta_1_6_7 minus edge 10 (9, 10): (K1) 40/40/0  (K2) 1692/1692/0  (T) 246/246/0   changed: (K1) 200/196/0  (K2) 8460/8129/0  (T) 1230/1098/0   ok
+(b) n13/theta_2_3_9 minus edge 0 (0, 2): (K1) 20/20/0  (K2) 1550/1550/0  (T) 246/246/0   changed: (K1) 100/100/0  (K2) 7750/7377/0  (T) 1230/1141/0   ok
+(b) n13/theta_2_3_9 minus edge 1 (2, 1): (K1) 20/20/0  (K2) 1550/1550/0  (T) 246/246/0   changed: (K1) 100/95/0  (K2) 7750/7457/0  (T) 1230/1047/0   ok
+(b) n13/theta_2_3_9 minus edge 2 (0, 3): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7588/0  (T) 1210/1040/0   ok
+(b) n13/theta_2_3_9 minus edge 3 (3, 4): (K1) 40/40/0  (K2) 1676/1676/0  (T) 258/258/0   changed: (K1) 200/198/0  (K2) 8380/8128/0  (T) 1290/967/0   ok
+(b) n13/theta_2_3_9 minus edge 5 (0, 5): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7389/0  (T) 1210/1040/0   ok
+(b) n13/theta_2_3_9 minus edge 9 (8, 9): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/195/0  (K2) 8420/8080/0  (T) 1250/1070/0   ok
+(b) n13/theta_2_4_8 minus edge 0 (0, 2): (K1) 20/20/0  (K2) 1550/1550/0  (T) 246/246/0   changed: (K1) 100/99/0  (K2) 7750/7445/0  (T) 1230/1137/0   ok
+(b) n13/theta_2_4_8 minus edge 1 (2, 1): (K1) 20/20/0  (K2) 1550/1550/0  (T) 246/246/0   changed: (K1) 100/99/0  (K2) 7750/7427/0  (T) 1230/1023/0   ok
+(b) n13/theta_2_4_8 minus edge 2 (0, 3): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/99/0  (K2) 7770/7527/0  (T) 1210/1065/0   ok
+(b) n13/theta_2_4_8 minus edge 4 (4, 5): (K1) 40/40/0  (K2) 1680/1680/0  (T) 254/254/0   changed: (K1) 200/196/0  (K2) 8400/8196/0  (T) 1270/1028/0   ok
+(b) n13/theta_2_4_8 minus edge 6 (0, 6): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/99/0  (K2) 7770/7545/0  (T) 1210/974/0   ok
+(b) n13/theta_2_4_8 minus edge 10 (9, 10): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/195/0  (K2) 8420/8043/0  (T) 1250/1107/0   ok
+(b) n13/theta_2_5_7 minus edge 0 (0, 2): (K1) 20/20/0  (K2) 1550/1550/0  (T) 246/246/0   changed: (K1) 100/99/0  (K2) 7750/7503/0  (T) 1230/1093/0   ok
+(b) n13/theta_2_5_7 minus edge 1 (2, 1): (K1) 20/20/0  (K2) 1550/1550/0  (T) 246/246/0   changed: (K1) 100/97/0  (K2) 7750/7343/0  (T) 1230/942/0   ok
+(b) n13/theta_2_5_7 minus edge 2 (0, 3): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/97/0  (K2) 7770/7410/0  (T) 1210/1022/0   ok
+(b) n13/theta_2_5_7 minus edge 4 (4, 5): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/195/0  (K2) 8420/8096/0  (T) 1250/1097/0   ok
+(b) n13/theta_2_5_7 minus edge 7 (0, 7): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/100/0  (K2) 7770/7459/0  (T) 1210/1057/0   ok
+(b) n13/theta_2_5_7 minus edge 10 (9, 10): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/197/0  (K2) 8420/8101/0  (T) 1250/1017/0   ok
+(b) n13/theta_2_6_6 minus edge 0 (0, 2): (K1) 20/20/0  (K2) 1550/1550/0  (T) 246/246/0   changed: (K1) 100/100/0  (K2) 7750/7407/0  (T) 1230/1125/0   ok
+(b) n13/theta_2_6_6 minus edge 1 (2, 1): (K1) 20/20/0  (K2) 1550/1550/0  (T) 246/246/0   changed: (K1) 100/94/0  (K2) 7750/7490/0  (T) 1230/909/0   ok
+(b) n13/theta_2_6_6 minus edge 2 (0, 3): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/97/0  (K2) 7770/7440/0  (T) 1210/1056/0   ok
+(b) n13/theta_2_6_6 minus edge 5 (5, 6): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/196/0  (K2) 8420/8015/0  (T) 1250/1063/0   ok
+(b) n13/theta_2_6_6 minus edge 8 (0, 8): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/99/0  (K2) 7770/7362/0  (T) 1210/987/0   ok
+(b) n13/theta_2_6_6 minus edge 11 (10, 11): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/199/0  (K2) 8420/8130/0  (T) 1250/1118/0   ok
+(b) n13/theta_3_3_8 minus edge 0 (0, 2): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7450/0  (T) 1210/1067/0   ok
+(b) n13/theta_3_3_8 minus edge 1 (2, 3): (K1) 40/40/0  (K2) 1676/1676/0  (T) 258/258/0   changed: (K1) 200/197/0  (K2) 8380/7832/0  (T) 1290/1051/0   ok
+(b) n13/theta_3_3_8 minus edge 3 (0, 4): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/96/0  (K2) 7770/7453/0  (T) 1210/1022/0   ok
+(b) n13/theta_3_3_8 minus edge 4 (4, 5): (K1) 40/40/0  (K2) 1676/1676/0  (T) 258/258/0   changed: (K1) 200/196/0  (K2) 8380/7970/0  (T) 1290/1087/0   ok
+(b) n13/theta_3_3_8 minus edge 6 (0, 6): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/97/0  (K2) 7770/7505/0  (T) 1210/994/0   ok
+(b) n13/theta_3_3_8 minus edge 10 (9, 10): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/199/0  (K2) 8420/8261/0  (T) 1250/1051/0   ok
+(b) n13/theta_3_4_7 minus edge 0 (0, 2): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7503/0  (T) 1210/884/0   ok
+(b) n13/theta_3_4_7 minus edge 1 (2, 3): (K1) 40/40/0  (K2) 1676/1676/0  (T) 258/258/0   changed: (K1) 200/195/0  (K2) 8380/7915/0  (T) 1290/1173/0   ok
+(b) n13/theta_3_4_7 minus edge 3 (0, 4): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/99/0  (K2) 7770/7563/0  (T) 1210/965/0   ok
+(b) n13/theta_3_4_7 minus edge 5 (5, 6): (K1) 40/40/0  (K2) 1680/1680/0  (T) 254/254/0   changed: (K1) 200/195/0  (K2) 8400/8182/0  (T) 1270/987/0   ok
+(b) n13/theta_3_4_7 minus edge 7 (0, 7): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/99/0  (K2) 7770/7468/0  (T) 1210/1069/0   ok
+(b) n13/theta_3_4_7 minus edge 10 (9, 10): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/196/0  (K2) 8420/8112/0  (T) 1250/1077/0   ok
+(b) n13/theta_3_5_6 minus edge 0 (0, 2): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/99/0  (K2) 7770/7447/0  (T) 1210/1052/0   ok
+(b) n13/theta_3_5_6 minus edge 1 (2, 3): (K1) 40/40/0  (K2) 1676/1676/0  (T) 258/258/0   changed: (K1) 200/192/0  (K2) 8380/8099/0  (T) 1290/1070/0   ok
+(b) n13/theta_3_5_6 minus edge 3 (0, 4): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7436/0  (T) 1210/1032/0   ok
+(b) n13/theta_3_5_6 minus edge 5 (5, 6): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/195/0  (K2) 8420/8168/0  (T) 1250/1039/0   ok
+(b) n13/theta_3_5_6 minus edge 8 (0, 8): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7410/0  (T) 1210/1105/0   ok
+(b) n13/theta_3_5_6 minus edge 11 (10, 11): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/195/0  (K2) 8420/8164/0  (T) 1250/1111/0   ok
+(b) n13/theta_4_4_6 minus edge 0 (0, 2): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7455/0  (T) 1210/1075/0   ok
+(b) n13/theta_4_4_6 minus edge 2 (3, 4): (K1) 40/40/0  (K2) 1680/1680/0  (T) 254/254/0   changed: (K1) 200/195/0  (K2) 8400/7945/0  (T) 1270/977/0   ok
+(b) n13/theta_4_4_6 minus edge 4 (0, 5): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/99/0  (K2) 7770/7426/0  (T) 1210/1093/0   ok
+(b) n13/theta_4_4_6 minus edge 6 (6, 7): (K1) 40/40/0  (K2) 1680/1680/0  (T) 254/254/0   changed: (K1) 200/195/0  (K2) 8400/8068/0  (T) 1270/1026/0   ok
+(b) n13/theta_4_4_6 minus edge 8 (0, 8): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/98/0  (K2) 7770/7450/0  (T) 1210/1023/0   ok
+(b) n13/theta_4_4_6 minus edge 11 (10, 11): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/198/0  (K2) 8420/8093/0  (T) 1250/957/0   ok
+(b) n13/theta_4_5_5 minus edge 0 (0, 2): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/100/0  (K2) 7770/7548/0  (T) 1210/1051/0   ok
+(b) n13/theta_4_5_5 minus edge 2 (3, 4): (K1) 40/40/0  (K2) 1680/1680/0  (T) 254/254/0   changed: (K1) 200/199/0  (K2) 8400/8071/0  (T) 1270/1123/0   ok
+(b) n13/theta_4_5_5 minus edge 4 (0, 5): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/100/0  (K2) 7770/7543/0  (T) 1210/1059/0   ok
+(b) n13/theta_4_5_5 minus edge 6 (6, 7): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/197/0  (K2) 8420/8051/0  (T) 1250/1142/0   ok
+(b) n13/theta_4_5_5 minus edge 9 (0, 9): (K1) 20/20/0  (K2) 1554/1554/0  (T) 242/242/0   changed: (K1) 100/97/0  (K2) 7770/7376/0  (T) 1210/1104/0   ok
+(b) n13/theta_4_5_5 minus edge 11 (10, 11): (K1) 40/40/0  (K2) 1684/1684/0  (T) 250/250/0   changed: (K1) 200/199/0  (K2) 8420/8196/0  (T) 1250/1129/0   ok
+(b) n14/wedge_3_12 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/107/0  (K2) 10030/9769/0  (T) 1450/1216/0   ok
+(b) n14/wedge_3_12 minus edge 1 (1, 2): (K1) 80/80/0  (K2) 2200/2200/0  (T) 320/320/0   changed: (K1) 400/390/0  (K2) 11000/10571/0  (T) 1600/1342/0   ok
+(b) n14/wedge_3_12 minus edge 3 (0, 3): (K1) 22/22/0  (K2) 2006/2006/0  (T) 296/296/0   changed: (K1) 110/109/0  (K2) 10030/9703/0  (T) 1480/1286/0   ok
+(b) n14/wedge_3_12 minus edge 9 (8, 9): (K1) 80/80/0  (K2) 2220/2220/0  (T) 310/310/0   changed: (K1) 400/398/0  (K2) 11100/10657/0  (T) 1550/1348/0   ok
+(b) n14/wedge_5_10 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/105/0  (K2) 10030/9632/0  (T) 1450/1259/0   ok
+(b) n14/wedge_5_10 minus edge 2 (2, 3): (K1) 80/80/0  (K2) 2220/2220/0  (T) 304/304/0   changed: (K1) 400/394/0  (K2) 11100/10755/0  (T) 1520/1360/0   ok
+(b) n14/wedge_5_10 minus edge 5 (0, 5): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9654/0  (T) 1450/1296/0   ok
+(b) n14/wedge_5_10 minus edge 10 (9, 10): (K1) 80/80/0  (K2) 2220/2220/0  (T) 304/304/0   changed: (K1) 400/396/0  (K2) 11100/10828/0  (T) 1520/1336/0   ok
+(b) n14/wedge_6_9 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9724/0  (T) 1450/1224/0   ok
+(b) n14/wedge_6_9 minus edge 3 (3, 4): (K1) 80/80/0  (K2) 2220/2220/0  (T) 304/304/0   changed: (K1) 400/396/0  (K2) 11100/10726/0  (T) 1520/1347/0   ok
+(b) n14/wedge_6_9 minus edge 6 (0, 6): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/110/0  (K2) 10030/9788/0  (T) 1450/1226/0   ok
+(b) n14/wedge_6_9 minus edge 10 (9, 10): (K1) 80/80/0  (K2) 2220/2220/0  (T) 304/304/0   changed: (K1) 400/394/0  (K2) 11100/10662/0  (T) 1520/1246/0   ok
+(b) n14/wedge_7_8 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9772/0  (T) 1450/1279/0   ok
+(b) n14/wedge_7_8 minus edge 3 (3, 4): (K1) 80/80/0  (K2) 2220/2220/0  (T) 304/304/0   changed: (K1) 400/388/0  (K2) 11100/10746/0  (T) 1520/1307/0   ok
+(b) n14/wedge_7_8 minus edge 7 (0, 7): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9712/0  (T) 1450/1146/0   ok
+(b) n14/wedge_7_8 minus edge 11 (10, 11): (K1) 80/80/0  (K2) 2220/2220/0  (T) 304/304/0   changed: (K1) 400/394/0  (K2) 11100/10811/0  (T) 1520/1279/0   ok
+(b) n14/dumbbell_3_3_9 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 296/296/0   changed: (K1) 110/109/0  (K2) 10030/9683/0  (T) 1480/1255/0   ok
+(b) n14/dumbbell_3_3_9 minus edge 1 (1, 2): (K1) 44/44/0  (K2) 2164/2164/0  (T) 314/314/0   changed: (K1) 220/218/0  (K2) 10820/10525/0  (T) 1570/1342/0   ok
+(b) n14/dumbbell_3_3_9 minus edge 12 (11, 12): (K1) 22/22/0  (K2) 2006/2006/0  (T) 296/296/0   changed: (K1) 110/107/0  (K2) 10030/9819/0  (T) 1480/1261/0   ok
+(b) n14/dumbbell_3_3_9 minus edge 13 (12, 13): (K1) 44/44/0  (K2) 2164/2164/0  (T) 314/314/0   changed: (K1) 220/219/0  (K2) 10820/10458/0  (T) 1570/1376/0   ok
+(b) n14/dumbbell_3_5_7 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9685/0  (T) 1450/1223/0   ok
+(b) n14/dumbbell_3_5_7 minus edge 1 (1, 2): (K1) 44/44/0  (K2) 2164/2164/0  (T) 308/308/0   changed: (K1) 220/219/0  (K2) 10820/10501/0  (T) 1540/1230/0   ok
+(b) n14/dumbbell_3_5_7 minus edge 10 (9, 10): (K1) 22/22/0  (K2) 2006/2006/0  (T) 296/296/0   changed: (K1) 110/110/0  (K2) 10030/9767/0  (T) 1480/1179/0   ok
+(b) n14/dumbbell_3_5_7 minus edge 12 (11, 12): (K1) 44/44/0  (K2) 2172/2172/0  (T) 306/306/0   changed: (K1) 220/216/0  (K2) 10860/10607/0  (T) 1530/1257/0   ok
+(b) n14/dumbbell_3_6_6 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/107/0  (K2) 10030/9654/0  (T) 1450/1311/0   ok
+(b) n14/dumbbell_3_6_6 minus edge 1 (1, 2): (K1) 44/44/0  (K2) 2164/2164/0  (T) 308/308/0   changed: (K1) 220/215/0  (K2) 10820/10576/0  (T) 1540/1357/0   ok
+(b) n14/dumbbell_3_6_6 minus edge 9 (8, 9): (K1) 22/22/0  (K2) 2006/2006/0  (T) 296/296/0   changed: (K1) 110/108/0  (K2) 10030/9790/0  (T) 1480/1310/0   ok
+(b) n14/dumbbell_3_6_6 minus edge 12 (11, 12): (K1) 44/44/0  (K2) 2172/2172/0  (T) 306/306/0   changed: (K1) 220/216/0  (K2) 10860/10613/0  (T) 1530/1244/0   ok
+(b) n14/dumbbell_3_7_5 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9750/0  (T) 1450/1226/0   ok
+(b) n14/dumbbell_3_7_5 minus edge 1 (1, 2): (K1) 44/44/0  (K2) 2164/2164/0  (T) 308/308/0   changed: (K1) 220/215/0  (K2) 10820/10340/0  (T) 1540/1332/0   ok
+(b) n14/dumbbell_3_7_5 minus edge 8 (7, 8): (K1) 22/22/0  (K2) 2006/2006/0  (T) 296/296/0   changed: (K1) 110/108/0  (K2) 10030/9772/0  (T) 1480/1212/0   ok
+(b) n14/dumbbell_3_7_5 minus edge 11 (10, 11): (K1) 44/44/0  (K2) 2172/2172/0  (T) 306/306/0   changed: (K1) 220/217/0  (K2) 10860/10578/0  (T) 1530/1362/0   ok
+(b) n14/dumbbell_3_8_4 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9637/0  (T) 1450/1205/0   ok
+(b) n14/dumbbell_3_8_4 minus edge 1 (1, 2): (K1) 44/44/0  (K2) 2164/2164/0  (T) 308/308/0   changed: (K1) 220/215/0  (K2) 10820/10520/0  (T) 1540/1393/0   ok
+(b) n14/dumbbell_3_8_4 minus edge 7 (6, 7): (K1) 22/22/0  (K2) 2006/2006/0  (T) 296/296/0   changed: (K1) 110/110/0  (K2) 10030/9800/0  (T) 1480/1291/0   ok
+(b) n14/dumbbell_3_8_4 minus edge 11 (10, 11): (K1) 44/44/0  (K2) 2172/2172/0  (T) 306/306/0   changed: (K1) 220/216/0  (K2) 10860/10612/0  (T) 1530/1346/0   ok
+(b) n14/dumbbell_3_9_3 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9780/0  (T) 1450/1136/0   ok
+(b) n14/dumbbell_3_9_3 minus edge 1 (1, 2): (K1) 44/44/0  (K2) 2164/2164/0  (T) 308/308/0   changed: (K1) 220/218/0  (K2) 10820/10417/0  (T) 1540/1186/0   ok
+(b) n14/dumbbell_3_9_3 minus edge 6 (5, 6): (K1) 22/22/0  (K2) 2006/2006/0  (T) 296/296/0   changed: (K1) 110/110/0  (K2) 10030/9690/0  (T) 1480/1241/0   ok
+(b) n14/dumbbell_3_9_3 minus edge 10 (9, 10): (K1) 44/44/0  (K2) 2172/2172/0  (T) 306/306/0   changed: (K1) 220/217/0  (K2) 10860/10602/0  (T) 1530/1390/0   ok
+(b) n14/dumbbell_3_10_2 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9712/0  (T) 1450/1205/0   ok
+(b) n14/dumbbell_3_10_2 minus edge 1 (1, 2): (K1) 44/44/0  (K2) 2164/2164/0  (T) 308/308/0   changed: (K1) 220/216/0  (K2) 10820/10519/0  (T) 1540/1377/0   ok
+(b) n14/dumbbell_3_10_2 minus edge 5 (4, 5): (K1) 22/22/0  (K2) 2006/2006/0  (T) 296/296/0   changed: (K1) 110/108/0  (K2) 10030/9806/0  (T) 1480/1301/0   ok
+(b) n14/dumbbell_3_10_2 minus edge 10 (9, 10): (K1) 44/44/0  (K2) 2172/2172/0  (T) 306/306/0   changed: (K1) 220/220/0  (K2) 10860/10569/0  (T) 1530/1274/0   ok
+(b) n14/dumbbell_3_11_1 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9738/0  (T) 1450/1125/0   ok
+(b) n14/dumbbell_3_11_1 minus edge 1 (1, 2): (K1) 44/44/0  (K2) 2172/2172/0  (T) 304/304/0   changed: (K1) 220/211/0  (K2) 10860/10534/0  (T) 1520/1251/0   ok
+(b) n14/dumbbell_3_11_1 minus edge 4 (3, 4): (K1) 22/22/0  (K2) 2006/2006/0  (T) 296/296/0   changed: (K1) 110/107/0  (K2) 10030/9662/0  (T) 1480/1293/0   ok
+(b) n14/dumbbell_3_11_1 minus edge 9 (8, 9): (K1) 44/44/0  (K2) 2180/2180/0  (T) 302/302/0   changed: (K1) 220/217/0  (K2) 10900/10541/0  (T) 1510/1318/0   ok
+(b) n14/dumbbell_5_5_5 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9751/0  (T) 1450/1230/0   ok
+(b) n14/dumbbell_5_5_5 minus edge 2 (2, 3): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/219/0  (K2) 10860/10680/0  (T) 1500/1293/0   ok
+(b) n14/dumbbell_5_5_5 minus edge 10 (9, 10): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/107/0  (K2) 10030/9751/0  (T) 1450/1166/0   ok
+(b) n14/dumbbell_5_5_5 minus edge 12 (11, 12): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/216/0  (K2) 10860/10432/0  (T) 1500/1262/0   ok
+(b) n14/dumbbell_5_6_4 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/110/0  (K2) 10030/9711/0  (T) 1450/1150/0   ok
+(b) n14/dumbbell_5_6_4 minus edge 2 (2, 3): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/214/0  (K2) 10860/10604/0  (T) 1500/1238/0   ok
+(b) n14/dumbbell_5_6_4 minus edge 9 (8, 9): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9765/0  (T) 1450/1218/0   ok
+(b) n14/dumbbell_5_6_4 minus edge 12 (11, 12): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/212/0  (K2) 10860/10482/0  (T) 1500/1296/0   ok
+(b) n14/dumbbell_5_7_3 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/107/0  (K2) 10030/9684/0  (T) 1450/1282/0   ok
+(b) n14/dumbbell_5_7_3 minus edge 2 (2, 3): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/217/0  (K2) 10860/10640/0  (T) 1500/1352/0   ok
+(b) n14/dumbbell_5_7_3 minus edge 8 (7, 8): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9741/0  (T) 1450/1207/0   ok
+(b) n14/dumbbell_5_7_3 minus edge 11 (10, 11): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/218/0  (K2) 10860/10540/0  (T) 1500/1274/0   ok
+(b) n14/dumbbell_5_8_2 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9752/0  (T) 1450/1227/0   ok
+(b) n14/dumbbell_5_8_2 minus edge 2 (2, 3): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/216/0  (K2) 10860/10560/0  (T) 1500/1367/0   ok
+(b) n14/dumbbell_5_8_2 minus edge 7 (6, 7): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9823/0  (T) 1450/1148/0   ok
+(b) n14/dumbbell_5_8_2 minus edge 11 (10, 11): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/219/0  (K2) 10860/10559/0  (T) 1500/1236/0   ok
+(b) n14/dumbbell_5_9_1 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/107/0  (K2) 10030/9844/0  (T) 1450/1209/0   ok
+(b) n14/dumbbell_5_9_1 minus edge 2 (2, 3): (K1) 44/44/0  (K2) 2180/2180/0  (T) 296/296/0   changed: (K1) 220/218/0  (K2) 10900/10679/0  (T) 1480/1281/0   ok
+(b) n14/dumbbell_5_9_1 minus edge 6 (5, 6): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/110/0  (K2) 10030/9780/0  (T) 1450/1277/0   ok
+(b) n14/dumbbell_5_9_1 minus edge 10 (9, 10): (K1) 44/44/0  (K2) 2180/2180/0  (T) 296/296/0   changed: (K1) 220/216/0  (K2) 10900/10554/0  (T) 1480/1243/0   ok
+(b) n14/dumbbell_6_6_3 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9714/0  (T) 1450/1169/0   ok
+(b) n14/dumbbell_6_6_3 minus edge 3 (3, 4): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/216/0  (K2) 10860/10609/0  (T) 1500/1301/0   ok
+(b) n14/dumbbell_6_6_3 minus edge 9 (8, 9): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/110/0  (K2) 10030/9799/0  (T) 1450/1229/0   ok
+(b) n14/dumbbell_6_6_3 minus edge 12 (11, 12): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/217/0  (K2) 10860/10519/0  (T) 1500/1247/0   ok
+(b) n14/dumbbell_6_7_2 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/110/0  (K2) 10030/9805/0  (T) 1450/1219/0   ok
+(b) n14/dumbbell_6_7_2 minus edge 3 (3, 4): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/216/0  (K2) 10860/10343/0  (T) 1500/1364/0   ok
+(b) n14/dumbbell_6_7_2 minus edge 8 (7, 8): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/110/0  (K2) 10030/9725/0  (T) 1450/1206/0   ok
+(b) n14/dumbbell_6_7_2 minus edge 11 (10, 11): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/215/0  (K2) 10860/10504/0  (T) 1500/1370/0   ok
+(b) n14/dumbbell_6_8_1 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9763/0  (T) 1450/1330/0   ok
+(b) n14/dumbbell_6_8_1 minus edge 3 (3, 4): (K1) 44/44/0  (K2) 2180/2180/0  (T) 296/296/0   changed: (K1) 220/217/0  (K2) 10900/10551/0  (T) 1480/1296/0   ok
+(b) n14/dumbbell_6_8_1 minus edge 7 (6, 7): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/110/0  (K2) 10030/9740/0  (T) 1450/1178/0   ok
+(b) n14/dumbbell_6_8_1 minus edge 11 (10, 11): (K1) 44/44/0  (K2) 2180/2180/0  (T) 296/296/0   changed: (K1) 220/217/0  (K2) 10900/10564/0  (T) 1480/1215/0   ok
+(b) n14/dumbbell_7_7_1 minus edge 0 (0, 1): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9711/0  (T) 1450/1266/0   ok
+(b) n14/dumbbell_7_7_1 minus edge 3 (3, 4): (K1) 44/44/0  (K2) 2180/2180/0  (T) 296/296/0   changed: (K1) 220/214/0  (K2) 10900/10571/0  (T) 1480/1259/0   ok
+(b) n14/dumbbell_7_7_1 minus edge 8 (7, 8): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9719/0  (T) 1450/1200/0   ok
+(b) n14/dumbbell_7_7_1 minus edge 11 (10, 11): (K1) 44/44/0  (K2) 2180/2180/0  (T) 296/296/0   changed: (K1) 220/219/0  (K2) 10900/10477/0  (T) 1480/1364/0   ok
+(b) n14/theta_1_2_12 minus edge 0 (0, 1): (K1) 0/0/0  (K2) 1848/1848/0  (T) 280/280/0   changed: (K1) 0/0/0  (K2) 9240/8945/0  (T) 1400/1288/0   ok
+(b) n14/theta_1_2_12 minus edge 1 (0, 2): (K1) 22/22/0  (K2) 2002/2002/0  (T) 294/294/0   changed: (K1) 110/108/0  (K2) 10010/9655/0  (T) 1470/1205/0   ok
+(b) n14/theta_1_2_12 minus edge 2 (2, 1): (K1) 22/22/0  (K2) 2002/2002/0  (T) 294/294/0   changed: (K1) 110/109/0  (K2) 10010/9819/0  (T) 1470/1169/0   ok
+(b) n14/theta_1_2_12 minus edge 3 (0, 3): (K1) 22/22/0  (K2) 2006/2006/0  (T) 296/296/0   changed: (K1) 110/110/0  (K2) 10030/9813/0  (T) 1480/1249/0   ok
+(b) n14/theta_1_2_12 minus edge 9 (8, 9): (K1) 44/44/0  (K2) 2180/2180/0  (T) 302/302/0   changed: (K1) 220/217/0  (K2) 10900/10519/0  (T) 1510/1333/0   ok
+(b) n14/theta_1_4_10 minus edge 0 (0, 1): (K1) 0/0/0  (K2) 1848/1848/0  (T) 280/280/0   changed: (K1) 0/0/0  (K2) 9240/8968/0  (T) 1400/1173/0   ok
+(b) n14/theta_1_4_10 minus edge 1 (0, 2): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9827/0  (T) 1450/1216/0   ok
+(b) n14/theta_1_4_10 minus edge 3 (3, 4): (K1) 44/44/0  (K2) 2176/2176/0  (T) 300/300/0   changed: (K1) 220/215/0  (K2) 10880/10586/0  (T) 1500/1234/0   ok
+(b) n14/theta_1_4_10 minus edge 5 (0, 5): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/110/0  (K2) 10030/9750/0  (T) 1450/1182/0   ok
+(b) n14/theta_1_4_10 minus edge 10 (9, 10): (K1) 44/44/0  (K2) 2180/2180/0  (T) 296/296/0   changed: (K1) 220/217/0  (K2) 10900/10508/0  (T) 1480/1217/0   ok
+(b) n14/theta_1_5_9 minus edge 0 (0, 1): (K1) 0/0/0  (K2) 1848/1848/0  (T) 280/280/0   changed: (K1) 0/0/0  (K2) 9240/8928/0  (T) 1400/1245/0   ok
+(b) n14/theta_1_5_9 minus edge 1 (0, 2): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/110/0  (K2) 10030/9737/0  (T) 1450/1255/0   ok
+(b) n14/theta_1_5_9 minus edge 3 (3, 4): (K1) 44/44/0  (K2) 2180/2180/0  (T) 296/296/0   changed: (K1) 220/218/0  (K2) 10900/10565/0  (T) 1480/1162/0   ok
+(b) n14/theta_1_5_9 minus edge 6 (0, 6): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9633/0  (T) 1450/1277/0   ok
+(b) n14/theta_1_5_9 minus edge 10 (9, 10): (K1) 44/44/0  (K2) 2180/2180/0  (T) 296/296/0   changed: (K1) 220/216/0  (K2) 10900/10594/0  (T) 1480/1288/0   ok
+(b) n14/theta_1_6_8 minus edge 0 (0, 1): (K1) 0/0/0  (K2) 1848/1848/0  (T) 280/280/0   changed: (K1) 0/0/0  (K2) 9240/8883/0  (T) 1400/1285/0   ok
+(b) n14/theta_1_6_8 minus edge 1 (0, 2): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9783/0  (T) 1450/1247/0   ok
+(b) n14/theta_1_6_8 minus edge 4 (4, 5): (K1) 44/44/0  (K2) 2180/2180/0  (T) 296/296/0   changed: (K1) 220/218/0  (K2) 10900/10585/0  (T) 1480/1376/0   ok
+(b) n14/theta_1_6_8 minus edge 7 (0, 7): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9841/0  (T) 1450/1119/0   ok
+(b) n14/theta_1_6_8 minus edge 11 (10, 11): (K1) 44/44/0  (K2) 2180/2180/0  (T) 296/296/0   changed: (K1) 220/216/0  (K2) 10900/10602/0  (T) 1480/1311/0   ok
+(b) n14/theta_1_7_7 minus edge 0 (0, 1): (K1) 0/0/0  (K2) 1848/1848/0  (T) 280/280/0   changed: (K1) 0/0/0  (K2) 9240/8949/0  (T) 1400/1146/0   ok
+(b) n14/theta_1_7_7 minus edge 1 (0, 2): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/105/0  (K2) 10030/9539/0  (T) 1450/1326/0   ok
+(b) n14/theta_1_7_7 minus edge 4 (4, 5): (K1) 44/44/0  (K2) 2180/2180/0  (T) 296/296/0   changed: (K1) 220/215/0  (K2) 10900/10572/0  (T) 1480/1265/0   ok
+(b) n14/theta_1_7_7 minus edge 8 (0, 8): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9780/0  (T) 1450/1165/0   ok
+(b) n14/theta_1_7_7 minus edge 11 (10, 11): (K1) 44/44/0  (K2) 2180/2180/0  (T) 296/296/0   changed: (K1) 220/217/0  (K2) 10900/10509/0  (T) 1480/1300/0   ok
+(b) n14/theta_2_3_10 minus edge 0 (0, 2): (K1) 22/22/0  (K2) 2002/2002/0  (T) 294/294/0   changed: (K1) 110/110/0  (K2) 10010/9685/0  (T) 1470/1337/0   ok
+(b) n14/theta_2_3_10 minus edge 1 (2, 1): (K1) 22/22/0  (K2) 2002/2002/0  (T) 294/294/0   changed: (K1) 110/108/0  (K2) 10010/9661/0  (T) 1470/1222/0   ok
+(b) n14/theta_2_3_10 minus edge 2 (0, 3): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/107/0  (K2) 10030/9677/0  (T) 1450/1260/0   ok
+(b) n14/theta_2_3_10 minus edge 3 (3, 4): (K1) 44/44/0  (K2) 2164/2164/0  (T) 308/308/0   changed: (K1) 220/215/0  (K2) 10820/10539/0  (T) 1540/1383/0   ok
+(b) n14/theta_2_3_10 minus edge 5 (0, 5): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9684/0  (T) 1450/1199/0   ok
+(b) n14/theta_2_3_10 minus edge 10 (9, 10): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/220/0  (K2) 10860/10570/0  (T) 1500/1284/0   ok
+(b) n14/theta_2_4_9 minus edge 0 (0, 2): (K1) 22/22/0  (K2) 2002/2002/0  (T) 294/294/0   changed: (K1) 110/106/0  (K2) 10010/9645/0  (T) 1470/1253/0   ok
+(b) n14/theta_2_4_9 minus edge 1 (2, 1): (K1) 22/22/0  (K2) 2002/2002/0  (T) 294/294/0   changed: (K1) 110/106/0  (K2) 10010/9646/0  (T) 1470/1243/0   ok
+(b) n14/theta_2_4_9 minus edge 2 (0, 3): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9641/0  (T) 1450/1344/0   ok
+(b) n14/theta_2_4_9 minus edge 4 (4, 5): (K1) 44/44/0  (K2) 2168/2168/0  (T) 304/304/0   changed: (K1) 220/217/0  (K2) 10840/10454/0  (T) 1520/1223/0   ok
+(b) n14/theta_2_4_9 minus edge 6 (0, 6): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9792/0  (T) 1450/1143/0   ok
+(b) n14/theta_2_4_9 minus edge 10 (9, 10): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/218/0  (K2) 10860/10618/0  (T) 1500/1292/0   ok
+(b) n14/theta_2_5_8 minus edge 0 (0, 2): (K1) 22/22/0  (K2) 2002/2002/0  (T) 294/294/0   changed: (K1) 110/109/0  (K2) 10010/9674/0  (T) 1470/1210/0   ok
+(b) n14/theta_2_5_8 minus edge 1 (2, 1): (K1) 22/22/0  (K2) 2002/2002/0  (T) 294/294/0   changed: (K1) 110/108/0  (K2) 10010/9817/0  (T) 1470/1164/0   ok
+(b) n14/theta_2_5_8 minus edge 2 (0, 3): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/110/0  (K2) 10030/9736/0  (T) 1450/1314/0   ok
+(b) n14/theta_2_5_8 minus edge 4 (4, 5): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/216/0  (K2) 10860/10597/0  (T) 1500/1299/0   ok
+(b) n14/theta_2_5_8 minus edge 7 (0, 7): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9788/0  (T) 1450/1346/0   ok
+(b) n14/theta_2_5_8 minus edge 11 (10, 11): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/217/0  (K2) 10860/10523/0  (T) 1500/1214/0   ok
+(b) n14/theta_2_6_7 minus edge 0 (0, 2): (K1) 22/22/0  (K2) 2002/2002/0  (T) 294/294/0   changed: (K1) 110/107/0  (K2) 10010/9590/0  (T) 1470/1256/0   ok
+(b) n14/theta_2_6_7 minus edge 1 (2, 1): (K1) 22/22/0  (K2) 2002/2002/0  (T) 294/294/0   changed: (K1) 110/108/0  (K2) 10010/9749/0  (T) 1470/1219/0   ok
+(b) n14/theta_2_6_7 minus edge 2 (0, 3): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9692/0  (T) 1450/1319/0   ok
+(b) n14/theta_2_6_7 minus edge 5 (5, 6): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/217/0  (K2) 10860/10499/0  (T) 1500/1409/0   ok
+(b) n14/theta_2_6_7 minus edge 8 (0, 8): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/107/0  (K2) 10030/9676/0  (T) 1450/1175/0   ok
+(b) n14/theta_2_6_7 minus edge 11 (10, 11): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/217/0  (K2) 10860/10471/0  (T) 1500/1310/0   ok
+(b) n14/theta_3_3_9 minus edge 0 (0, 2): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9729/0  (T) 1450/1207/0   ok
+(b) n14/theta_3_3_9 minus edge 1 (2, 3): (K1) 44/44/0  (K2) 2164/2164/0  (T) 308/308/0   changed: (K1) 220/216/0  (K2) 10820/10477/0  (T) 1540/1265/0   ok
+(b) n14/theta_3_3_9 minus edge 3 (0, 4): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/110/0  (K2) 10030/9872/0  (T) 1450/1269/0   ok
+(b) n14/theta_3_3_9 minus edge 4 (4, 5): (K1) 44/44/0  (K2) 2164/2164/0  (T) 308/308/0   changed: (K1) 220/216/0  (K2) 10820/10557/0  (T) 1540/1376/0   ok
+(b) n14/theta_3_3_9 minus edge 6 (0, 6): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9793/0  (T) 1450/1308/0   ok
+(b) n14/theta_3_3_9 minus edge 10 (9, 10): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/216/0  (K2) 10860/10594/0  (T) 1500/1205/0   ok
+(b) n14/theta_3_4_8 minus edge 0 (0, 2): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9708/0  (T) 1450/1251/0   ok
+(b) n14/theta_3_4_8 minus edge 1 (2, 3): (K1) 44/44/0  (K2) 2164/2164/0  (T) 308/308/0   changed: (K1) 220/213/0  (K2) 10820/10332/0  (T) 1540/1355/0   ok
+(b) n14/theta_3_4_8 minus edge 3 (0, 4): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/107/0  (K2) 10030/9686/0  (T) 1450/1201/0   ok
+(b) n14/theta_3_4_8 minus edge 5 (5, 6): (K1) 44/44/0  (K2) 2168/2168/0  (T) 304/304/0   changed: (K1) 220/218/0  (K2) 10840/10573/0  (T) 1520/1358/0   ok
+(b) n14/theta_3_4_8 minus edge 7 (0, 7): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/110/0  (K2) 10030/9637/0  (T) 1450/1256/0   ok
+(b) n14/theta_3_4_8 minus edge 11 (10, 11): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/215/0  (K2) 10860/10329/0  (T) 1500/1409/0   ok
+(b) n14/theta_3_5_7 minus edge 0 (0, 2): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9738/0  (T) 1450/1282/0   ok
+(b) n14/theta_3_5_7 minus edge 1 (2, 3): (K1) 44/44/0  (K2) 2164/2164/0  (T) 308/308/0   changed: (K1) 220/213/0  (K2) 10820/10310/0  (T) 1540/1272/0   ok
+(b) n14/theta_3_5_7 minus edge 3 (0, 4): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9547/0  (T) 1450/1333/0   ok
+(b) n14/theta_3_5_7 minus edge 5 (5, 6): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/214/0  (K2) 10860/10566/0  (T) 1500/1247/0   ok
+(b) n14/theta_3_5_7 minus edge 8 (0, 8): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/110/0  (K2) 10030/9797/0  (T) 1450/1294/0   ok
+(b) n14/theta_3_5_7 minus edge 11 (10, 11): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/213/0  (K2) 10860/10525/0  (T) 1500/1262/0   ok
+(b) n14/theta_3_6_6 minus edge 0 (0, 2): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9785/0  (T) 1450/1284/0   ok
+(b) n14/theta_3_6_6 minus edge 1 (2, 3): (K1) 44/44/0  (K2) 2164/2164/0  (T) 308/308/0   changed: (K1) 220/217/0  (K2) 10820/10442/0  (T) 1540/1181/0   ok
+(b) n14/theta_3_6_6 minus edge 3 (0, 4): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9693/0  (T) 1450/1241/0   ok
+(b) n14/theta_3_6_6 minus edge 6 (6, 7): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/219/0  (K2) 10860/10638/0  (T) 1500/1266/0   ok
+(b) n14/theta_3_6_6 minus edge 9 (0, 9): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9709/0  (T) 1450/1299/0   ok
+(b) n14/theta_3_6_6 minus edge 12 (11, 12): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/217/0  (K2) 10860/10638/0  (T) 1500/1219/0   ok
+(b) n14/theta_4_4_7 minus edge 0 (0, 2): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9891/0  (T) 1450/1214/0   ok
+(b) n14/theta_4_4_7 minus edge 2 (3, 4): (K1) 44/44/0  (K2) 2168/2168/0  (T) 304/304/0   changed: (K1) 220/217/0  (K2) 10840/10511/0  (T) 1520/1262/0   ok
+(b) n14/theta_4_4_7 minus edge 4 (0, 5): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/106/0  (K2) 10030/9702/0  (T) 1450/1176/0   ok
+(b) n14/theta_4_4_7 minus edge 6 (6, 7): (K1) 44/44/0  (K2) 2168/2168/0  (T) 304/304/0   changed: (K1) 220/218/0  (K2) 10840/10634/0  (T) 1520/1318/0   ok
+(b) n14/theta_4_4_7 minus edge 8 (0, 8): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/108/0  (K2) 10030/9764/0  (T) 1450/1236/0   ok
+(b) n14/theta_4_4_7 minus edge 11 (10, 11): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/216/0  (K2) 10860/10494/0  (T) 1500/1236/0   ok
+(b) n14/theta_4_5_6 minus edge 0 (0, 2): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9672/0  (T) 1450/1273/0   ok
+(b) n14/theta_4_5_6 minus edge 2 (3, 4): (K1) 44/44/0  (K2) 2168/2168/0  (T) 304/304/0   changed: (K1) 220/217/0  (K2) 10840/10527/0  (T) 1520/1295/0   ok
+(b) n14/theta_4_5_6 minus edge 4 (0, 5): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9659/0  (T) 1450/1335/0   ok
+(b) n14/theta_4_5_6 minus edge 6 (6, 7): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/216/0  (K2) 10860/10512/0  (T) 1500/1297/0   ok
+(b) n14/theta_4_5_6 minus edge 9 (0, 9): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/109/0  (K2) 10030/9605/0  (T) 1450/1298/0   ok
+(b) n14/theta_4_5_6 minus edge 12 (11, 12): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/218/0  (K2) 10860/10566/0  (T) 1500/1368/0   ok
+(b) n14/theta_5_5_5 minus edge 0 (0, 2): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/110/0  (K2) 10030/9824/0  (T) 1450/1203/0   ok
+(b) n14/theta_5_5_5 minus edge 2 (3, 4): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/219/0  (K2) 10860/10585/0  (T) 1500/1329/0   ok
+(b) n14/theta_5_5_5 minus edge 5 (0, 6): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/107/0  (K2) 10030/9796/0  (T) 1450/1274/0   ok
+(b) n14/theta_5_5_5 minus edge 7 (7, 8): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/219/0  (K2) 10860/10507/0  (T) 1500/1312/0   ok
+(b) n14/theta_5_5_5 minus edge 10 (0, 10): (K1) 22/22/0  (K2) 2006/2006/0  (T) 290/290/0   changed: (K1) 110/110/0  (K2) 10030/9813/0  (T) 1450/1270/0   ok
+(b) n14/theta_5_5_5 minus edge 12 (11, 12): (K1) 44/44/0  (K2) 2172/2172/0  (T) 300/300/0   changed: (K1) 220/216/0  (K2) 10860/10609/0  (T) 1500/1237/0   ok
+
+in the lines above: compared/true/disagreements; true and false are the verdicts of the printed conditions
+(a) the 296 instances of the theorem, 1776 random patterns
+                                    compared        true       false  disagreements
+    orders                         5,504,448   5,504,448           0              0
+    (K1)                              38,184      19,074      19,110              0
+    (K1), all legs of a vertex         2,064         327       1,737              0
+    (K2)                           1,766,148     683,382   1,082,766              0
+    (T)                              231,924       1,179     230,745              0
+    expression against clauses     7,308,780   6,206,904   1,101,876              0
+    labels that only one of the two programs has, or has twice: 0
+    formulas made of the statements that were compared: 296 of 296 identical to the certified ones
+(b) 317 graphs with one edge deleted, 523 instances (graph, rotation system): the patterns of 634 thrackles
+                                    compared        true       false  disagreements
+    orders                         2,366,556   2,366,556           0              0
+    (K1)                              10,084      10,084           0              0
+    (K1), all legs of a vertex           304         304           0              0
+    (K2)                             592,488     592,488           0              0
+    (T)                               86,908      86,908           0              0
+    expression against clauses     2,969,128   2,969,128           0              0
+    labels that only one of the two programs has, or has twice: 0
+    thrackles on which every statement is true for both programs: 634 of 634
+(b) the same instances: 3170 patterns of thrackles changed in one to three places
+                                    compared        true       false  disagreements
+    orders                        11,832,780  11,832,780           0              0
+    (K1)                              50,420      49,615         805              0
+    (K1), all legs of a vertex         1,520       1,471          49              0
+    (K2)                           2,962,440   2,865,435      97,005              0
+    (T)                              434,540     370,302      64,238              0
+    expression against clauses    14,845,640  14,747,830      97,810              0
+    labels that only one of the two programs has, or has twice: 0
+time 689s
+RESULT: no disagreement between thrackle/conditions.py and the printed conditions

@@ -1,0 +1,19 @@
+Test of the check for 15 vertices (28 November 2026): `formula check 15 CASE FILE.lrat` is offered the
+rewritten certificate of another case, and then a certificate of its own case.  The first two must be
+rejected, the third accepted.  The last line of each block is added by the script: exit status, the case,
+the case from which the certificate comes, and the elapsed time.
+
+c n15/theta_1_6_9_rot1: formula made here, 1081612 clauses, 327183 variables; proof: 2064724 steps
+c formula and proof 18718 ms, check 10493 ms
+s NOT VERIFIED
+exit 1; case theta_1_6_9_rot1, certificate of theta_1_6_9_rot0; 30 s
+
+c n15/theta_3_6_7_rot0: formula made here, 1087367 clauses, 328855 variables; proof: 2332680 steps
+c formula and proof 17969 ms, check 10246 ms
+s NOT VERIFIED
+exit 1; case theta_3_6_7_rot0, certificate of theta_4_6_6_rot1; 29 s
+
+c n15/theta_4_6_6_rot1: formula made here, 1087182 clauses, 328792 variables; proof: 2332680 steps
+c formula and proof 18099 ms, check 92637 ms
+s VERIFIED (Std.Tactic.BVDecide.LRAT.check returned true for Thrackle.formulaOf)
+exit 0; case theta_4_6_6_rot1, certificate of theta_4_6_6_rot1; 113 s

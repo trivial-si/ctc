@@ -1,0 +1,4 @@
+The 0 cases that the first machine is solving and no other machine (29 November 2026, 22:53 CET; it solves up to
+12 at a time).  Columns: case, begun (CET), hours so far, hours left as the forecast expects them
+(rough: single cases differ by a factor of 2 either way).  Those first that are expected to take longest.
+

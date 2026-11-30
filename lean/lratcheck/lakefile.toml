@@ -1,0 +1,7 @@
+name = "lratcheck"
+version = "0.1.0"
+defaultTargets = ["lratcheck"]
+
+[[lean_exe]]
+name = "lratcheck"
+root = "LratCheck"

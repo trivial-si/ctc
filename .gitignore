@@ -1,0 +1,32 @@
+# Lean build outputs
+.lake/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local verification outputs and compiled C/C++ helpers
+/out/
+/build/
+tools/drat-trim
+tests/engine/engine_count
+tests/engine/engine_sample
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.bbl
+*.blg
+
+# OS/editor files
+.DS_Store
+*~

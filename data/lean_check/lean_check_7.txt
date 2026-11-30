@@ -1,0 +1,10 @@
+N=7: 8 formulas (0 already verified, 8 to do); the formula is made by the Lean program, the proof comes from the stored certificate; an answer counts when it is VERIFIED(formulaOf)
+wedge_3_5_rot1               VERIFIED(formulaOf)  cnf f60b79c71ef6ee05 proof 435c71fa3b12eaa6  [replay 0s, lean+wait 0s, proof 0 MB, lrat 0 MB]
+theta_1_2_5_rot1             VERIFIED(formulaOf)  cnf 7ae3d3f73e02b07b proof 27d66df36de4a0a1  [replay 0s, lean+wait 0s, proof 0 MB, lrat 0 MB]
+theta_2_3_3_rot0             VERIFIED(formulaOf)  cnf 969b270fff451010 proof 8588b47e6914dbae  [replay 0s, lean+wait 0s, proof 0 MB, lrat 0 MB]
+theta_2_3_3_rot1             VERIFIED(formulaOf)  cnf 5f3a2bfb604e84c5 proof 2eba5924ace56404  [replay 0s, lean+wait 0s, proof 0 MB, lrat 0 MB]
+wedge_3_5_rot0               VERIFIED(formulaOf)  cnf dd39b7a1917b140e proof 74e19c034f6afc97  [replay 0s, lean+wait 2s, proof 0 MB, lrat 0 MB]
+dumbbell_3_3_2_rot1          VERIFIED(formulaOf)  cnf 84a0b25b2d655b83 proof 9722138140662f3f  [replay 0s, lean+wait 2s, proof 0 MB, lrat 0 MB]
+dumbbell_3_3_2_rot0          VERIFIED(formulaOf)  cnf a02dca4055f61c31 proof 5e405f4986f9ec76  [replay 0s, lean+wait 4s, proof 0 MB, lrat 0 MB]
+theta_1_2_5_rot0             VERIFIED(formulaOf)  cnf 21c08148635e8276 proof a5f15aca41aca671  [replay 0s, lean+wait 4s, proof 0 MB, lrat 0 MB]
+N=7: 8 formulas, without a verified proof: 0

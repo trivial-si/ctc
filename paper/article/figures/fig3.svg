@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 118" width="470" height="118" font-family="KaTeX_Main, 'Latin Modern Roman', 'Liberation Serif', serif" font-size="13">
+<path d="M74.0,48.0 L59.0,74.0 L29.0,74.0 L14.0,48.0 L29.0,22.0 L59.0,22.0 Z" fill="none" stroke="#16191f" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M74.0,48.0 L89.0,22.0 L119.0,22.0 L134.0,48.0 L119.0,74.0 L89.0,74.0 Z" fill="none" stroke="#16191f" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M226.0,48.0 L211.0,74.0 L181.0,74.0 L166.0,48.0 L181.0,22.0 L211.0,22.0 Z" fill="none" stroke="#16191f" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M269.0,48.0 L287.7,22.3 L317.8,32.1 L317.8,63.9 L287.7,73.7 Z" fill="none" stroke="#16191f" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M226.0,48.0 L247.5,48.0 L269.0,48.0" fill="none" stroke="#16191f" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M356.0,48.0 L382.0,18.0 L418.0,18.0 L444.0,48.0" fill="none" stroke="#16191f" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M356.0,48.0 L400.0,48.0 L444.0,48.0" fill="none" stroke="#16191f" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M356.0,48.0 L382.0,78.0 L418.0,78.0 L444.0,48.0" fill="none" stroke="#16191f" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="74.0" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="59.0" cy="74.0" r="2.7" fill="#16191f"/>
+<circle cx="29.0" cy="74.0" r="2.7" fill="#16191f"/>
+<circle cx="14.0" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="29.0" cy="22.0" r="2.7" fill="#16191f"/>
+<circle cx="59.0" cy="22.0" r="2.7" fill="#16191f"/>
+<circle cx="74.0" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="89.0" cy="22.0" r="2.7" fill="#16191f"/>
+<circle cx="119.0" cy="22.0" r="2.7" fill="#16191f"/>
+<circle cx="134.0" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="119.0" cy="74.0" r="2.7" fill="#16191f"/>
+<circle cx="89.0" cy="74.0" r="2.7" fill="#16191f"/>
+<circle cx="226.0" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="211.0" cy="74.0" r="2.7" fill="#16191f"/>
+<circle cx="181.0" cy="74.0" r="2.7" fill="#16191f"/>
+<circle cx="166.0" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="181.0" cy="22.0" r="2.7" fill="#16191f"/>
+<circle cx="211.0" cy="22.0" r="2.7" fill="#16191f"/>
+<circle cx="269.0" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="287.7" cy="22.3" r="2.7" fill="#16191f"/>
+<circle cx="317.8" cy="32.1" r="2.7" fill="#16191f"/>
+<circle cx="317.8" cy="63.9" r="2.7" fill="#16191f"/>
+<circle cx="287.7" cy="73.7" r="2.7" fill="#16191f"/>
+<circle cx="226.0" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="247.5" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="269.0" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="356.0" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="382.0" cy="18.0" r="2.7" fill="#16191f"/>
+<circle cx="418.0" cy="18.0" r="2.7" fill="#16191f"/>
+<circle cx="444.0" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="356.0" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="400.0" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="444.0" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="356.0" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="382.0" cy="78.0" r="2.7" fill="#16191f"/>
+<circle cx="418.0" cy="78.0" r="2.7" fill="#16191f"/>
+<circle cx="444.0" cy="48.0" r="2.7" fill="#16191f"/>
+<circle cx="74.0" cy="48.0" r="4.3" fill="#16191f"/>
+<circle cx="226.0" cy="48.0" r="4.3" fill="#16191f"/>
+<circle cx="269.0" cy="48.0" r="4.3" fill="#16191f"/>
+<circle cx="356.0" cy="48.0" r="4.3" fill="#16191f"/>
+<circle cx="444.0" cy="48.0" r="4.3" fill="#16191f"/>
+<text x="74.0" y="108.0" text-anchor="middle" font-size="13" fill="#6a7380" >figure-eight</text>
+<text x="247.0" y="108.0" text-anchor="middle" font-size="13" fill="#6a7380" >dumbbell</text>
+<text x="400.0" y="108.0" text-anchor="middle" font-size="13" fill="#6a7380" >theta graph</text>
+</svg>

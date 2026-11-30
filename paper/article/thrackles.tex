@@ -1,0 +1,1710 @@
+% Conway's thrackle conjecture: an upper bound of 5n/4.
+%
+% Upgraded from paper-15 to 16 vertices (244 graphs, 488 formulas) and m <= floor(5(n-1)/4),
+% compiled directly with pdflatex.
+% Figures: figures/fig1.pdf .. fig5.pdf (from figures/figs.py).
+% Open placeholders are marked \todo{...}.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{condT}{Condition (T)}
+\newtheorem*{condK}{Condition (K)}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\FF}{\mathbb{F}_2}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\title{Conway's thrackle conjecture:\\ an upper bound of $5n/4$}
+\author{Ivan Filkovi\'c\\{\small\href{https://trivial.si}{trivial.si}}}
+\date{Draft of 30 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A thrackle is a drawing of a graph in the plane in which every two edges meet exactly once,
+either at a common endpoint or at a proper crossing. Conway conjectured that a thrackleable
+graph has at most as many edges as vertices. We prove, with computer assistance, that this
+holds for all graphs with at most $16$ vertices, extending the previous threshold of $12$. From
+the Jordan curve theorem we derive two purely local necessary conditions on the crossing
+pattern of a thrackle and encode them as Boolean formulas; for $244$ minimal graphs ($488$
+rotation-system cases), a satisfiability solver refutes every formula. For all $384$ cases up
+to $15$ vertices, archived LRAT certificates are checked by Lean's standard-library checker
+against formulas generated directly by a Lean encoder; for the $104$ cases at $16$ vertices,
+where proofs reach $18.4$~GiB, the solver streams LRAT proofs directly into a streaming Lean
+checker built on the same verified primitives. Soundness of the encoder and of both checkers is
+proved in Lean's kernel, with checking executed as compiled code; an elementary
+$H_1(S^2;\FF)=0$ parity lemma independently excludes $250$ of the $488$ cases ($50$ of the
+$104$ at $16$ vertices) without computation. A face-only discharging argument then yields
+$m\le\lfloor\frac{5}{4}(n-1)\rfloor$ for every thrackleable graph with $n\ge5$ vertices and
+$m$ edges (and $m\le\lfloor\frac{5}{4}(n-2)\rfloor$ if bipartite with $n\ge10$), improving the
+previous best constant $4/3$ from $2026$. Finally, we prove analytically that the constant
+$5/4$ is best possible from the $16$-vertex threshold and surface-embedding properties alone,
+via a stretched all-decagon hexagonal lattice.
+\end{abstract}
+
+\section{Introduction}
+
+A \emph{drawing} of a finite simple graph represents the vertices by distinct points of the
+plane and the edges by simple arcs that join their ends and pass through no other vertex. A
+drawing is a \emph{thrackle} if any two edges have exactly one point in common: a common end, or
+a point at which they cross (Figure~\ref{fig:thrackle}); touching is not allowed. A graph with
+such a drawing is \emph{thrackleable}. Conway conjectured in the 1960s that a thrackleable
+graph has at most as many edges as vertices; see \cite{Woodall71}.
+
+Throughout, $n$ and $m$ denote the numbers of vertices and edges of a graph. Lov\'asz, Pach
+and Szegedy \cite{LPS97} proved $m\le 2n-3$ (for $n\ge2$) for thrackleable graphs, and Cairns
+and Nikolayevsky \cite{CN00} proved $m\le\frac32(n-1)$. A series of papers, several of them
+computer-assisted, lowered the constant $c$ in bounds of the form $m\le cn$ or $m\le c(n-1)$:
+to $\frac{167}{117}<1.428$ in \cite{FP11} and, in further steps \cite{GX17,FP19,Xu21}, to
+$\frac{18}{13}<1.385$ in \cite{Toth26,Scoppetto26}; see \cite{Simon26} for the history. In
+October 2026 Simon \cite{Simon26} and, independently on the same day, Tomar \cite{Tomar26}
+announced $m\le\lfloor\frac43(n-1)\rfloor$ for $n\ge4$. Simon's argument uses Conway's
+conjecture for graphs with at most $12$ vertices, which Pammer \cite[Observation~5.16]{Pammer14}
+verified by computer and which Simon verified again; he also shows that his argument cannot
+give a constant below $\frac43$ from this input. Tomar avoids \cite{Pammer14} by excluding
+$23$ targeted graphs on at most $12$ vertices (notably $\mathrm{DB}(6,8,-1)$ and
+$\mathrm{DB}(6,10,-3)$) via Fulek--Pach planarity backtracking, with both the discharging
+deduction (from five axiomatised thrackle properties) and the $K_5$/$K_{3,3}$ minor
+certificates of the search checked in Lean~4.
+
+\begin{theorem}[computer-assisted]\label{thm:P16}
+A graph with at most $16$ vertices and more edges than vertices is not thrackleable.
+\end{theorem}
+
+\begin{theorem}[computer-assisted]\label{thm:bound}
+Every thrackleable graph with $n\ge5$ vertices and $m$ edges satisfies
+\[
+  m\;\le\;\Bigl\lfloor\frac{5(n-1)}{4}\Bigr\rfloor ,
+\]
+and if the graph is bipartite with $n\ge10$, then $m\le\lfloor\frac{5(n-2)}{4}\rfloor$.
+\end{theorem}
+
+Theorem~\ref{thm:bound} depends on the computation only through Theorem~\ref{thm:P16}, from
+which it follows by a short face-only discharging argument (Section~\ref{sec:bound}). For
+$n\le16$, Theorem~\ref{thm:P16} gives the stronger bound $m\le n$, so Theorem~\ref{thm:bound}
+is of interest for $n\ge17$; its leading constant is $\frac{5}{4}=1.25$ (for $n=100$, at most
+$123$ edges, or $122$ if bipartite, against $132$ from $\frac43$; for $n=1000$, at most $1248$
+against $1332$). In contrast to the intermediate $15$-vertex threshold---which already yields
+$m\le\lfloor(19n-20)/15\rfloor$ ($\frac{19}{15}\approx1.2667$, leaving a small gap above a
+$43/34\approx1.2647$ plane-graph construction; Remark~\ref{rem:n15})---the constant $\frac54$
+is \emph{exact} for the $16$-vertex threshold: no argument using only Theorem~\ref{thm:P16} and
+the cellular-embedding properties of Lemma~\ref{lem:faces} can improve the asymptotic constant
+below $\frac54$ (Proposition~\ref{prop:sharp}).
+
+The proof of Theorem~\ref{thm:P16} has a mathematical part and a computational part. A
+thrackle determines a \emph{crossing pattern}: which way any two edges cross, in which order
+an edge meets the others, and the cyclic order of the edges at each vertex. In
+Section~\ref{sec:conditions} we prove that every crossing pattern satisfies two conditions,
+\textup{(T)} and \textup{(K)}, which express the Jordan curve theorem for certain closed
+curves made of pieces of edges (Proposition~\ref{prop:necessity}). A graph with at most $16$
+vertices and more edges than vertices contains a cycle of length $4$, which is not
+thrackleable, or one of $244$ specific graphs (Lemma~\ref{lem:shapes}). For each of these
+graphs and each of two rotation systems, which suffice by symmetry
+(Lemma~\ref{lem:rotations}), a satisfiability solver shows that the formulas written for
+\textup{(T)} and \textup{(K)} have no solution, and a formal proof shows that every
+\emph{abstract pattern} that satisfies \textup{(T)} and \textup{(K)} would give a solution. So
+there is no such pattern (Proposition~\ref{prop:unsat}); an abstract pattern is a choice of
+the combinatorial data, whether or not it comes from a drawing. In addition, an elementary
+mod-$2$ homology lemma (Lemma~\ref{lem:parity-all}) independently excludes $250$ of the $488$
+rotation-system cases ($50$ of the $104$ at $16$ vertices) without computation.
+
+Conceptually, this approach sits at the junction of topological graph theory and certified
+SAT solving. Generalised thrackles are governed by modulo-$2$ crossing parity, in the spirit
+of the Hanani--Tutte theorem \cite{Tutte70,Schaefer13}; here we pair a modulo-$2$ separation
+condition~\textup{(T)} with an integer-valued signed crossing condition~\textup{(K2)} (and
+Remark~\ref{rem:K} illustrates that \textup{(T)} alone already fails on the $5$-vertex
+figure-eight). While deciding realisability of general abstract topological graphs is
+$\mathsf{NP}$-hard \cite{Kratochvil91} and existing SAT frameworks for simple drawings target
+complete graphs via rotation systems and Kyn\v{c}l's local characterisation
+\cite{Kyncl20,BergoldEtAl23,BergoldScheucher25}, for sparse thrackles the rotation system does
+not determine crossing orders or signs; encoding the necessary local conditions \textup{(T)}
+and \textup{(K)} directly bypasses realisability and refutes all $81$ minimal cases up to
+$12$ vertices in about $1.3$ core-hours (versus over $100$ thread-days for just two
+$12$-vertex graphs under planarity backtracking \cite{Tomar26}).
+
+The words ``computer-assisted'' need a precise meaning here. Neither the SAT solver nor
+\texttt{drat-trim} nor the Python formula writer has to be trusted. In the proof assistant
+Lean~4 \cite{Lean4} (using only its three standard axioms \nolinkurl{propext},
+\nolinkurl{Classical.choice} and \nolinkurl{Quot.sound}), we prove statement~\textup{(E)}
+(\nolinkurl{formula_sat}): for every graph and rotation system, every abstract pattern that
+satisfies the formalised conditions \textup{(T)} and \textup{(K)} extends to a solution of the
+formula built by our Lean function \nolinkurl{formulaOf}, together with
+\nolinkurl{formulaOf_noZero} (every literal emitted by \nolinkurl{formulaOf} is nonzero).
+Combining these with the kernel-proved soundness of Lean's standard-library LRAT checker yields
+two kernel-checked theorems with no side condition on the formula:
+\begin{itemize}
+\item \nolinkurl{no_pattern_of_lrat} for whole proof files, executed as compiled code on all
+  $384$ archived certificates for $5\le n\le15$ (after \texttt{drat-trim} rewriting);
+\item \nolinkurl{no_pattern_of_steps} for step-by-step streaming checks
+  (\nolinkurl{Stream.lean}, $121$ lines), executed compiled (\texttt{streamcheck}) on
+  all $104$ cases at $n=16$ directly as the solver emits LRAT steps, reducing peak memory from
+  $\sim31$~GiB at $n=15$ to at most $2.2$~GiB at $n=16$.
+\end{itemize}
+What has to be trusted is therefore: the paper-only mathematics of Sections~\ref{sec:conditions}
+and~\ref{sec:check} (specifically Proposition~\ref{prop:necessity} and Lemmas~\ref{lem:shapes}
+and~\ref{lem:rotations}); the formal statement of \textup{(T)}, \textup{(K)} and of the $488$
+cases ($\approx325$ lines, plus \nolinkurl{Edges.lean}, \nolinkurl{Stream.lean} and the theorem
+statements) together with the well-formedness of those graph definitions; and Lean's kernel
+together with Lean's compiler, C toolchain, execution environment and verification logs across
+all $488$ cases. Section~\ref{sec:trust} gives full details, including the exact verification
+differences between the archived $n\le15$ certificates and the streamed $n=16$ run (whose
+$524$~GB of raw proofs were not stored on disk, only their SHA-256 digests). The computation
+covers all graphs with at most $16$ vertices, so \cite{Pammer14} is not used.
+
+\section{Two conditions on the crossing pattern}\label{sec:conditions}
+
+Before giving the formal definitions, we indicate the geometric picture behind our two
+conditions. A thrackle determines a \emph{crossing pattern}: the sign of every crossing, the
+linear order of crossings along each edge, and the cyclic rotation at each vertex. Condition
+\textup{(T)} expresses the $\FF$-valued Jordan separation property for every triangle formed by
+two adjacent edges and a third independent edge: the complementary regions admit a
+$2$-colouring whose changes along every other edge are counted by its crossings with the
+triangle. Condition \textup{(K)} cuts the sphere open along a single edge $r$ to leave a closed
+disc $D$ whose boundary records the crossings along $r$ and the rotations at its ends;
+\textup{(K1)} requires the half-edges leaving any other vertex to reach $\partial D$ in cyclic
+rotation order, and \textup{(K2)} equates the integer-valued algebraic intersection number of
+two two-leg chords in $D$ to the separation of their endpoints on $\partial D$. Crucially, both
+conditions are purely local: every individual constraint of \textup{(T)} or \textup{(K)}
+involves at most five edges, which allows them to be encoded as compact Boolean formulas
+without global planarity tests.
+
+\subsection{Drawings and patterns}\label{sec:drawings}
+
+All graphs are finite and simple. Two different edges are \emph{adjacent} if they have a
+common end and \emph{independent} otherwise; $I(e)$ denotes the set of edges independent of
+the edge $e$. We fix a direction of every edge $e$, from its \emph{tail} $t(e)$ to its
+\emph{head} $h(e)$. The choice is arbitrary; Lemma~\ref{lem:symmetry} says how it enters. We
+draw on the sphere $S^2$ with a fixed orientation, so that the left and the right of a
+directed arc, and clockwise and counterclockwise around a point, are defined; a drawing in
+the plane is a drawing on the sphere that misses a point.
+
+In this paper the edges of a drawing are polygonal arcs in the plane, identified with
+$S^2\setminus\{\infty\}$ for a fixed point $\infty\in S^2$ off the drawing. This is no
+restriction: in a thrackle with arbitrary simple arcs, any two edges have at most one common
+point, so the vertices, the crossings and the pieces of the edges between them form a simple
+topological plane graph, and by the Jordan--Sch\"onflies theorem \cite[Sections~2.1--2.2]{MT01}
+an orientation-preserving ambient homeomorphism of the plane carries it to a polygonal drawing
+preserving all crossings and cyclic orders at vertices and crossings (see also
+\cite[Section~4.1]{Diestel} for the polygonal framework). Adding $\infty$ back to the unique
+unbounded component of $\mathbb{R}^2\setminus X$ for any compact union $X$ of polygons induces
+a frontier-preserving bijection between components of $\mathbb{R}^2\setminus X$ and components
+of $S^2\setminus X$, so the planar polygon facts quoted below apply equally on $S^2$. Two
+polygonal arcs \emph{cross} at an isolated common point that is interior to both if one of
+them passes there from one side of the other to the other side. In a thrackle, two adjacent
+edges have only their common end in common, and two independent edges have exactly one common
+point, at which they cross.
+
+We may and do assume in addition that every crossing lies in the interior of a segment of
+each of the two edges, and that no three edges pass through one point other than a common
+end. To see this, let $c$ be a point at which $k\ge2$ edges cross. Choose two concentric
+closed discs $\Delta_1\subsetneq\Delta_2$ around $c$ small enough that the drawing meets
+$\Delta_2$ only in straight radial segments ending at $c$, two for each of the $k$ edges
+through $c$, such that the two segments of any two of these edges alternate around $c$. Let
+$a_i,b_i\in\partial\Delta_2$ and $\bar a_i,\bar b_i\in\partial\Delta_1$ be the intersections
+of the $i$-th edge with the two boundary circles. Choose distinct points
+$a_i',b_i'\in\partial\Delta_1$ in small open arcs around $\bar a_i,\bar b_i$, preserving the
+cyclic order of all $2k$ points on $\partial\Delta_1$ (hence pairwise alternation), such that
+no three chords $[a_i',b_i']$ are concurrent; this is possible inductively, because after
+placing the earlier chords their finitely many pairwise intersections inside $\Delta_1$
+forbid only finitely many positions for $b_i'$. Inside $\Delta_2$, replace the $i$-th edge by
+the three-segment polygonal arc $a_i\to a_i'\to b_i'\to b_i$. For sufficiently small angular
+perturbations, the $2k$ segments $[a_i,a_i']$ and $[b_i,b_i']$ in the annulus
+$\Delta_2\setminus\operatorname{int}(\Delta_1)$ are pairwise disjoint and meet the chords only
+at $a_i',b_i'$, while inside $\operatorname{int}(\Delta_1)$ every pair of chords crosses once
+in their interiors with no three concurrent. The result is a thrackle of the same graph with
+the same rotation system, and we do this at every such point.
+
+\begin{definition}\label{def:pattern}
+The \emph{crossing pattern} of a thrackle of a graph $G$ consists of the following data.
+\begin{itemize}
+\item \emph{Signs.} For independent edges $e,f$ we put $\sgn(e,f)=+1$ if at their crossing
+  $e$ passes from the left of $f$ to the right of $f$, and $\sgn(e,f)=-1$ otherwise. Thus
+  $\sgn(f,e)=-{\sgn}(e,f)$.
+\item \emph{Orders.} For every edge $e$, the linear order $<_e$ on $I(e)$ in which $f<_e g$
+  if $e$, traversed from its tail to its head, meets $f$ before $g$.
+\item \emph{Rotations.} For every vertex $u$, the counterclockwise cyclic order $\rot(u)$ of
+  the edges at $u$. The family of all $\rot(u)$ is the \emph{rotation system}.
+\end{itemize}
+An \emph{abstract pattern} on $G$ is an arbitrary choice of such data: a sign
+$\sgn(e,f)=-{\sgn}(f,e)\in\{+1,-1\}$ for any two independent edges $e,f$, a linear order $<_e$
+on $I(e)$ for every edge $e$, and a rotation system.
+\end{definition}
+
+We extend $<_e$ to the two ends of $e$: the tail comes before, and the head after, all
+elements of $I(e)$.
+
+\subsection{Triangles}
+
+\begin{definition}\label{def:triangle}
+A \emph{triangle} of $G$ is a quadruple $\tau=(u;e_1,e_2;r)$ that consists of a vertex $u$,
+two different edges $e_1,e_2$ at $u$, and an edge $r$ independent of both. Let an abstract
+pattern be given. Let $s$ be one of $e_1,e_2,r$, and let $f\notin\{e_1,e_2,r\}$ be an edge
+independent of $s$. We say that $f$ \emph{meets $s$ on $\tau$} if
+\begin{itemize}
+\item $s=r$ and $f$ lies between $e_1$ and $e_2$ in the order $<_r$, or
+\item $s=e_i$ and $f$ lies between $u$ and $r$ in the order $<_{e_i}$; that is, $f<_{e_i}r$
+  if $u=t(e_i)$, and $r<_{e_i}f$ if $u=h(e_i)$.
+\end{itemize}
+\end{definition}
+
+In a thrackle, the part of $e_1$ between $u$ and its crossing with $r$, the corresponding part
+of $e_2$, and the part of $r$ between its crossings with $e_1$ and $e_2$ are the \emph{sides}
+of $\tau$. Two edges have only one common point, so the union of the sides is a simple closed
+polygon $\Gamma_\tau$ (Figure~\ref{fig:thrackle}), and $f$ meets $s$ on $\tau$ exactly if the
+crossing of $f$ and $s$ lies on $\Gamma_\tau$.
+
+\begin{figure}[tp]
+\centering
+\begin{minipage}[t]{0.43\textwidth}
+  \vspace{0pt}
+  \centering\includegraphics[width=\textwidth]{figures/fig1}
+  \caption{A thrackle of the $6$-cycle $v_1v_2\dots v_5u$. The nine crossings are marked;
+  the two open circles are the corners of $\tau$ on $r$. The triangle $\tau=(u;e_1,e_2;r)$
+  with $e_1=uv_1$, $e_2=uv_5$, $r=v_2v_3$: its sides (thick) bound the shaded region. The
+  edge $e=v_4v_5$ meets two sides and is inside exactly between these two crossings; the
+  other two edges meet no side, and $v_1,\dots,v_5$ are outside.}
+  \label{fig:thrackle}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}
+  \vspace{0pt}
+  \centering\includegraphics[width=\textwidth]{figures/fig2}
+  \caption{The sphere cut open along the edge $r$ from $x$ to $y$; the rest is the region
+  $D$, whose boundary is the boundary of the grey hole. An edge that crosses $r$ becomes two
+  legs (the second one is dotted); $e_2$ ends at $y$ and is one leg, which arrives on the arc
+  around $y$. The legs of $e_1,e_2$ at $z$ form the path $A$ from $P_1$ to $P_2$, the legs of
+  $f_1,f_2$ at $w$ the path $B$ from $Q_1$ to $Q_2$; $(P_1,P_2)$ is light blue. Bottom left:
+  the sign of a crossing.}
+  \label{fig:cut}
+\end{minipage}
+\end{figure}
+
+\begin{condT}
+For every triangle $\tau=(u;e_1,e_2;r)$ there are \emph{colours} in $\FF=\{0,1\}$, namely
+\begin{itemize}
+\item a colour $c(z)$ for every vertex $z\ne u$, and
+\item a colour $c(e,f)=c(f,e)$ for any two independent edges $e,f\notin\{e_1,e_2,r\}$,
+\end{itemize}
+with the following property. For an edge $e\notin\{e_1,e_2,r\}$, the \emph{coloured points}
+of $e$ are its ends other than $u$, with colour $c_e(z):=c(z)$, and the edges
+$f\in I(e)\setminus\{e_1,e_2,r\}$, which stand for the crossings of $e$ with them, with colour
+$c_e(f):=c(e,f)$; they are compared by $<_e$. If $p<_e q$ are coloured points of $e$, then
+\[
+  c_e(p)+c_e(q)\;=\;\bigl|\{\,s\in\{e_1,e_2,r\}\cap I(e)\;:\;p<_e s<_e q
+  \text{ and $e$ meets $s$ on $\tau$}\,\}\bigr| \qquad\text{in }\FF .
+\]
+\end{condT}
+
+In words: the vertices other than $u$ and the crossing points of the edges other than
+$e_1,e_2,r$ are coloured with two colours, in such a way that along each of these edges the
+colour changes exactly where the edge meets a side of $\tau$. It suffices to require the
+equation for neighbouring coloured points of $e$, since the equation for two other points is
+the sum of such equations. For a given abstract pattern and a given triangle, the displayed
+equations form a system of linear equations over $\FF$ in the colours, and \textup{(T)} says
+that each of these systems has a solution.
+
+\begin{lemma}\label{lem:T}
+The crossing pattern of every thrackle satisfies \textup{(T)}.
+\end{lemma}
+
+\begin{proof}
+Let $\tau=(u;e_1,e_2;r)$ be a triangle. By the Jordan curve theorem for polygons,
+$S^2\setminus\Gamma_\tau$ has exactly two components, and each of them has all of
+$\Gamma_\tau$ on its boundary \cite[Theorem~4.1.1]{Diestel}. So two points close to an
+interior point of a segment of $\Gamma_\tau$, on different sides of the segment, lie in
+different components. Give a point off $\Gamma_\tau$ the colour $1$ if it lies
+in a fixed one of the components, and the colour $0$ otherwise. The only vertex on
+$\Gamma_\tau$ is $u$: no edge passes through a vertex other than its ends, and the other ends
+of $e_1$ and $e_2$ and both ends of $r$ do not lie on the sides. A crossing of two edges that
+are not among $e_1,e_2,r$ does not lie on $\Gamma_\tau$, because no three edges pass through
+one point. So all the points that have to be coloured lie off $\Gamma_\tau$, and we give them
+their colours. Now let $e\notin\{e_1,e_2,r\}$ be an edge. Apart from a possible end at $u$,
+the points of $e$ on $\Gamma_\tau$ are its crossings with those $s\in\{e_1,e_2,r\}$ that it
+meets on $\tau$. None of them is $u$, because no edge passes through a vertex other than its
+ends, and none is $e_1\cap r$ or $e_2\cap r$, because no three edges pass through one point.
+So each of them lies in the interior of a segment of $\Gamma_\tau$, and $e$ crosses this
+segment there and passes from one component to the other. Between two consecutive ones $e$
+stays in one component. So the colours of two coloured points of $e$ differ exactly if $e$
+meets an odd number of sides between them, which is the required property.
+\end{proof}
+
+\subsection{Cuts}
+
+Fix an edge $r$, with tail $x$ and head $y$. The next definition describes in terms of an
+abstract pattern what is seen when the sphere is cut open along $r$ (Figure~\ref{fig:cut}).
+Its terms are named after what they are in a drawing; for an abstract pattern they are
+formal, a leg being a pair of an edge and one of its ends.
+
+\begin{definition}\label{def:legs}
+Let $e\ne r$ be an edge.
+\begin{itemize}
+\item If $e$ is adjacent to $r$, then $e$ has one \emph{leg}, namely $e$ itself. It is
+  \emph{attached} to the end of $e$ that is not on $r$, and it \emph{ends at the corner}
+  $x$ or $y$, the common end of $e$ and $r$.
+\item If $e$ is independent of $r$, then $e$ has two legs: the part from $t(e)$ to its
+  crossing with $r$, attached to $t(e)$, and the part from that crossing to $h(e)$, attached
+  to $h(e)$. If $\sgn(e,r)=+1$, the leg attached to $t(e)$ \emph{ends on the left side} of
+  $r$ and the leg attached to $h(e)$ \emph{ends on the right side}; if $\sgn(e,r)=-1$, it is
+  the other way round.
+\end{itemize}
+Thus for a vertex $z\notin\{x,y\}$ every edge $e$ at $z$ has exactly one leg attached to $z$.
+We write $E(e,z)$ for the end of this leg, and we say that an edge $f\in I(e)$ \emph{meets
+this leg} if $e$ is adjacent to $r$, or $z=t(e)$ and $f<_e r$, or $z=h(e)$ and $r<_e f$.
+
+The ends of all legs are arranged in a cyclic order, by listing
+\begin{enumerate}
+\item the ends on the left side of $r$, in the order $<_r$ of their edges;
+\item the ends at the corner $y$, their edges in the order opposite to $\rot(y)$, beginning
+  with the edge that precedes $r$ in $\rot(y)$ (in a drawing: clockwise around $y$, starting
+  after $r$);
+\item the ends on the right side of $r$, in the order opposite to $<_r$;
+\item the ends at the corner $x$, their edges in the order opposite to $\rot(x)$, beginning
+  with the edge that precedes $r$ in $\rot(x)$.
+\end{enumerate}
+For different leg ends $P,Q,X$ we write $X\in(P,Q)$ if $X$ comes strictly between $P$ and $Q$
+on the way from $P$ to $Q$ in this cyclic order.
+\end{definition}
+
+For a statement $S$ we write $[S]=1$ if $S$ holds and $[S]=0$ otherwise.
+
+\begin{condK}
+For every edge $r$, with tail $x$ and head $y$, and with the notation of
+Definition~\ref{def:legs}:
+\begin{itemize}
+\item[\textup{(K1)}] If $z\notin\{x,y\}$ is a vertex and $a,b,c$ are edges at $z$ that occur
+  in this order in $\rot(z)$, then $E(b,z)\in\bigl(E(a,z),E(c,z)\bigr)$.
+\item[\textup{(K2)}] Let $z\ne w$ be vertices not in $\{x,y\}$, let $e_1\ne e_2$ be edges at
+  $z$ and $f_1\ne f_2$ edges at $w$, and put $P_i=E(e_i,z)$ and $Q_i=E(f_i,w)$. Then
+  \begin{equation}\label{eq:chord}
+    \sum_{(e,f)}\varepsilon_z(e)\,\varepsilon_w(f)\,\sgn(e,f)
+    \;=\;[\,Q_1\in(P_1,P_2)\,]-[\,Q_2\in(P_1,P_2)\,],
+  \end{equation}
+  where the sum is over the pairs $(e,f)\in\{e_1,e_2\}\times\{f_1,f_2\}$ of independent edges
+  such that $f$ meets the leg of $e$ attached to $z$ and $e$ meets the leg of $f$ attached to
+  $w$. Here $\varepsilon_z(e_1)=+1$ if $e_1$ is directed towards $z$ and $-1$ otherwise,
+  $\varepsilon_z(e_2)=+1$ if $e_2$ is directed away from $z$ and $-1$ otherwise, and
+  $\varepsilon_w(f_1)$, $\varepsilon_w(f_2)$ are defined in the same way at $w$.
+\end{itemize}
+\end{condK}
+
+In words: the two legs at $z$ form a path $A$ from $P_1$ through $z$ to $P_2$, and the two
+legs at $w$ form a path $B$ from $Q_1$ to $Q_2$. The left-hand side of \eqref{eq:chord}
+counts the crossings of $A$ and $B$ with signs, and the right-hand side says what this number
+must be: $\pm1$ if the ends of $B$ separate those of $A$ on the boundary, and $0$ if not. In
+Figure~\ref{fig:cut}, $(P_1,P_2)$ contains $Q_2$ and not $Q_1$, so the right-hand side is
+$-1$; and indeed $A$ and $B$ cross once, $A$ passing from the right of $B$ to its left. The
+next lemma is the fact behind this.
+
+\begin{lemma}\label{lem:chord}
+Let $C\subset S^2$ be a simple closed polygon and $D$ the closure of one of the two
+components of $S^2\setminus C$. Direct $C$ so that $D$ lies on its left, write $\partial D$
+for $C$, and for $P\ne Q$ on $\partial D$ let $(P,Q)$ be the open arc of $\partial D$ from $P$
+to $Q$. Let $A$ be a simple polygonal arc in $D$ from $P_1$ to $P_2$ that meets $\partial D$
+exactly in its two ends.
+\begin{itemize}
+\item[\textup{(a)}] $D\setminus A$ has exactly two components. One of them, the \emph{right
+  side} of $A$, contains $(P_1,P_2)$ and the points of $D$ that lie close to an interior
+  point of $A$ on its right; the other one, the \emph{left side}, contains $(P_2,P_1)$ and
+  the points close to an interior point of $A$ on its left.
+\item[\textup{(b)}] Let $B$ be a polygonal arc in $D$ from $Q_1$ to $Q_2$, where
+  $Q_1,Q_2\in\partial D\setminus\{P_1,P_2\}$, which has finitely many points in common with
+  $A$ and crosses $A$ at each of them. Call a common point \emph{positive} if $A$ passes
+  there from the left of $B$ to the right of $B$, and \emph{negative} otherwise. Then the
+  number of positive points minus the number of negative points is
+  $[\,Q_1\in(P_1,P_2)\,]-[\,Q_2\in(P_1,P_2)\,]$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The set $\partial D\cup A$ is the union of three polygonal arcs from $P_1$ to $P_2$ that
+are disjoint except for their ends: $A$ and the closures of $(P_1,P_2)$ and $(P_2,P_1)$. Its
+complement in $S^2$ has exactly three components, and each of them is bounded by two of the
+three arcs \cite[Lemma~4.1.2(i)]{Diestel}. The set $S^2\setminus D$ is a component of
+$S^2\setminus\partial D$ and does not meet $A$, so it is one of the three, the one bounded by
+the two arcs of $\partial D$. Hence $D\setminus A$ has exactly two components: the component
+bounded by $A$ and $(P_1,P_2)$ together with the arc $(P_1,P_2)$, which we call $R$, and the
+component bounded by $A$ and $(P_2,P_1)$ together with the arc $(P_2,P_1)$, which we call
+$L$. Every interior point of $A$ lies on the boundary of both, so the points close to it on
+the two sides of $A$ do not all lie in the same one of $R$ and $L$. Choosing a sufficiently
+thin one-sided polygonal collar inside $\operatorname{int}(D)\setminus A$ along the open
+interior of $A$ shows that the points close to the interior of $A$ on its right form a
+connected subset of $D\setminus A$, so they all lie in the same one of $R$ and $L$, and
+likewise for the points on its left. Take a small open disc $U$ around $P_1$ that meets
+$\partial D\cup A$ in three straight radial segments, belonging to $(P_2,P_1)$, $(P_1,P_2)$
+and $A$. Since $D$ is on the left of $\partial D$, the arc $A$ leaves $P_1$ into $D$ to the
+left of $\partial D$, so the open sector of $U$ between $A$ and $(P_1,P_2)$ lies on the right
+of $A$; together with $U\cap(P_1,P_2)$ it is a connected subset of $D\setminus A$ meeting
+$(P_1,P_2)\subset R$, hence lies in $R$. Thus $R$ is the right side and $L$ is the left side.
+
+(b) At a positive point $B$ passes from the right side of $A$ to the left side, at a negative
+point from the left side to the right side, and elsewhere $B$ stays on one side. So the
+difference in question is
+$[\,Q_1\text{ is on the right side}\,]-[\,Q_2\text{ is on the right side}\,]$, and by (a) a
+point of $\partial D$ other than $P_1,P_2$ is on the right side exactly if it lies in
+$(P_1,P_2)$.
+\end{proof}
+
+\begin{lemma}\label{lem:K}
+The crossing pattern of every thrackle satisfies \textup{(K)}.
+\end{lemma}
+
+\begin{proof}
+Fix $r$. Every edge other than $r$ has at most one point in common with $r$ and is straight
+near this point. We build a closed polygonal neighbourhood $N$ of $r$ in two scales. First
+choose small disjoint closed polygonal discs $B_x,B_y$ centred at $x$ and $y$, small enough
+that neither meets any crossing, any other vertex, or any bend of $r$ or of an edge incident
+to $x$ or $y$; thus $B_x$ and $B_y$ meet $r$ and each edge adjacent to $r$ in a single radial
+segment from the centre to the boundary. Outside $\operatorname{int}(B_x)\cup\operatorname{int}(B_y)$,
+every edge adjacent to $r$ and every vertex other than $x,y$ has positive distance from $r$,
+and every crossing of an independent edge with $r$ lies in the interior of a segment of $r$
+(away from its bends). Therefore we may choose $\varepsilon$ much smaller than the radii of
+$B_x,B_y$ and form a thin closed polygonal collar $S$ of half-width $\varepsilon$ along $r$
+(mitred at the interior bends of $r$) that misses all vertices other than $x,y$ and all edges
+adjacent to $r$ outside $B_x\cup B_y$, and meets each edge crossing $r$ in a single straight
+segment joining the part of $\partial S$ on the left of $r$ to the part on its right, pairwise
+disjoint from one another and from $B_x,B_y$. Put $N=B_x\cup S\cup B_y$; then $N$ is bounded
+by a simple closed polygon, contains $r$ in its interior, and meets the drawing solely in
+these crossing segments across $S$ and the radial segments of adjacent edges inside $B_x$ and
+$B_y$. Let $D$
+be the closure of $S^2\setminus N$, and direct $\partial D=\partial N$ so that $D$ lies on its
+left. Then $\partial D$ runs along the left side of $r$ from $B_x$ to $B_y$, around $y$ along
+$\partial B_y$, along the right side of $r$ from $B_y$ to $B_x$, and around $x$ along
+$\partial B_x$. Inside $D$ every leg is an arc from
+the vertex to which it is attached to a point of $\partial D$. By the definition of the
+signs, a leg that ends on the left side of $r$ reaches $\partial D$ on the stretch along the
+left side, and a leg that ends on the right side on the stretch along the right side. The
+segments in $S$ are disjoint, so on the stretch along the left side these points follow each
+other in the order of the crossings on $r$ from $x$ to $y$, which is the order $<_r$, and on
+the stretch along the right side in the opposite order. By construction of $B_x$ and $B_y$, a
+leg that ends at a corner reaches $\partial D$ on the arc of $\partial B_x$ or $\partial B_y$
+around that corner. Around $y$, and likewise around $x$, the curve
+$\partial D$ turns clockwise from one side of $r$ to the other, so it meets the other edges
+at that vertex in clockwise order, starting after $r$. Hence the points in which the legs
+reach $\partial D$ lie on $\partial D$ in the cyclic order of Definition~\ref{def:legs}. We
+identify $E(e,z)$ with the corresponding point.
+
+(K1) Let $A$ be the arc formed by the legs of $a$ and $c$ attached to $z$, directed from
+$E(a,z)$ through $z$ to $E(c,z)$. Near $z$, the right of $A$ is the sector that is swept in
+turning counterclockwise from $a$ to $c$. As $a,b,c$ occur in this order in $\rot(z)$, the
+edge $b$ leaves $z$ in this sector, so its leg starts on the right of $A$; and it has no
+further point in common with $A$, because adjacent edges meet only in their common end. By
+Lemma~\ref{lem:chord}(a) it ends in $\bigl(E(a,z),E(c,z)\bigr)$.
+
+(K2) Let $A$ be the arc formed by the legs of $e_1$ and $e_2$ attached to $z$, directed from
+$P_1$ through $z$ to $P_2$, and $B$ the arc formed by the legs of $f_1$ and $f_2$ attached to
+$w$, directed from $Q_1$ through $w$ to $Q_2$. They are simple arcs in $D$ that meet
+$\partial D$ exactly in their ends, and the four ends are different. We claim that a leg $M$
+of $e$ attached to $z$ and a leg $M'$ of $f$ attached to $w$ have a point of $D$ in common
+only if $e$ and $f$ are independent and cross on these legs. If $e=f$, then $M$ and $M'$ are
+the two legs of one edge, which are disjoint in $D$. If $e$ and $f$ are adjacent, their only
+common point is their common end $v$. If $v$ is $x$ or $y$, the two legs reach $\partial D$
+in different points. Otherwise $v$ lies, among the legs of $e$, only on the one attached to
+$v$, and likewise for $f$; as $z\ne w$, it does not lie on both $M$ and $M'$. This proves the
+claim. So the common points of $A$ and $B$ are exactly the crossings that are counted in
+\eqref{eq:chord}. Such a crossing, of $e$ with $f$, is positive in the sense of
+Lemma~\ref{lem:chord}(b) if and only if $\varepsilon_z(e)\,\varepsilon_w(f)\,\sgn(e,f)=+1$,
+because $\varepsilon_z(e)$ and $\varepsilon_w(f)$ record whether $A$ and $B$ run along $e$
+and $f$ in their directions or against them. So \eqref{eq:chord} is
+Lemma~\ref{lem:chord}(b).
+\end{proof}
+
+\begin{proposition}\label{prop:necessity}
+The crossing pattern of every thrackle satisfies \textup{(T)} and \textup{(K)}.
+\end{proposition}
+
+\begin{proof}
+Lemmas~\ref{lem:T} and~\ref{lem:K}.
+\end{proof}
+
+Only this implication is used below. Whether an abstract pattern that satisfies \textup{(T)}
+and \textup{(K)} comes from a drawing plays no role. It need not: for a tree with six
+vertices there are $72$ such patterns and $48$ thrackles (Section~\ref{sec:trust}).
+
+\emph{Example: refuting $C_4$ by \textup{(K2)}.}
+To see \textup{(K2)} in action, let $C_4$ be the $4$-cycle $v_1v_2v_3v_4$ with directed edges
+$e_1=v_1v_2$, $e_2=v_2v_3$, $e_3=v_3v_4$ and $e_4=v_4v_1$. Suppose an abstract pattern on $C_4$
+satisfies \textup{(K2)}, and take the cut edge $r=e_1$ (from $x=v_1$ to $y=v_2$). At $z=v_3$
+and $w=v_4$, take the pairs of legs $(e_2,e_3)$ and $(e_4,e_3)$, with ends $P_1=E(e_2,v_3)$,
+$P_2=E(e_3,v_3)$, $Q_1=E(e_4,v_4)$ and $Q_2=E(e_3,v_4)$. By Definition~\ref{def:legs}, $P_1$
+lies at corner $y$, $Q_1$ lies at corner $x$, and $P_2,Q_2$ lie on opposite sides of $r$. Thus
+the cyclic order of the four ends is either $(P_2,P_1,Q_2,Q_1)$ (when $\sgn(e_3,r)=+1$, so
+$(P_1,P_2)$ contains both $Q_1$ and $Q_2$) or $(Q_2,P_1,P_2,Q_1)$ (when $\sgn(e_3,r)=-1$, so
+$(P_1,P_2)$ contains neither). In both cases the right-hand side of \eqref{eq:chord} is $0$. On
+the left-hand side, among the four pairs in $\{e_2,e_3\}\times\{e_4,e_3\}$ only $(e_2,e_4)$ is
+independent, and since both $e_2$ and $e_4$ are adjacent to $r$, each meets the leg of the
+other. Hence the left-hand side consists of the single term
+$\varepsilon_{v_3}(e_2)\,\varepsilon_{v_4}(e_4)\,\sgn(e_2,e_4)=\pm1$, a contradiction. Thus
+$C_4$ admits no abstract pattern satisfying \textup{(K2)}---recovering directly from
+Proposition~\ref{prop:necessity} that $C_4$ is not thrackleable \cite[Lemma~2.1(i)]{LPS97}
+(while \textup{(T)} holds vacuously, as $C_4$ has no triangles).
+
+\begin{remark}\label{rem:lean}
+Statement~\textup{(E)} of Section~\ref{sec:computation}, which connects \textup{(T)} and
+\textup{(K)} with the formulas, is proved in the standalone Lean~4 \cite{Lean4} development
+\nolinkurl{lean/formula/} of the repository named at the end, using no library besides Lean's
+own. Separately, Lemma~\ref{lem:T} has also been formalised in Lean for polygonal drawings in
+$\mathbb{R}^2$ in the general position of Section~\ref{sec:drawings}, on top of the
+Mathlib-based formalisation \cite{Begue} of the Jordan--Sch\"onflies theorem (the colour of a
+point says whether it lies inside $\Gamma_\tau$, and two coloured points of an edge have the
+same colour if and only if the edge meets an even number of sides of $\tau$ between them),
+together with exploratory Lean formalisations of Lemma~\ref{lem:K} from an explicit cut-collar
+interface and of the converse of~\textup{(E)}. These Mathlib-dependent exploratory developments
+are not formally linked to \nolinkurl{lean/formula/} (extracting a \nolinkurl{Thrackle.Pattern}
+from a polygonal drawing and formalising Lemma~\ref{lem:K} directly from drawings remain open)
+and are omitted from the standalone reproducibility package so that it builds without external
+dependencies. Accordingly, Theorem~\ref{thm:P16} relies on the paper proofs of
+Lemmas~\ref{lem:T} and~\ref{lem:K}.
+\end{remark}
+
+\subsection{Symmetries}
+
+The two operations of the next lemma are what happens to the crossing pattern of a drawing
+when the direction of an edge is changed and when the drawing is reflected.
+
+\begin{lemma}\label{lem:symmetry}
+Let an abstract pattern on $G$ be given.
+\begin{itemize}
+\item[\textup{(a)}] Let $g$ be an edge. Reverse the direction of $g$, replace $\sgn(g,f)$ and
+  $\sgn(f,g)$ by their negatives for all $f\in I(g)$, and replace $<_g$ by the opposite
+  order. The new pattern satisfies \textup{(T)} and \textup{(K)} with respect to the new
+  directions if and only if the given one does with respect to the old ones.
+\item[\textup{(b)}] Replace all signs by their negatives and every $\rot(u)$ by its reverse,
+  and keep the orders. The new pattern satisfies \textup{(T)} and \textup{(K)} if and only if
+  the given one does.
+\end{itemize}
+Consequently, whether $G$ has an abstract pattern with a given rotation system that satisfies
+\textup{(T)} and \textup{(K)} does not depend on the directions of the edges, and it does not
+change when the rotation system is reversed or transported by an automorphism of $G$.
+\end{lemma}
+
+\begin{proof}
+(a) Condition \textup{(T)} does not involve the signs. Reversing $g$ exchanges the tail and
+the head of $g$ and reverses $<_g$ together with its extension to the two ends. So it changes
+neither which edges lie between $u$ and $r$ in $<_g$ (if $g$ is $e_1$ or $e_2$), nor which
+lie between $e_1$ and $e_2$ (if $g=r$), nor which edges lie between two coloured points of
+$g$; hence \textup{(T)} is unchanged. For \textup{(K)}, fix $r$. If $g=r$, then $x$ and $y$
+are exchanged, all $\sgn(e,r)$ change, and $<_r$ is reversed. So the legs that ended on the
+left side of $r$ now end on the right side, and conversely, and the four items of the list in
+Definition~\ref{def:legs} appear in the order 3, 4, 1, 2, each with its old internal order:
+the cyclic order of the leg ends is the same. Nothing else in \textup{(K1)} and \textup{(K2)}
+refers to the direction of $r$. If $g\ne r$ is independent of $r$, each of its two legs
+remains attached to the same vertex $z$ and ends on the same side of $r$, because both
+$\sgn(g,r)$ and the role of $z$ as tail or head have changed; and an edge $f$ meets this leg
+if and only if it did before, because both $<_g$ and the role of $z$ have changed. If $g$ is
+adjacent to $r$, nothing in Definition~\ref{def:legs} changes. In the last two cases the
+terms of \eqref{eq:chord} that contain $g$ are unchanged, since $\varepsilon_z(g)$ and
+$\sgn(g,f)$ both change their sign.
+
+(b) Condition \textup{(T)} involves neither signs nor rotations. For \textup{(K)}, fix $r$.
+The legs that ended on the left side of $r$ now end on the right side, and conversely, and
+the orders at the two corners are reversed. So the new list of Definition~\ref{def:legs}
+consists of the old items 3, 2, 1, 4, each in reversed order; read backwards, it is the old
+list up to a cyclic shift. Thus the cyclic order of the leg ends is reversed. In
+\textup{(K1)}, the edges $a,b,c$ occur in this order in the new rotation at $z$ if and only
+if $c,b,a$ do in the old one, and $E(b,z)$ comes between $E(a,z)$ and $E(c,z)$ on the way
+from $E(a,z)$ in the new cyclic order if and only if it does on the way from $E(c,z)$ in the
+old one. In \textup{(K2)} the left-hand side of \eqref{eq:chord} changes its sign, and so
+does the right-hand side, because $(P_1,P_2)$ is replaced by $(P_2,P_1)$ and each of $Q_1$,
+$Q_2$ lies in exactly one of these two.
+
+The last statement follows from (a) for the directions and from (b) for reversal. The
+conditions do not depend on the names of the vertices and edges. So an automorphism of $G$
+transports an abstract pattern that satisfies them, together with the directions of the
+edges, to one that satisfies them, and (a) then restores the original directions.
+\end{proof}
+
+\section{The finite verification}\label{sec:check}
+
+\subsection{The cases}
+
+A \emph{figure-eight} consists of two cycles with exactly one common vertex; up to
+isomorphism it is given by the lengths $p\le q$ of the cycles, and it has $p+q-1$ vertices. A
+\emph{dumbbell} consists of two disjoint cycles and a path that joins them and has only its
+ends on the cycles; it is given by the lengths $p\le q$ of the cycles and the number
+$\ell\ge1$ of edges of the path, and it has $p+q+\ell-1$ vertices. A \emph{theta graph}
+consists of two vertices joined by three paths that are disjoint except for their ends
+(Figure~\ref{fig:shapes}); it is given by the numbers $1\le a\le b\le c$ of edges of the paths,
+where $b\ge2$, it has $a+b+c-1$ vertices, and its cycles have the lengths $a+b$, $a+c$ and
+$b+c$. These graphs have one more edge than vertices.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=0.74\textwidth]{figures/fig3}
+\caption{A figure-eight, a dumbbell and a theta graph.}
+\label{fig:shapes}
+\end{figure}
+
+\begin{lemma}\label{lem:shapes}
+Theorem~\ref{thm:P16} holds if and only if no figure-eight, dumbbell or theta graph with at
+most $16$ vertices and without a cycle of length $4$ is thrackleable. Up to isomorphism there
+are $244$ such graphs (Table~\ref{tab:cases}).
+\end{lemma}
+
+\begin{proof}
+One direction is clear. Conversely, let $G$ be a thrackleable graph with at most $16$
+vertices and more edges than vertices. Some component of $G$ has more edges than vertices. A
+spanning tree of this component together with two further edges is a connected graph with one
+more edge than vertices; repeatedly deleting vertices of degree $1$ from it yields a
+connected graph $H$ with one more edge than vertices and minimum degree at least $2$. The
+degrees of $H$ are at least $2$, and their sum exceeds twice the number of vertices by $2$.
+So either one vertex has degree $4$, or two vertices have degree $3$, and all others have
+degree $2$. In the first case $H$ is a figure-eight, and in the second case it is a theta
+graph or a dumbbell, according to whether the two vertices of degree $3$ are joined by three
+paths or by one. As a subgraph of $G$, the graph $H$ is thrackleable, so it has no cycle of
+length $4$, because a cycle of length $4$ is not thrackleable \cite[Lemma~2.1(i)]{LPS97}. The
+number $244$ is obtained by listing the parameters $p,q,\ell$ and $a,b,c$.
+\end{proof}
+
+With at most $12$ vertices there are $81$ such graphs; if cycles of length $4$ are allowed
+there are $126$, which is the number of cases examined in \cite{Simon26}.
+
+\begin{table}[tp]
+\centering
+\caption{The graphs of Lemma~\ref{lem:shapes} by number of vertices, and the computation of
+Section~\ref{sec:computation}. ``Clauses'' is the number of clauses of the largest formula.
+``Time'' is the summed elapsed time in seconds of solving and checking. For $5\le n\le14$ each
+job ran the two formulas of one graph sequentially on one core ($114\,676$~s, about $32$ hours
+in total, including \texttt{drat-trim} and the first Lean check); for $n=15$ each formula was
+a separate job ($471\,075^*$~s, about $131$ hours recorded: $53$~h solving for $80$ formulas,
+$74$~h \texttt{drat-trim} and $4$~h Lean for all $88$; the solve times of $8$ certificates
+reused across a restart were not recorded); for $n=16$ each formula ran as a streamed
+CaDiCaL~1.9.5 $+$ Lean \texttt{streamcheck} job ($1\,381\,476^\dagger$~s, about $384$
+core-hours across $36.9$ hours of wall-clock time).}
+\label{tab:cases}
+{\setlength{\tabcolsep}{4.8pt}%
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+vertices & figure-eights & dumbbells & theta graphs & graphs & formulas & clauses & time\\
+\midrule
+5  & 1 & 0  & 0  & 1  & 2  & 2\,330     & 0\\
+6  & 0 & 1  & 1  & 2  & 4  & 13\,004    & 0\\
+7  & 1 & 1  & 2  & 4  & 8  & 32\,467    & 4\\
+8  & 1 & 2  & 4  & 7  & 14 & 65\,080    & 12\\
+9  & 2 & 3  & 5  & 10 & 20 & 115\,158   & 45\\
+10 & 2 & 5  & 7  & 14 & 28 & 187\,688   & 224\\
+11 & 3 & 7  & 9  & 19 & 38 & 288\,311   & 816\\
+12 & 3 & 10 & 11 & 24 & 48 & 423\,206   & 3\,638\\
+13 & 4 & 13 & 13 & 30 & 60 & 599\,148   & 20\,015\\
+14 & 4 & 17 & 16 & 37 & 74 & 823\,508   & 89\,922\\
+15 & 5 & 21 & 18 & 44 & 88 & 1\,104\,253 & 471\,075$^*$\\
+16 & 5 & 26 & 21 & 52 & 104 & 1\,449\,946 & 1\,381\,476$^\dagger$\\
+\midrule
+all & 31 & 106 & 107 & 244 & 488 & & \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The mirror image of a thrackle is a thrackle; its crossing pattern has the same orders, the
+opposite signs, and the \emph{reversed} rotation system, in which every $\rot(u)$ is
+reversed. An automorphism of $G$ carries a thrackle of $G$ to a thrackle of $G$ and
+transports its rotation system.
+
+\begin{lemma}\label{lem:rotations}
+Let $G$ be a graph and $\mathcal R$ a set of rotation systems of $G$ that contains an
+element of every orbit of the group generated by reversal and by the automorphisms of $G$.
+If $G$ is thrackleable, then $G$ has a thrackle whose rotation system belongs to
+$\mathcal R$. A figure-eight and a theta graph have two such orbits, and a dumbbell has one.
+\end{lemma}
+
+\begin{proof}
+The first statement follows from the remarks before the lemma. A rotation system is
+determined by the rotations at the vertices of degree at least $3$.
+
+In a figure-eight let $a,a'$ be the edges of one cycle at the common vertex and $b,b'$ those
+of the other cycle. Of the six cyclic orders of these four edges, four have $a$ and $a'$ next
+to each other (the cycles \emph{touch}) and two have them separated by $b$ and $b'$ (the
+cycles \emph{cross}). The two orders of the second kind are reverses of each other. Those of
+the first kind are $(a,a',b,b')$, its reverse, and their images under the automorphism that
+reverses the cycle through $a$ and so exchanges $a$ and $a'$. Every automorphism of a
+figure-eight fixes the unique vertex of degree $4$ and preserves the partition
+$\{\{a,a'\},\{b,b'\}\}$ of its incident edges into the two cycles, and reversal preserves
+adjacency in a cyclic order; hence the touching and crossing orders form two distinct orbits.
+
+In a theta graph each of the two vertices of degree $3$ has two rotations, and reversal
+changes both. So there are two orbits under reversal, according to whether the three paths
+leave the two vertices in the same cyclic order or in opposite cyclic orders. An automorphism
+permutes the three paths and may exchange the two vertices; neither changes whether the
+two cyclic orders are the same or opposite.
+
+In a dumbbell each of the two vertices of degree $3$ has two rotations as well. Reversal
+changes both, and the automorphism that reverses one of the two cycles changes one of them. So
+all four rotation systems form one orbit.
+\end{proof}
+
+For each graph $G$ of Lemma~\ref{lem:shapes} we fix a set $\mathcal R(G)=\{\rho_0,\rho_1\}$
+of two rotation systems that contains an element of every orbit:
+\begin{itemize}
+\item for a figure-eight, the cycles touch in $\rho_0$ and cross in $\rho_1$;
+\item for a theta graph, the three paths leave the two vertices of degree $3$ in the same
+  cyclic order in $\rho_0$ and in opposite cyclic orders in $\rho_1$;
+\item for a dumbbell, $\rho_0$ and $\rho_1$ differ at exactly one of the two vertices of
+  degree $3$.
+\end{itemize}
+For a dumbbell one rotation system would suffice; we treated two so that all graphs are
+handled in the same way. By Lemmas~\ref{lem:rotations} and~\ref{lem:symmetry} it does not
+matter which representatives are chosen. The files of the computation call the two systems
+\texttt{rot0} and \texttt{rot1}, and a figure-eight a \texttt{wedge}.
+
+Half of these rotation-system pairs are in fact ruled out directly by mod-$2$ intersection
+parity on the sphere, without any computation; we record this as an independent analytical
+cross-check (and a reduction for independent re-verification).
+
+\begin{lemma}\label{lem:parity-all}
+Every general-position polygonal thrackle on the sphere satisfies:
+\begin{itemize}
+\item[\textup{(a)}] for a figure-eight with cycle lengths $p,q\ge3$ and rotation system
+  $\rho\in\{\rho_0,\rho_1\}$, $(pq-4)+\mathbf{1}_{\rho=\rho_1}\equiv 0\pmod 2$;
+\item[\textup{(b)}] for a dumbbell with cycle lengths $p,q\ge3$ and path length $\ell\ge1$,
+  $pq\equiv 0\pmod 2$ \textup{(}the classical odd--odd dumbbell exclusion
+  \cite[Lemma~2.1(ii)]{LPS97}\textup{)};
+\item[\textup{(c)}] for a theta graph with path lengths $1\le a\le b\le c$ \textup{(}$b\ge2$\textup{)}
+  and rotation system $\rho\in\{\rho_0,\rho_1\}$, $ab+bc+ca+\mathbf{1}_{\rho=\rho_0}\equiv 0\pmod 2$.
+\end{itemize}
+In particular, among the $488$ pairs $(G,\rho)$ of Lemma~\ref{lem:shapes}, exactly $250$ are
+excluded unconditionally by parity \textup{(}$50$ of the $104$ at $n=16$: $5$ figure-eights,
+$24$ odd--odd dumbbell cases and $21$ theta cases\textup{)}. Together with
+Lemma~\ref{lem:rotations} for the remaining $14$ dumbbells at $n=16$, only $40$ distinct cases
+at $n=16$ genuinely require SAT refutation.
+\end{lemma}
+
+\begin{proof}
+Because $H_1(S^2;\FF)=0$, any two closed polygonal curves on $S^2$ meeting transversely cross an
+even number of times.
+For \textup{(b)}, the two cycles are vertex-disjoint closed curves that cross $pq$ times, so
+$pq\equiv 0\pmod 2$.
+For \textup{(a)}, pushing one cycle slightly off the degree-$4$ hub inside a small
+crossing-free disc adds $0$ crossings with the other cycle under $\rho_0$ (touching) and $1$
+under $\rho_1$ (crossing), on top of the $pq-4$ crossings between independent edges outside
+the disc.
+For \textup{(c)}, orient the three paths $A,B,C$ (of lengths $a,b,c$) from one degree-$3$
+vertex $u$ to the other $v$, with incident edges $A_u,B_u,C_u$ at $u$ and $A_v,B_v,C_v$ at $v$,
+labelled so that $\rot(u)=(A_u,B_u,C_u)$. Let $\gamma_1=A\cup C$, and form $\gamma_2=B\cup C'$
+by shifting a parallel copy $C'$ slightly to the right of $C$ outside small crossing-free
+discs $U_u,U_v$ around $u,v$. Each self-crossing of $C$ produces $2\equiv 0\pmod 2$ crossings
+between $C$ and $C'$. Since $b,c\ge2$, the end edges $B_u\ne B_v$ and $C_u\ne C_v$ are
+distinct even when $a=1$, so outside $U_u\cup U_v$ the independent edge pairs between $A,C'$,
+$A,B$ and $C,B$ contribute $(ac-2)+(ab-2)+(bc-2)$ crossings. Inside $U_u$, $B_u$ immediately
+follows $C_u$ clockwise (to the right of $C_u$ leaving $u$), so $C'$ joins $B_u$ with $0$
+crossings. Inside $U_v$, $C'$ arrives immediately counterclockwise after $C_v$ (to the right
+of $C_v$ entering $v$): under $\rho_0$, $\rot(v)=(C_v,A_v,B_v)$, so joining $C'$ to $B_v$
+crosses $A_v$ once ($+1$), whereas under $\rho_1$, $\rot(v)=(C_v,B_v,A_v)$, so $C'$ joins
+$B_v$ with $0$ crossings. Summing modulo $2$ gives $ab+bc+ca+\mathbf{1}_{\rho=\rho_0}\equiv 0\pmod 2$.
+The counts follow immediately: each of the $31$ figure-eights and $107$ theta graphs loses one
+rotation system, and $56$ of the $106$ dumbbells ($12$ of $26$ at $n=16$) have both cycles odd,
+losing both rotation systems ($31+112+107=250$; at $n=16$, $5+24+21=50$).
+\end{proof}
+
+\subsection{The computation}\label{sec:computation}
+
+There are $488$ pairs $(G,\rho)$ of a graph $G$ of Lemma~\ref{lem:shapes} and a rotation
+system $\rho\in\mathcal R(G)$. Although Lemma~\ref{lem:parity-all} and
+Lemma~\ref{lem:rotations} already eliminate over half of them, we refuted all $488$ uniformly
+so that every case is certified by the same machine-checked pipeline. For each pair we show
+that no abstract pattern on $G$ with rotation system $\rho$ satisfies \textup{(T)} and
+\textup{(K)}.
+
+\emph{Formulas.} Fix $G$ and $\rho$. An abstract pattern with rotation system $\rho$ is
+described by Boolean unknowns: one for every unordered pair of independent edges, for its
+sign, and one for every edge $e$ and every unordered pair $\{f,g\}\subseteq I(e)$, for the
+statement $f<_e g$. For a graph with $16$ vertices these are $1562$ to $1586$ unknowns
+($1256$ to $1278$ for $15$ vertices; about $1000$ for $14$ vertices). That the relations $<_e$
+are linear orders, condition \textup{(K)} for every edge $r$, and condition \textup{(T)} for
+every triangle, with further unknowns for the colours, are Boolean conditions on these
+unknowns. In \textup{(K)}, the place of a leg end in the cyclic order of
+Definition~\ref{def:legs} is given by its item in the list and its place within the item, so
+that $X\in(P,Q)$ becomes an expression in the signs $\sgn(e,r)$ and the order $<_r$. In
+\textup{(K1)} every three edges at $z$ are taken once, in the order of $\rot(z)$; the three
+cyclic readings of such a triple give equivalent statements. In \textup{(K2)} every pair of
+paths $A$, $B$ is taken once, in one direction each; this suffices, because reversing $A$ or
+$B$, or exchanging them, changes the sign of both sides of \eqref{eq:chord}. In \textup{(T)},
+the formula contains, for every edge $e$ other than $e_1,e_2,r$, the equations for the tail of
+$e$ and each further coloured point of $e$; if an end of $e$ is $u$, which has no colour, a
+further unknown takes the place of its colour. A program translates these conditions into a
+formula $\Phi(G,\rho)$ in conjunctive normal form by the Tseitin transformation, with
+auxiliary unknowns for the subexpressions; at $n=16$ each formula has $427\,636$ to $436\,389$
+variables and $1\,419\,845$ to $1\,449\,946$ clauses ($2.9$~GB across all $104$ formulas). The
+numbering of the vertices and edges and the directions of the edges are fixed in the program;
+by Lemma~\ref{lem:symmetry} they do not matter.
+
+The formulas were first written by a program in Python, and the solver was run on these
+formulas. For the proof of the following statement the program was then written again in
+Lean, operation by operation, so that it produces the same formulas: for all $488$ pairs
+$(G,\rho)$ the two programs write the same file, byte for byte.
+\begin{itemize}
+\item[\textup{(E)}] Let $G$ be a graph with directed edges and a rotation system $\rho$.
+  Every abstract pattern on $G$ with rotation system $\rho$ that satisfies \textup{(T)} and
+  \textup{(K)} can be extended to a solution of the formula $\Phi(G,\rho)$ that the Lean
+  program writes.
+\end{itemize}
+Statement \textup{(E)} is proved in Lean (theorem \nolinkurl{formula_sat}), for all graphs
+and not only for the $488$ cases; the model for this step is the formal verification of the
+empty hexagon number \cite{SubercaseauxEtAl24}. The proof follows the program: under the
+assignment that belongs to the pattern, with the colours that \textup{(T)} provides, every
+sub-expression that the program builds has the truth value that it should have; so every
+statement of the formula is true, and the clauses hold when every auxiliary unknown is given
+the truth value of its sub-expression. For this purpose abstract patterns and the conditions
+\textup{(T)} and \textup{(K)} are stated in Lean; Section~\ref{sec:trust} says how this formal
+statement relates to the one printed here. The converse of \textup{(E)} is not needed here.
+
+\emph{Solving and checking for $5\le n\le 15$ (archived certificates).}
+The satisfiability solver CaDiCaL \cite{BiereCadical} (version 1.9.5, called through PySAT
+\cite{PySAT}, version 1.9.dev7) reports that none of the $384$ formulas for $n\le15$ has a
+solution, writing a DRAT certificate for each. Every certificate was checked with
+\texttt{drat-trim} \cite{DRATtrim} (version of 21 April 2024), in the mode accepting only
+reverse unit propagation (RUP) steps, and rewritten in the LRAT format \cite{LRAT}, in which
+every step names the clauses it uses. The rewritten certificate was then checked by the LRAT
+checker of the standard library of Lean \cite{Lean4} (version 4.33.1), whose soundness is
+proved in Lean's kernel (theorem \nolinkurl{check_sound}: if the checker accepts a certificate
+for a formula, then the formula has no solution). Two Lean checks were performed for all
+$384$ cases: first (\nolinkurl{lratcheck}) reading the DIMACS file written by the Python
+program (verified byte-for-byte identical to \nolinkurl{formulaOf}); and second
+(\texttt{formula check}) reading no formula file at all, building the formula directly with
+\nolinkurl{formulaOf} (whose absence of zero literals is proved by \nolinkurl{formulaOf_noZero})
+and running the LRAT checker on it (theorem \nolinkurl{no_pattern_of_lrat}). All $384$ certificates passed both checks: all $296$
+with $n\le14$ ($24$ processor-hours, mostly \texttt{drat-trim}) and all $88$ with $n=15$ ($32$
+recorded hours: $27$~h \texttt{drat-trim} replay for $63$ certificates, reusing the untrusted
+LRAT files of the first pass for the $25$ largest, and under $5$~h for all $88$ Lean checks;
+$9$~h elapsed). As a negative check at $n=15$, \texttt{formula check} rejects certificates
+from the other rotation system or another graph while accepting the case's own certificate.
+
+\emph{Streaming solving and checking for $n=16$.}
+At $n=15$ loading a full rewritten LRAT file into Lean's in-memory checker took roughly
+$5\times$ the file size ($22.1$~GiB RSS for a $4.5$~GiB file, implying $\sim31$~GiB for the
+largest $6.8$~GB file), making full-file LRAT checking infeasible at $n=16$, where individual
+proofs reach $18.4$~GiB. For all $104$ formulas at $n=16$ we therefore replaced the
+\texttt{drat-trim} $+$ whole-file pipeline with direct streaming verification
+(\texttt{verify\_stream.py}):
+\begin{enumerate}
+\item CaDiCaL~1.9.5 writes its proof directly in LRAT format, without \texttt{drat-trim}.
+\item A compiled Lean program, \texttt{streamcheck} (\nolinkurl{Stream.lean}, $121$ lines,
+  and \nolinkurl{StreamCheck.lean}, $249$ lines), builds the formula directly with
+  \nolinkurl{formulaOf} (reading no formula file) and reads the
+  LRAT proof one step at a time over a $1$~MiB pipe as the solver emits it, invoking the same
+  verified step functions of Lean's standard-library LRAT checker. A kernel-checked soundness
+  theorem (\nolinkurl{no_pattern_of_steps} in \nolinkurl{Stream.lean}) establishes that once
+  \texttt{streamcheck} reaches an accepted empty-clause step (\texttt{VERIFIED(steps)}), no
+  abstract pattern satisfies \textup{(T)} and \textup{(K)}.
+\item Because deleted clauses are freed on the fly, peak memory of \texttt{streamcheck} stayed
+  at $0.6$~GB for minute-scale cases and at most $2.2$~GB for $10+$-hour cases.
+\end{enumerate}
+All $104$ cases at $n=16$ returned \texttt{VERIFIED(steps)} with zero rejections and zero
+satisfiable instances ($98$ in the main driver log \nolinkurl{machine1/stream_16.txt} and $6$
+in \nolinkurl{machine1/copies_16.txt}; \nolinkurl{summary_16.txt} confirms all $104$ unique
+cases with zero missing proofs). For every case the SHA-256 digest of the CNF file read by the
+solver matches \nolinkurl{data/n16/SHA256SUMS} (identical to both the Lean and Python
+encoders), and the SHA-256 digest of the streamed LRAT proof is recorded. Because CaDiCaL is
+deterministic, eight short cases ($<1$~minute) solved a second time produced identical proof
+digests (\nolinkurl{second_run_16.txt}). As a negative check (\nolinkurl{wrong_proofs_16.txt},
+with both CaDiCaL~1.9.5 and CaDiCaL~2.1.2), \texttt{streamcheck} accepts the proof of
+\nolinkurl{dumbbell_3_3_11_rot0} for that case and rejects it for the other rotation system,
+for another graph, truncated to its first half, missing its final step, with one hint removed,
+or with one literal negated.
+
+\begin{proposition}[computer-assisted]\label{prop:unsat}
+None of the $488$ formulas $\Phi(G,\rho)$ has a solution. Consequently, by \textup{(E)},
+for each of the $244$ graphs $G$ of Lemma~\ref{lem:shapes} and each $\rho\in\mathcal R(G)$
+no abstract pattern on $G$ with rotation system $\rho$ satisfies \textup{(T)} and
+\textup{(K)}.
+\end{proposition}
+
+By Lemmas~\ref{lem:rotations} and~\ref{lem:symmetry} the same holds for every rotation
+system of $G$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:P16}]
+By Lemma~\ref{lem:shapes} it suffices to show that none of the $244$ graphs is thrackleable.
+Suppose that $G$ is one of them and is thrackleable. By Lemma~\ref{lem:rotations} it has a
+thrackle with a rotation system $\rho\in\mathcal R(G)$. The crossing pattern of this thrackle
+is an abstract pattern with rotation system $\rho$, and by
+Proposition~\ref{prop:necessity} it satisfies \textup{(T)} and \textup{(K)}. This contradicts
+Proposition~\ref{prop:unsat}.
+\end{proof}
+
+Table~\ref{tab:cases} gives sizes and times. All computations ran on one machine, with an AMD
+Ryzen Threadripper 2950X processor ($16$ cores) and $47$~GB of memory, several jobs at a time.
+The $296$ cases with $n\le14$ took $32$ core-hours in the first pass ($25$~h for $n=14$,
+certificates $14.2$~GB). The $88$ cases with $n=15$ took about $131$ recorded core-hours
+($53$~h solving for $80$ formulas, $74$~h \texttt{drat-trim} and $4$~h first Lean check across
+all $88$; DRAT certificates $31.8$~GB, largest $864$~MiB DRAT / $6.8$~GB LRAT). The $104$
+cases with $n=16$ took $36.9$ hours of wall-clock time ($383.7$ summed core-hours across $12$
+concurrent workers): $14$ cases finished in under $2$ minutes each (shortest $21$~s,
+\nolinkurl{dumbbell_3_3_11_rot1}), while the other $90$ averaged $4.3$~hours (longest $14.5$~h,
+\nolinkurl{dumbbell_5_7_5_rot0}; final case \nolinkurl{wedge_8_9_rot1} took $11\,437$~s). The
+$104$ streamed proofs totalled $536\,290$~MiB ($524$~GiB) with $1.33$~billion
+($1\,332\,525\,467$) added clauses, the largest being \nolinkurl{dumbbell_7_7_3_rot0} at
+$18\,882$~MiB ($18.4$~GiB, $27.6$~million added clauses).
+
+\subsection{What has to be trusted}\label{sec:trust}
+
+Theorem~\ref{thm:P16} rests on three things.
+
+The first is the mathematics of this paper: Proposition~\ref{prop:necessity} and
+Lemmas~\ref{lem:shapes} and~\ref{lem:rotations}, with the facts quoted from \cite{Diestel},
+\cite{LPS97} and \cite{MT01}. Of these, only Lemma~\ref{lem:T} has a full formal proof from
+drawings (Remark~\ref{rem:lean}).
+
+The second is the formal statement. What Lean's kernel has proved are the conditional theorems
+\nolinkurl{no_pattern_of_lrat} ($n\le15$) and \nolinkurl{no_pattern_of_steps} ($n=16$):
+whenever the compiled checker accepts a proof for \nolinkurl{formulaOf}, no abstract pattern
+satisfies the conditions \emph{as they are stated in Lean}, for the graphs \emph{as they are
+defined in Lean}. These formal definitions
+take about $325$ lines (\nolinkurl{Spec.lean}, \nolinkurl{Graphs.lean} and the graph-helper
+header of \nolinkurl{Conditions.lean}, plus \nolinkurl{Edges.lean} and the theorem
+statements), together with the $121$-line streaming soundness module \nolinkurl{Stream.lean}
+for $n=16$. They have to be compared with Section~\ref{sec:conditions} and
+Lemma~\ref{lem:shapes} by reading. They follow the text closely. The differences in form are
+these: edges are numbers, and signs and orders are functions on all natural numbers, while the
+conditions refer to their values on edges only; the function \nolinkurl{Pattern.ofEdges} turns
+signs and orders that have the properties of Definition~\ref{def:pattern} for the edges of the
+graph into a pattern of the formal statement with the same values on the edges; ``$a,b,c$ occur
+in this order in $\rot(z)$'' is expressed by the places of $a,b,c$ in the list $\rot(z)$, read
+from any starting point; $\varepsilon_z(e)$ is defined by whether $z$ is the tail of $e$; the
+sum in \textup{(K2)} has four terms, each of which is $0$ unless its pair is counted; and the
+right-hand side of the equation of \textup{(T)} is the sum modulo $2$ of three truth values.
+Well-formedness of all $488$ graph definitions ($5\le n\le16$: simple loopless graphs with
+valid duplicate-free rotations) is verified both in Lean (\nolinkurl{speccheck instances}:
+$488$ instances, $0$ problems) and externally by the enumeration check below, and
+\nolinkurl{formulaOf_noZero} is proved in Lean (eliminating any runtime \nolinkurl{noZero}
+hypothesis from \nolinkurl{no_pattern_of_lrat} and \nolinkurl{no_pattern_of_steps}). A formal statement that asked for more than \textup{(T)} and \textup{(K)} do
+would make the result worthless, so we tested it. A program that is compiled from the Lean
+definitions themselves evaluates every instance of \textup{(K1)}, \textup{(K2)} and
+\textup{(T)} for a given pattern, with given colours; Lean has checked that a positive answer
+of this program implies the formal statement for that pattern (theorem
+\nolinkurl{satisfies_of_allOk}). The answer is positive for the crossing patterns of $318$
+random thrackles of $159$ of the graphs of test~2 below, drawn by the program of test~1 that
+uses none of the conditions. It is positive for $36\,853$ patterns of the formulas, in the
+sense of test~1, on $111$ small graphs with rotation systems; for $84$ of these graphs they are
+all patterns of the formula, among them the $5088$ patterns of the cycle of length~$8$. On
+$7296$ patterns that were obtained from all these by one to three random changes, the formal
+statement of \textup{(K)} and the direct implementation of test~4 give the same verdict for
+each of the $59\,080$ choices of the edge $r$, and whenever that implementation finds colours
+for a triangle, the program confirms them. On each of the $296$ cases with at most $14$
+vertices we also took $20$ random abstract patterns, with random colours for every triangle.
+For each of the $75\,360$ choices of $r$ the number of instances of \textup{(K1)} and
+\textup{(K2)} that are false in the formal statement, and for each pattern the number of false
+instances of \textup{(T)}, are the numbers counted directly from the conditions as printed
+here; about half of the $768$ million instances are false. For three small patterns of the
+formulas, on the cycles of length $5$ and $7$ and on the cycle of length $5$ with one more
+edge, the formal statement is a theorem that the kernel of Lean has checked by evaluation,
+without the compiler; in particular the formal conditions can be satisfied.
+
+The list of cases was tested through $16$ vertices as well (\nolinkurl{graphs_check_16.txt}).
+The $488$ pairs $(G,\rho)$ as they are defined in Lean are those of the Python program, with
+the same numbering and the same directions of the edges. That list was compared with an
+enumeration which does not use the proof of Lemma~\ref{lem:shapes}: a connected graph with one
+more edge than vertices and minimum degree at least $2$ is a spanning tree with at most four
+leaves together with two further edges, and the graphs with at most $16$ vertices and without
+a cycle of length $4$ that are obtained in this way from all such trees ($221$ trees at
+$n=16$) are, up to isomorphism, the $244$ graphs of the list, each once. For each of them all
+rotation systems and all automorphisms were computed; the orbits are as
+Lemma~\ref{lem:rotations} says, and $\rho_0$ and $\rho_1$ meet each of them.
+
+The third is Lean and its execution stack: Lean's kernel, which has checked the proofs of
+\nolinkurl{check_sound}, \nolinkurl{formula_sat}, \nolinkurl{formulaOf_noZero},
+\nolinkurl{no_pattern_of_lrat} and \nolinkurl{no_pattern_of_steps} (using only the three
+standard axioms \nolinkurl{propext}, \nolinkurl{Classical.choice} and \nolinkurl{Quot.sound},
+with no \nolinkurl{sorry} or \nolinkurl{native_decide}), together with Lean's compiler, the C
+toolchain, the runtime environment and the verification logs covering all $488$ cases.
+Crucially, the streaming I/O, LRAT parser and clause-ID renumbering in
+\nolinkurl{StreamCheck.lean} ($249$ lines) lie \emph{outside} the soundness TCB: its
+\nolinkurl{Verdict.verified} constructor carries a kernel-typed proof of unsatisfiability that
+can only be produced by a valid empty-clause step inside \nolinkurl{Stream.lean} (detailed in
+the forensic TCB audit \nolinkurl{paper/reviews/track-3c-stream-tcb-audit.md}). Keeping both \textup{(E)} and the LRAT check inside Lean
+avoids cross-system translation at the cost of trusting Lean's compiler, whereas tools such as
+\texttt{cake\_lpr} \cite{TanHeuleMyreen23} verify LRAT checking down to machine code via
+CakeML and can independently re-check the archived $n\le15$ formulas and LRAT certificates.
+
+\emph{Verification tiers ($n\le15$ vs.\ $n=16$).} We record transparently three ways in which
+the $n=16$ streaming run offers a lighter audit trail than the $n\le15$ run:
+\begin{itemize}
+\item \emph{Proofs not archived:} The $104$ proofs at $n=16$ total $524$~GiB and were not
+  retained on disk; only their SHA-256 digests are recorded, so re-checking a case requires
+  re-running the solver (reproducibility of proof digests was checked on eight short cases in
+  \nolinkurl{second_run_16.txt}).
+\item \emph{Single-pass check:} Each $n=16$ proof was checked once by \texttt{streamcheck}
+  (rather than additionally by \texttt{drat-trim} and \nolinkurl{lratcheck} as for $n\le15$).
+\item \emph{Streaming module in the TCB:} Soundness at $n=16$ additionally relies on the
+  $121$-line \nolinkurl{Stream.lean} wrapper around Lean's standard-library LRAT step
+  functions.
+\end{itemize}
+Two independent safeguards mitigate these differences: first, the $384$ archived dual-checked
+certificates for $n\le15$ alone already yield $m\le\lfloor(19n-20)/15\rfloor$
+(Remark~\ref{rem:n15}); second, Lemma~\ref{lem:parity-all} independently confirms
+non-thrackleability for $50$ of the $104$ cases at $n=16$ without any computation, leaving
+only $40$ distinct cases (up to Lemma~\ref{lem:rotations}) for an independent second solver
+pass.
+
+\emph{The first program and its tests.} Before \textup{(E)} was proved, the computation
+depended on the Python program that writes the formulas (about $520$ lines), and we tested
+that program in the six ways below (carried out on small graphs and on the $296$ cases with
+at most $14$ vertices). These tests are no longer needed for Theorem~\ref{thm:P16}. Since the
+Python and Lean programs write the same $488$ formulas, they remain as tests of the formal
+statement: by \textup{(E)}, a pattern that satisfies the formal statement gives a solution of
+the formula, and the tests compare the solutions of the formulas with the conditions as
+printed here and with thrackles. A mistake that makes a formula too weak could not produce a
+wrong theorem; a mistake that makes it too strong could.
+
+\begin{enumerate}
+\item \emph{Graphs that have thrackles.} For $27$ connected thrackleable graphs (the cycles
+  of length $5$ to $8$, cycles with pendant paths, trees, and graphs with up to three
+  vertices of degree $3$ or $4$) and all their rotation systems we counted the
+  \emph{patterns of the formulas}: the assignments of the sign and order unknowns that can be
+  extended to a solution. We compared with the number of thrackles, counted with labelled
+  vertices up to orientation-preserving homeomorphisms of the sphere, so that a thrackle and
+  its mirror image are counted separately; they were counted by a separate program, which
+  builds drawings edge by edge and uses none of the conditions. Different thrackles in this
+  sense have different crossing patterns. So by Proposition~\ref{prop:necessity} the first
+  number must be at least the second, unless the formulas of these graphs are too strong.
+  This holds for all $27$ graphs. The two numbers are equal for $26$ of them (for the cycles
+  they are $2$, $16$, $184$ and $5088$), and for one tree with six vertices there are $72$
+  patterns and $48$ thrackles.
+\item \emph{Random thrackles of large graphs.} The same program produced $3170$ random
+  thrackles, ten for each of $317$ graphs obtained from the $67$ graphs with $13$ and $14$
+  vertices of Lemma~\ref{lem:shapes} by deleting one edge; for each graph several choices of
+  the edge were made, next to a vertex of degree $3$ or $4$ and in the middle of a path. The
+  crossing pattern of each of them extends to a solution of the formula of its graph. The
+  formulas do see the orientation: when all signs are reversed and the rotation system is
+  kept, the pattern is rejected for $3080$ of these thrackles; the other $90$ are thrackles
+  of cycles, for which the changed pattern is that of the mirror image.
+\item \emph{A second program.} A second program for the formulas was written by a separate
+  run of the AI system that wrote the first one, from a written description of the conditions
+  and without access to the first program. The description was made before we found that
+  \textup{(T)} and \textup{(K)} suffice, and it contains more conditions: triangles of a
+  second kind, and further conditions on the colours. Three one-line changes reduce the
+  second program to \textup{(T)} and \textup{(K)}. In its original form it gives the
+  expected number of patterns for each of eleven test graphs; in its reduced form it gives
+  the same number as the first program for every rotation system of these graphs. It treats
+  every rotation system up to reversal and makes no use of automorphisms. In its reduced form
+  it gives $64$ formulas for the graphs with $13$ vertices and $78$ for those with $14$; they
+  are unsatisfiable as well, with certificates checked in the same two ways. The two programs
+  have the description in common, so this tests the translation into clauses and not the
+  description; and two programs that were too strong in the same way would agree as well.
+\item \emph{The conditions as printed here.} A direct implementation of \textup{(T)} and
+  \textup{(K)} as stated in Section~\ref{sec:conditions}, without a solver and with no code
+  in common with the program, was compared with the formulas on eight small graphs: five
+  that have thrackles, and the smallest figure-eight, dumbbell and theta graph of
+  Lemma~\ref{lem:shapes}. For six of them, the figure-eight among them, every abstract
+  pattern was examined (up to $2.4\cdot10^7$ patterns for one graph and rotation system),
+  and the patterns that the implementation accepts are exactly the patterns of the formula.
+  For the dumbbell and the theta graph all $1\,492\,992$ systems of orders were examined for
+  each rotation system; none of them satisfies \textup{(T)}, and the formulas have no
+  solution. So for these three graphs the conclusion of Proposition~\ref{prop:unsat} holds
+  without a solver and without Lean; it then rests on the direct implementation. In addition,
+  for $23$ pairs of a graph with at most $11$ vertices and a rotation system, patterns of the
+  formula were changed in one to three random places, $3000$ times each. The implementation
+  and the formula, with the changed pattern fixed, gave the same verdict in all $69\,000$
+  cases, of which $770$ were acceptances.
+\item \emph{Statement by statement, on the graphs up to $14$ vertices.} For a given abstract
+  pattern, every statement of a formula can be compared separately with the direct
+  implementation of test~4: for an instance of \textup{(K1)} or \textup{(K2)} the truth value
+  of its statement, and for a triangle whether its group of statements has a solution in the
+  colours. We did this for six random abstract patterns on each of the $296$ pairs
+  $(G,\rho)$ with at most $14$ vertices: $1.8$ million instances of \textup{(K)} and
+  $232\,000$ triangles. A random pattern violates almost every triangle. So we did the same
+  for the patterns of $634$ thrackles of the graphs of test~2 and for $3170$ patterns
+  obtained from them by one to three random changes: $3.6$ million instances of \textup{(K)}
+  and $521\,000$ triangles, of which $457\,000$ are satisfied. There was no disagreement. The
+  test detects each of ten different mistakes that were put into the program on purpose, one
+  at a time.
+\item \emph{Every statement, on all patterns.} A statement of \textup{(K1)} or \textup{(K2)}
+  contains only unknowns of the at most five edges that it names. So it can be compared with
+  the direct implementation on \emph{all} abstract patterns of the small graph that these
+  edges form, with the rotations of the large graph restricted to it. Likewise an equation of
+  a triangle can be compared, on all systems of orders of its at most five edges, with the
+  equation as it is printed. The $296$ formulas with at most $14$ vertices consist of $4.8$
+  million statements; after renaming there are $942$ different statements of \textup{(K)} on
+  $509$ small graphs and $2468$ different equations of \textup{(T)} on $776$ small graphs,
+  and they were compared on $126$ million patterns in all. Every statement is equal to its
+  instance in the direct implementation, and every clause of the $296$ formulas is either a
+  defining clause of a sub-expression or the clause of a statement. This is what \textup{(E)}
+  says, with the direct implementation in place of the formal statement.
+\end{enumerate}
+
+The logs of the computation call condition \textup{(T)} ``triangle families ip'', its
+working name in the program at the time; condition \textup{(K)} was always part of the
+formula and is not named there. Scripts in the repository write all $488$ formulas again
+with the Python program and with the Lean program; they are identical, byte for byte, to the
+formulas that were solved.
+
+\begin{remark}\label{rem:K}
+Condition \textup{(T)} alone does not suffice. For the smallest of the $244$ graphs, two
+cycles of length $3$ with a common vertex, every system of orders satisfies \textup{(T)},
+which does not involve the signs. For the $13$ graphs with $6$, $7$ and $8$ vertices the
+solver reports that \textup{(T)} alone has no solution; these answers were not certified. The
+formulas without \textup{(K)} are much harder: for the graphs with $8$ vertices the solver
+needed $357$ seconds, whereas solving and checking the formulas with \textup{(K)} took $12$
+seconds (Table~\ref{tab:cases}), and we did not go further.
+\end{remark}
+
+\section{From Theorem~\ref{thm:P16} to Theorem~\ref{thm:bound}}\label{sec:bound}
+
+This section contains no computation. We follow the setup of Simon \cite{Simon26}, who
+carried out the corresponding argument with $12$ in place of $16$. The reduction in
+Lemma~\ref{lem:reduction} follows \cite[Section~4]{Simon26}, and the embedding and short-face
+statements of Lemmas~\ref{lem:faces} and~\ref{lem:short}(a) follow
+\cite[Theorem~2, Lemma~5 and the proof of Lemma~4]{Simon26}, the last one for faces of length
+at most $12$. The discharging of Proposition~\ref{prop:count16} and the analytical sharpness
+proof of Proposition~\ref{prop:sharp} are new. From Theorem~\ref{thm:P16} we use only the
+following consequence.
+\begin{itemize}
+\item[\textup{(H)}] Every connected subgraph with at most $16$ vertices of a thrackleable
+  graph contains at most one cycle.
+\end{itemize}
+Indeed, such a subgraph is thrackleable, so by Theorem~\ref{thm:P16} it has at most as many
+edges as vertices.
+
+\begin{lemma}\label{lem:reduction}
+Let $b>0$ and let $\mathcal G$ be a family of thrackleable graphs closed under taking
+subgraphs (such as all thrackleable graphs, or all bipartite thrackleable graphs). Suppose that
+$m\le\frac{5n-b}{4}$ holds for every connected graph in $\mathcal G$ of minimum degree at
+least $2$ that is not a cycle. Then every graph in $\mathcal G$ with $n\ge b$ vertices
+satisfies $m\le\lfloor\frac{5n-b}{4}\rfloor$.
+\end{lemma}
+
+\begin{proof}
+A connected graph that is a tree or contains exactly one cycle has $m\le n$. From any other
+connected graph $G\in\mathcal G$, repeatedly deleting vertices of degree $1$ yields a connected
+graph $G'\in\mathcal G$ of minimum degree at least $2$ that is not a cycle, with $n'\le n$
+vertices and $m'=m-(n-n')$ edges. By hypothesis $m'\le\frac{5n'-b}{4}$, so
+\[
+  m\;=\;m'+(n-n')\;\le\;\frac{5n'-b}{4}+(n-n')
+  \;=\;\frac{5n-b-(n-n')}{4}\;\le\;\frac{5n-b}{4}.
+\]
+Hence every connected graph in $\mathcal G$ satisfies $m\le\max\bigl(n,\frac{5n-b}{4}\bigr)$.
+
+Now let $G\in\mathcal G$ have components $G_1,\dots,G_k\in\mathcal G$, where $G_i$ has
+$n_i\ge1$ vertices and $m_i$ edges. If $m_i\le n_i$ for all $i$, then $m\le n$. Otherwise
+$m_j>n_j$ for some $j$, hence $m_j\le\frac{5n_j-b}{4}$, while for every $i\ne j$ we have
+$m_i\le\max\bigl(n_i,\frac{5n_i-b}{4}\bigr)\le\frac{5}{4}n_i$ (as $b>0$ and $n_i\ge1$);
+summing over $i$ yields $m\le\frac{5n-b}{4}$. Thus
+$m\le\max\bigl(n,\frac{5n-b}{4}\bigr)$ in all cases. Since $n\le\frac{5n-b}{4}$ if and
+only if $n\ge b$, we obtain $m\le\frac{5n-b}{4}$ for all $n\ge b$, and as $m$ is an
+integer, $m\le\lfloor\frac{5n-b}{4}\rfloor$.
+\end{proof}
+
+For the rest of this section $G$ is a connected thrackleable graph of minimum degree at least
+$2$ that is not a cycle. Let $\Sigma$ be the sphere if $G$ is bipartite and the projective
+plane otherwise, and let $\chi$ be the Euler characteristic of $\Sigma$: $\chi=2$ in the
+first case and $\chi=1$ in the second. For cellular embeddings of graphs in these surfaces,
+their faces and boundary walks, and Euler's formula we refer to
+\cite[Sections~3.1--3.3]{MT01}. The \emph{length} of a face of a cellular embedding is the
+length of its boundary walk, in which an edge that has the face on both sides occurs twice.
+
+\begin{lemma}\label{lem:faces}
+$G$ has a cellular embedding in $\Sigma$ in which every face has even length at least $6$. If
+$f$ is the number of faces, then $n-m+f=\chi$, and the lengths of the faces add up to $2m$.
+\end{lemma}
+
+\begin{proof}
+A bipartite thrackleable graph is planar \cite[Theorem~1.2]{LPS97}, and a connected
+non-bipartite thrackleable graph has an embedding in the projective plane in which a cycle is
+one-sided if and only if it is odd \cite[Theorem~2]{CN09} (see also \cite[Corollary~1]{FP19}).
+On the sphere the embedding is cellular because $G$ is connected. On the projective plane $G$
+contains an odd cycle; it is one-sided, its complement is an open disc, and the rest of the
+connected graph $G$ cuts this disc into discs. So $n-m+f=\chi$ by Euler's formula. The
+boundary walk of a face is contractible and therefore two-sided. So its length is even: on
+the sphere because $G$ is bipartite, and on the projective plane because the parity of the
+length and the one-sidedness of a closed walk depend only on the set of edges that it uses an
+odd number of times, both define homomorphisms from the cycle space of $G$ to $\FF$, and these
+agree on cycles. A boundary walk never turns back along an edge, because there is no vertex of
+degree $1$. So length $2$ is impossible in a simple graph, and length $4$ would give a cycle
+of length $4$, which is not thrackleable \cite[Lemma~2.1(i)]{LPS97}.
+\end{proof}
+
+We fix such an embedding. A \emph{side} of a face $F$ is an occurrence of an edge in the
+boundary walk of $F$; it is \emph{shared} with the face on the other side of that edge, which
+may be $F$ itself. So the length of $F$ is the number of its sides. Faces of length $6$, $8$,
+$10$, $12$, $14$, $16$ are called hexagons, octagons, decagons, $12$-gons, $14$-gons and
+$16$-gons.
+
+\begin{lemma}\label{lem:short}
+Assume \textup{(H)}.
+\begin{itemize}
+\item[\textup{(a)}] The boundary walk of a face of length at most $16$ is a cycle, each of
+  its edges has the face on exactly one side, and different faces of length at most $16$ have
+  different boundary cycles.
+\item[\textup{(b)}] Two different cycles with $s\ge1$ common vertices have lengths that add up
+  to at least $17+s$. If two disjoint cycles are joined by a walk with $\ell$ edges, their
+  lengths add up to at least $18-\ell$.
+\item[\textup{(c)}] A hexagon has no vertex in common with another hexagon, an octagon or a
+  decagon; every walk from a hexagon to another hexagon has at least six edges, and every walk
+  from a hexagon to an octagon has at least four edges. A hexagon shares no side with a
+  $12$-gon, at most two sides with a $14$-gon and at most four sides with a $16$-gon. Two
+  octagons have no common vertex, and every walk from an octagon to another octagon has at
+  least two edges. An octagon shares no side with a decagon and at most two sides with a
+  $12$-gon.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) Let $H$ be the subgraph formed by the vertices and edges of the boundary walk $W$. It is
+connected, it has at most $16$ vertices, and its minimum degree is at least $2$ because $W$
+never turns back. By \textup{(H)} it contains at most one cycle, so $H$ is a cycle $C$, and
+$W$ runs $k$ times around $C$. A boundary walk uses an edge at most twice, so $k\le2$. Call a
+local angular sector at a vertex $v$ between two consecutive incident edges (in a local cyclic
+order around $v$, which exists on $\Sigma$ up to reversal) a \emph{corner} at $v$; thus $v$
+has $\deg(v)$ corners (in particular, two when $\deg(v)=2$), each lying in one face, and the
+boundary walks of all faces together pass every corner exactly once. If $k=2$, then $W$ passes
+every vertex $v$ of $C$ twice, each time traversing a corner between the two edges of $C$ at
+$v$, so both corners at $v$ lie between those two edges and hence $\deg(v)=2$. Then no further
+edge meets $C$, so $G=C$, which is excluded. If two faces had the same boundary cycle $C$, the
+same argument would give $G=C$.
+
+(b) In both cases the union of the two cycles, respectively of the two cycles and the walk,
+is a connected subgraph that contains two cycles. By \textup{(H)} it has at least $17$
+vertices, and it has at most $|C|+|C'|-s$, respectively $|C|+|C'|+\ell-1$, vertices.
+
+(c) By (b): two hexagons ($6+6<18$), a hexagon and an octagon ($6+8<18$), a hexagon and a
+decagon ($6+10<18$), and two octagons ($8+8<18$) have no common vertex; a walk between two
+hexagons has $\ell\ge18-12=6$ edges, a walk between a hexagon and an octagon has
+$\ell\ge18-14=4$ edges, and a walk between two octagons has $\ell\ge18-16=2$ edges. A hexagon
+and a $12$-gon have at most $1$ common vertex, a hexagon and a $14$-gon at most $3$, a
+hexagon and a $16$-gon at most $5$, an octagon and a decagon at most $1$, and an octagon and a
+$12$-gon at most $3$. By (a), two faces of length at most $16$ that share $k\ge1$ sides have
+different boundary cycles whose common edges form a proper subgraph of a cycle and therefore
+have at least $k+1$ common vertices. All statements of (c) follow.
+\end{proof}
+
+\begin{proposition}\label{prop:count16}
+Assume \textup{(H)}. Then $2m\ge10f$, and hence
+\[
+  m\;\le\;\frac{5}{4}(n-\chi).
+\]
+\end{proposition}
+
+\begin{proof}
+Give every face its length as charge; the total charge is $2m$. Let every face of length at
+least $14$ pass $\frac{2}{3}$ across each of its sides shared with a hexagon, and let every
+face of length at least $12$ pass $\frac{1}{4}$ across each of its sides shared with an
+octagon (Figure~\ref{fig:charges}). We show that afterwards every face has charge at least
+$10$. Then $2m\ge10f=10(m-n+\chi)$ by Lemma~\ref{lem:faces}, which rearranges to
+$8m\le10(n-\chi)$, that is, $m\le\frac{5}{4}(n-\chi)$.
+
+\emph{Hexagons.} By Lemma~\ref{lem:short}(a) the face on the other side of each side of a
+hexagon is a different face, and by Lemma~\ref{lem:short}(c) it is not a hexagon, an octagon,
+a decagon or a $12$-gon; so it has length at least $14$. A hexagon ends with
+$6+6\cdot\frac{2}{3}=10$.
+
+\emph{Octagons.} By Lemma~\ref{lem:short}(a) and~(c) the face across every side of an octagon
+is a different face of length at least $12$. An octagon ends with
+$8+8\cdot\frac{1}{4}=10$.
+
+\emph{Decagons.} By Lemma~\ref{lem:short}(c) a decagon shares no side with a hexagon or an
+octagon, so it neither gives nor receives and ends with charge $10$.
+
+In the remaining cases let $F$ be a face of length $d\ge12$, with $h$ sides shared with
+hexagons and $o$ sides shared with octagons. By Lemma~\ref{lem:short}(a), each side of $F$ is
+shared with at most one other face, so $F$ gives away $\frac{2}{3}h+\frac{1}{4}o$. Whenever
+two sides of $F$ are shared with two different faces $X$ and $Y$, each a hexagon or an
+octagon, the sides strictly between them along $\partial F$ (in either direction) form a walk
+from $X$ to $Y$; by Lemma~\ref{lem:short}(c) there are at least $6$ such sides if both $X,Y$
+are hexagons, at least $4$ if one is a hexagon and the other an octagon, and at least $2$ if
+both are octagons.
+
+\emph{Case $d=12$.} By Lemma~\ref{lem:short}(c), $h=0$. If at most one octagon shares sides
+with $F$, then $o\le2$. If $k\ge2$ distinct octagons share sides with $F$, then each shares at
+most $2$ sides ($o\le2k$), and going round the $12$-cycle of $F$ the octagon changes at least
+$k$ times, each time across at least $2$ sides shared with no octagon ($o\le12-2k$). Thus
+$o\le\min(2k,12-2k)\le6$ in all cases, so $F$ gives away at most $\frac{6}{4}=\frac{3}{2}<2$
+and keeps at least $10$.
+
+\emph{Case $d=14$.} If at most one hexagon shares sides with $F$, then $h\le2$ by
+Lemma~\ref{lem:short}(c); if at least two different hexagons share sides with $F$, then going
+round $\partial F$ the hexagon changes at least twice across at least $6$ non-hexagon sides
+each time, giving $h\le14-12=2$ as well. If $h=0$, then $F$ gives away at most
+$\frac{14}{4}<4$. If $h\ge1$ and $o=0$, then $F$ gives away at most $\frac{4}{3}<4$. If
+$h\ge1$ and $o\ge1$, then going round $\partial F$ there are at least two minimal transitions
+between a hexagon side and an octagon side, each crossing at least $4$ sides shared with
+neither a hexagon nor an octagon; hence $h+o\le14-8=6$, and $F$ gives away at most
+$\frac{2}{3}h+\frac{1}{4}(6-h)=\frac{3}{2}+\frac{5}{12}h\le\frac{7}{3}<4$. In every subcase
+$F$ keeps more than $10$.
+
+\emph{Case $d=16$.} A single hexagon shares at most $4$ sides with $F$, and at least two
+different hexagons leave two disjoint gaps of at least $6$ non-hexagon sides each, giving
+$h\le16-12=4$. Hence $F$ gives away at most
+$\frac{2}{3}h+\frac{1}{4}(16-h)=4+\frac{5}{12}h\le\frac{17}{3}<6$ and keeps more than $10$.
+
+\emph{Case $d\ge18$.} Since $o\le d-h$, $F$ gives away at most
+$\frac{2}{3}h+\frac{1}{4}(d-h)=\frac{d}{4}+\frac{5}{12}h$. Thus $F$ keeps at least $10$
+whenever $\frac{d}{4}+\frac{5}{12}h\le d-10$, which is equivalent to
+\[
+  5h\;\le\;9d-120.
+\]
+If at most one hexagon shares sides with $F$, then $h\le6$ (by Lemma~\ref{lem:short}(a), a
+hexagon has six sides, each with a single other face across it), and $5h\le30<42\le9d-120$.
+If at least two different hexagons share sides with $F$, then going round $\partial F$ the
+hexagon changes at least twice across at least $6$ non-hexagon sides each time, so
+$h\le d-12$, and $5h\le5d-60<9d-120$ since $4d\ge72>60$.
+\end{proof}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig4}
+\caption{The charge transfers in Proposition~\ref{prop:count16}. A hexagon receives
+$\frac{2}{3}$ across each side from faces of length at least $14$; an octagon receives
+$\frac{1}{4}$ across each side from faces of length at least $12$; a decagon shares no side
+with a hexagon or an octagon and neither gives nor receives.}
+\label{fig:charges}
+\end{figure}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig5}
+\caption{The stretched decagonal honeycomb $\Gamma$ of Proposition~\ref{prop:sharp}: vertical
+edges of the regular hexagonal lattice have length $1$ and both diagonal directions are
+subdivided once into paths of length $2$. Each cell has $6$ degree-$3$ vertices (solid dots)
+and $4$ degree-$2$ vertices (open dots), so every face is a $10$-cycle (decagon); a
+fundamental period (dashed parallelogram) contains $1$ decagon, $4$ vertices ($2$ of
+degree~$3$ and $2$ of degree~$2$) and $5$ edges ($m/n=\frac{5}{4}$), and every connected
+subgraph with two cycles has at least $17$ vertices.}
+\label{fig:pattern}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bound}]
+By Theorem~\ref{thm:P16}, \textup{(H)} holds. By Proposition~\ref{prop:count16}, every
+connected thrackleable graph of minimum degree at least $2$ that is not a cycle satisfies
+$m\le\frac{5(n-\chi)}{4}$, hence $m\le\frac{5n-5}{4}$ in general ($\chi\ge1$) and
+$m\le\frac{5n-10}{4}$ when the graph is bipartite ($\chi=2$). Applying
+Lemma~\ref{lem:reduction} with $b=5$ (for all thrackleable graphs, $n\ge5$) and $b=10$ (for
+bipartite thrackleable graphs, $n\ge10$) gives Theorem~\ref{thm:bound}.
+\end{proof}
+
+\begin{proposition}\label{prop:sharp}
+There exists a sequence of finite connected bipartite plane graphs $G_k$ of minimum degree at
+least $2$ and even face lengths at least $10$ that satisfy \textup{(H)} and have
+$m(G_k)/n(G_k)\to\frac{5}{4}$ as $k\to\infty$. Consequently, no argument using only
+\textup{(H)} and the conclusions of Lemma~\ref{lem:faces} can improve the asymptotic constant
+below $\frac{5}{4}$.
+\end{proposition}
+
+\begin{proof}
+Consider the stretched hexagonal lattice $\Gamma$ of Figure~\ref{fig:pattern}, obtained from
+the regular hexagonal tiling of the plane by keeping all edges of one parallel direction
+(which form a perfect matching $M$ of the hexagonal tiling) as single edges of length $1$ and
+subdividing every edge of the other two parallel directions once into a path of length $2$.
+Every face of $\Gamma$ has two edges of length $1$ and four subdivided edges of length $2$, so
+every face is a decagon (length $10$). Because every face has even length, every cycle of
+$\Gamma$ has even length, so $\Gamma$ is bipartite with maximum degree $3$. A fundamental
+period contains $1$ decagon, $4$ vertices ($2$ of degree $3$ and $2$ of degree $2$) and $5$
+edges, giving $m/n=\frac{5}{4}$.
+
+We show that $\Gamma$ satisfies \textup{(H)}. First, every cycle $C$ of $\Gamma$ of length at
+most $14$ is a decagonal face boundary (and every other cycle has length at least $16$).
+Indeed, suppose $C$ encloses $k\ge1$ hexagonal-tiling faces, and let $T$ be the induced dual
+subgraph on those $k$ faces in the triangular lattice, with $e_{\mathrm{int}}$ edges; then $C$
+traverses $\ell_{\mathrm{hex}}=6k-2e_{\mathrm{int}}$ honeycomb edges, of which say $c_1$ lie
+in $M$. Because $M$ is a matching, no two consecutive honeycomb edges on $C$ belong to $M$, so
+$c_1\le\ell_{\mathrm{hex}}/2$ and therefore
+$|C|=c_1+2(\ell_{\mathrm{hex}}-c_1)=2\ell_{\mathrm{hex}}-c_1\ge\frac{3}{2}\ell_{\mathrm{hex}}$.
+We check $k$:
+\begin{itemize}
+\item For $k=1$, $C$ is a face boundary and $|C|=10$.
+\item For $k=2$, two adjacent faces share one honeycomb edge of length $w\in\{1,2\}$, so
+  $|C|=20-2w\in\{16,18\}$.
+\item For $k=3$, either $e_{\mathrm{int}}=3$ (three mutually adjacent faces meeting at a
+  degree-$3$ vertex, sharing one edge of each direction of total length $1+2+2=5$, so
+  $|C|=30-10=20$) or $e_{\mathrm{int}}=2$ (total shared length at most $4$, so
+  $|C|\ge30-8=22$).
+\item For $k\ge4$, every bounded face of $T$ has length at least $3$ and the outer boundary
+  walk of $T$ has length at least $4$ (no unit lattice triangle encloses an interior lattice
+  point), so Euler's formula gives $e_{\mathrm{int}}\le 3k-7$, hence
+  $\ell_{\mathrm{hex}}=6k-2e_{\mathrm{int}}\ge14$, $|C|\ge\frac{3}{2}\cdot14=21$, and
+  $|C|\ge22$ since $|C|$ is even.
+\end{itemize}
+Thus every cycle of length at most $14$ has length $10$ and bounds a face.
+
+Now every minimal connected subgraph $H\subseteq\Gamma$ with two cycles is a figure-eight
+(impossible, as $\Delta(\Gamma)=3$), a dumbbell (which has at least $10+10+1-1=20$ vertices,
+since every cycle has length at least $10$), or a theta graph. If a theta graph
+$H\subseteq\Gamma$ had at most $16$ vertices, its three cycles of even lengths
+$c_1\le c_2\le c_3$ would satisfy $c_1+c_2+c_3=2(|V(H)|+1)\le34$, forcing
+$c_3\le34-10-10=14$; hence all three cycles would be decagonal face boundaries. Yet two
+distinct decagonal faces share at most one honeycomb edge (of length $w\in\{1,2\}$), so their
+symmetric difference has length $20-2w\ge16>14$, a contradiction. Thus $\Gamma$ satisfies
+\textup{(H)} (and two faces sharing a length-$2$ edge realise a theta graph on $17$ vertices).
+
+Finally, let $G_k$ be the union of the boundary cycles of all faces of $\Gamma$ within dual
+distance $k$ of a fixed face. Then $G_k$ is a finite connected bipartite plane graph of
+minimum degree at least $2$ and girth $10$---so every face of $G_k$, including its outer face,
+has even length at least $10$---satisfying \textup{(H)} as a subgraph of $\Gamma$, with
+$m(G_k)/n(G_k)\to\frac{5}{4}$ as $k\to\infty$.
+\end{proof}
+
+We do not claim that the graphs $G_k$ of Proposition~\ref{prop:sharp} are thrackleable.
+
+\begin{remark}\label{rem:n15}
+If one restricts solely to the $384$ archived, dual-checked certificates for $n\le15$ (leaving
+out the streamed $n=16$ run), then face discharging combined with weighted counting of
+degree-$2$ corners yields $m\le\lfloor(19n-20)/15\rfloor$ for $n\ge5$ (and
+$\lfloor(19n-40)/15\rfloor$ for bipartite graphs with $n\ge10$), while a periodic plane graph
+of octagons, decagons and $12$-gons gives a lower bound of $43/34\approx1.2647$ on that
+framework. Passing from $n=15$ to $n=16$ both
+improves the constant from $\frac{19}{15}\approx1.2667$ to $\frac{5}{4}=1.25$ and collapses
+the sharpness interval to a single point, with a substantially shorter discharging proof.
+\end{remark}
+
+\section{Concluding remarks and open problems}\label{sec:open}
+
+Write \textup{(H$_k$)} for the hypothesis that every connected subgraph with at most $k$
+vertices of a thrackleable graph contains at most one cycle. Table~\ref{tab:progression}
+summarises the asymptotic edge-density constants derivable from \textup{(H$_k$)} together with
+the cellular-embedding properties of Lemma~\ref{lem:faces}.
+
+\begin{table}[htp]
+\centering
+\caption{Best asymptotic constant $c$ in $m\le c\,n+O(1)$ obtainable from \textup{(H$_k$)} and
+Lemma~\ref{lem:faces}.}
+\label{tab:progression}
+{\small\setlength{\tabcolsep}{4.8pt}\renewcommand{\arraystretch}{1.35}%
+\begin{tabular}{@{}rcccl@{}}
+\toprule
+threshold $k$ & lower bound & upper bound & status & source\\
+\midrule
+$12$ & $\frac43\approx1.3333$ & $\frac43\approx1.3333$ & proved, sharp & \cite{Simon26} (see also \cite{Tomar26})\\
+$15$ & $\frac{43}{34}\approx1.2647$ & $\frac{19}{15}\approx1.2667$ & proved & Remark~\ref{rem:n15}\\
+$16$ & $\frac54=1.2500$ & $\frac54=1.2500$ & proved, sharp & Thm.~\ref{thm:bound}, Prop.~\ref{prop:sharp}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Our results leave three natural directions open.
+\begin{enumerate}
+\item \emph{Independent re-verification at $n=16$ and formalising \textup{(K)}.} Because the
+  $524$~GiB of raw LRAT proofs at $n=16$ were streamed and not archived, an independent second
+  run---ideally with a different solver or independent streaming LRAT checker---would bring
+  $n=16$ to the same multi-checker audit standard as $n\le15$. By Lemmas~\ref{lem:rotations}
+  and~\ref{lem:parity-all}, such a check need only cover the $40$ distinct non-parity-excluded
+  cases at $n=16$ ($5$ figure-eights, $14$ dumbbells, $21$ theta graphs). On the formalisation
+  side, formalising Lemmas~\ref{lem:T} and~\ref{lem:K} directly from polygonal drawings into
+  the \nolinkurl{Thrackle.Pattern} interface of \nolinkurl{lean/formula/}
+  (Remark~\ref{rem:lean}) would remove the remaining unformalised topological links from
+  Theorem~\ref{thm:P16}.
+\item \emph{Combinatorial completeness of \textup{(T)} and \textup{(K)}.} Every minimal
+  $C_4$-free graph with $m=n+1$ and $n\le16$ is refuted by \textup{(T)} and \textup{(K)} alone,
+  without testing realisability, even though non-realisable abstract patterns already exist for
+  thrackleable graphs (such as the $6$-vertex tree in Section~\ref{sec:trust}). Does every
+  $C_4$-free figure-eight, dumbbell or theta graph fail to admit an abstract pattern satisfying
+  \textup{(T)} and \textup{(K)}, or is there some $n\ge17$ at which a non-realisable pattern
+  survives?
+\item \emph{The $n\ge17$ structural frontier.} By standard Woodall and Conway doubling
+  reductions \cite{Woodall71}, any counterexample to Conway's conjecture reduces to an
+  even--even figure-eight $(C_{2p}\vee C_{2q},\rho_0)$ with $p,q\ge3$; Theorem~\ref{thm:P16}
+  forces $2p+2q-1\ge17$, i.e.\ $p+q\ge9$, making $C_6\vee C_{12}$ and $C_8\vee C_{10}$ the
+  smallest open cases. In this regime, any crossing-parity law modulo~$2$---for instance, the
+  cycle rank-parity identity observed along the way, that for independent edges $a_i,a_j$ of a
+  thrackled $n$-cycle at cyclic distance $d=j-i$, the sum of the crossing's ranks along $a_i$
+  and $a_j$ equals $(d-1)(n-d-1)+n\pmod 2$ (verified across all $16$ drawings of $C_6$ and
+  all $5088$ drawings of $C_8$)---cannot by itself exclude an even--even figure-eight, because
+  bipartite planar graphs admit generalised thrackles \cite{CN00}. Pushing beyond finite
+  verification will therefore require a uniform invariant that genuinely couples the signed
+  integer geometry of~\textup{(K2)} with simultaneous closure of both cycles.
+\end{enumerate}
+
+\section*{Code and data}
+
+The standalone reproducibility package is available at \url{https://github.com/trivial-si/ctc}:
+the Lean files ($\approx4310$ lines in \nolinkurl{lean/formula/} and
+\nolinkurl{lean/lratcheck/}, using no library besides Lean's own) with the program that writes
+the formulas, the statement of \textup{(T)} and \textup{(K)}, the proofs of \textup{(E)} and
+\nolinkurl{formulaOf_noZero}, the whole-file checker (\nolinkurl{formula check}), the streaming
+checker (\nolinkurl{Stream.lean} and \nolinkurl{StreamCheck.lean}) and \nolinkurl{speccheck}
+(verifying all $488$ graph instances and testing the formal statement on thrackles); the
+streaming TCB audit report (\nolinkurl{paper/reviews/track-3c-stream-tcb-audit.md}); the Python
+formula writer ($\approx520$ lines) and the whole-file and streaming verification drivers
+(\nolinkurl{verify.py}, \nolinkurl{verify_stream.py}, \nolinkurl{stream_summary.py}); scripts
+that regenerate all $488$ formulas with either program and compare them against the recorded
+SHA-256 digests; the full logs of the computation for $5\le n\le16$, with SHA-256 digests of
+every formula and every proof (including \nolinkurl{data/n16/summary_16.txt},
+\nolinkurl{second_run_16.txt} and \nolinkurl{wrong_proofs_16.txt}); the tests of
+Section~\ref{sec:trust} with their recorded outputs; the enumeration check through $16$ vertices
+(\nolinkurl{graphs_check_16.txt}); and independent checks of Lemma~\ref{lem:parity-all}
+(\nolinkurl{tests/parity_check_16.py}) and Proposition~\ref{prop:sharp}
+(\nolinkurl{tests/sharpness_check_16.py}). The archived certificates for $5\le n\le15$ take $46$~GB
+($14.2$~GB for $5\le n\le14$ and $31.8$~GB for $n=15$): \todo{permanent archive DOI}; the
+$524$~GiB of streamed proofs for $n=16$ were not stored on disk, only their SHA-256 digests.
+
+\section*{Acknowledgements}
+
+The author gratefully acknowledges the AI systems Astra (OpenAI), Fable (Anthropic) and Neon
+(Google) for extensive assistance throughout this project, including problem exploration,
+formula-encoder and streaming-checker engineering, Lean~4 proof development, discharging and
+sharpness derivations, adversarial refereeing, literature cross-checking and manuscript
+drafting. The author takes full responsibility for the mathematical statements, proofs, formal
+specification and verification records presented in this paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{Begue}
+\'A.~Begu\'e,
+\emph{schoenflies-lean}, a formalisation in Lean~4 of the Jordan--Sch\"onflies theorem,
+\url{https://github.com/alonamaloh/schoenflies-lean} (commit \nolinkurl{05a43d2}), 2026.
+
+\bibitem{BergoldEtAl23}
+H.~Bergold, S.~Felsner, M.~M.~Reddy and M.~Scheucher,
+Using SAT to study plane Hamiltonian substructures in simple drawings,
+arXiv:2305.09432, 2023.
+
+\bibitem{BergoldScheucher25}
+H.~Bergold and M.~Scheucher,
+Investigating simple drawings of $K_n$ using SAT,
+arXiv:2504.02650, 2025.
+
+\bibitem{BiereCadical}
+A.~Biere, K.~Fazekas, M.~Fleury and M.~Heisinger,
+CaDiCaL, Kissat, Paracooba, Plingeling and Treengeling entering the SAT Competition 2020,
+in: Proc.\ SAT Competition 2020, Univ.\ of Helsinki, 2020, 51--53.
+
+\bibitem{CN00}
+G.~Cairns and Y.~Nikolayevsky,
+Bounds for generalized thrackles,
+Discrete Comput.\ Geom.\ 23 (2000), 191--206.
+
+\bibitem{CN09}
+G.~Cairns and Y.~Nikolayevsky,
+Generalized thrackle drawings of non-bipartite graphs,
+Discrete Comput.\ Geom.\ 41 (2009), 119--134.
+
+\bibitem{LRAT}
+L.~Cruz-Filipe, M.~J.~H.~Heule, W.~A.~Hunt~Jr., M.~Kaufmann and P.~Schneider-Kamp,
+Efficient certified RAT verification,
+in: Automated Deduction -- CADE 26, Lecture Notes in Comput.\ Sci.\ 10395, Springer, 2017,
+220--236.
+
+\bibitem{Diestel}
+R.~Diestel,
+\emph{Graph Theory}, 5th ed.,
+Graduate Texts in Mathematics 173, Springer, 2017.
+
+\bibitem{FP11}
+R.~Fulek and J.~Pach,
+A computational approach to Conway's thrackle conjecture,
+Comput.\ Geom.\ 44 (2011), 345--355.
+
+\bibitem{FP19}
+R.~Fulek and J.~Pach,
+Thrackles: An improved upper bound,
+Discrete Appl.\ Math.\ 259 (2019), 226--231.
+
+\bibitem{GX17}
+L.~Goddyn and Y.~Xu,
+On the bounds of Conway's thrackles,
+Discrete Comput.\ Geom.\ 58 (2017), 410--416.
+
+\bibitem{PySAT}
+A.~Ignatiev, A.~Morgado and J.~Marques-Silva,
+PySAT: A Python toolkit for prototyping with SAT oracles,
+in: Theory and Applications of Satisfiability Testing -- SAT 2018,
+Lecture Notes in Comput.\ Sci.\ 10929, Springer, 2018, 428--437.
+
+\bibitem{Kratochvil91}
+J.~Kratochv\'il,
+String graphs. II. Recognizing string graphs is NP-hard,
+J.\ Combin.\ Theory Ser.\ B 52 (1991), 67--78.
+
+\bibitem{Kyncl20}
+J.~Kyn\v{c}l,
+Simple realizability of complete abstract topological graphs simplified,
+Discrete Comput.\ Geom.\ 64 (2020), 1--27.
+
+\bibitem{LPS97}
+L.~Lov\'asz, J.~Pach and M.~Szegedy,
+On Conway's thrackle conjecture,
+Discrete Comput.\ Geom.\ 18 (1997), 369--376.
+
+\bibitem{MT01}
+B.~Mohar and C.~Thomassen,
+\emph{Graphs on Surfaces},
+Johns Hopkins University Press, 2001.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich,
+The Lean 4 theorem prover and programming language,
+in: Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci.\ 12699, Springer, 2021,
+625--635.
+
+\bibitem{Pammer14}
+J.~Pammer,
+Rotation systems and good drawings,
+Master's thesis, Graz University of Technology, 2014, doi:10.3217/7hsbt-14135.
+
+\bibitem{Schaefer13}
+M.~Schaefer,
+Toward a theory of planarity: Hanani--Tutte and planarity variants,
+J.\ Graph Algorithms Appl.\ 17 (2013), 367--440.
+
+\bibitem{Scoppetto26}
+T.~Scoppetto,
+Another brick in the wall: a computationally assisted proof of an improved upper bound for
+thrackles,
+arXiv:2610.17508, 2026.
+
+\bibitem{Simon26}
+D.~G.~Simon,
+Conway's thrackle conjecture: a new upper bound of $4n/3$,
+arXiv:2610.31589, 2026.
+
+\bibitem{SubercaseauxEtAl24}
+B.~Subercaseaux, W.~Nawrocki, J.~Gallicchio, C.~Codel, M.~Carneiro and M.~J.~H.~Heule,
+Formal verification of the empty hexagon number,
+in: 15th International Conference on Interactive Theorem Proving (ITP 2024),
+LIPIcs 309, Schloss Dagstuhl, 2024, 35:1--35:19.
+
+\bibitem{TanHeuleMyreen23}
+Y.~K.~Tan, M.~J.~H.~Heule and M.~O.~Myreen,
+Verified propagation redundancy and compositional UNSAT checking in CakeML,
+Int.\ J.\ Softw.\ Tools Technol.\ Transf.\ 25 (2023), 167--184.
+
+\bibitem{Tomar26}
+T.~S.~Tomar,
+A thrackle on $n$ vertices has fewer than $4n/3$ edges,
+preprint, Zenodo, 2026, doi:10.5281/zenodo.23549048.
+
+\bibitem{Toth26}
+M.~T\'oth,
+Thrackle drawings of graphs,
+Bachelor's thesis, Charles University, Prague, 2026,
+\url{https://hdl.handle.net/20.500.11956/213539}.
+
+\bibitem{Tutte70}
+W.~T.~Tutte,
+Toward a theory of crossing numbers,
+J.\ Combin.\ Theory 8 (1970), 45--53.
+
+\bibitem{DRATtrim}
+N.~Wetzler, M.~J.~H.~Heule and W.~A.~Hunt~Jr.,
+DRAT-trim: Efficient checking and trimming using expressive clausal proofs,
+in: Theory and Applications of Satisfiability Testing -- SAT 2014,
+Lecture Notes in Comput.\ Sci.\ 8561, Springer, 2014, 422--429.
+
+\bibitem{Woodall71}
+D.~R.~Woodall,
+Thrackles and deadlock,
+in: Combinatorial Mathematics and its Applications (Proc.\ Conf., Oxford, 1969;
+D.~J.~A.~Welsh, ed.),
+Academic Press, 1971, 335--347.
+
+\bibitem{Xu21}
+Y.~Xu,
+A new upper bound for Conway's thrackles,
+Appl.\ Math.\ Comput.\ 389 (2021), 125573.
+
+\end{thebibliography}
+
+\end{document}

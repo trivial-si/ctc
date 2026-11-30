@@ -1,0 +1,17 @@
+# lean/formula/.lake/build/bin/formula write OUT 5 6 7 8 9 10 11 12 13 14; cd OUT; sha256sum -c --ignore-missing data/SHA256SUMS     (2026-11-27)
+#   files of the Lean program with the digest of the certified formula: 296 of 296 (5 to 14 vertices)
+    296 OK
+# The same once more on 2026-11-27 in the evening, with the program built from the sources as they are
+# published (after Edges.lean, Cases.lean and SpecCheck.lean had been added):
+    296 OK, 0 different, 296 files written
+# The program that ran lean_check.py (data/lean_check/) was built in the afternoon, before Edges.lean
+# was added.  The C code that Lean generates is the same for every module of that program and of the
+# program built from the published sources (Main, ThrackleFormula/Expr, IntExpr, Cnf, Graphs, Conditions,
+# Spec, Correct, Theorem: compared file by file), except that the root module now also initialises Edges.
+#
+# 15 vertices (not part of the paper; see data/n15):
+#   formula write OUT 15, compared by SHA-256 with the 88 formulas of the run for 15 vertices (data/n15/SHA256SUMS):
+    88 identical, 0 different
+# lean_check.py for 5 to 10 vertices, repeated with the program built from the published sources
+# (2026-11-27, 20:15):
+    76 formulas, without a verified proof: 0

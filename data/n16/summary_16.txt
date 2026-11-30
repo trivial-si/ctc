@@ -1,0 +1,5 @@
+data/n16/machine1/stream_16.txt: 98 verified cases
+data/n16/machine1/copies_16.txt: 6 verified cases
+data/n16/machine2/stream_16.txt: 0 verified cases
+cases verified more than once: 0
+N=16: 104 formulas, without a verified proof: 0

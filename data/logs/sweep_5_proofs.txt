@@ -1,0 +1,4 @@
+N=5: 1 graphs; solver cadical195, triangle families ip; an answer counts when it is VERIFIED+LEAN
+wedge_3_3_rot0               VERIFIED+LEAN cnf d5cd7fc3d2caba02 proof 970a5d3094871b56  [0s]
+wedge_3_3_rot1               VERIFIED+LEAN cnf 9c97f6a7b15791f0 proof 0bf5516ae59bc597  [0s]
+N=5: 1 graphs, answers without a verified proof: 0

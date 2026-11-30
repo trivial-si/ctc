@@ -1,0 +1,12 @@
+C4                                           second program    0 [0]               first program    0 [0]               SAME  (fuller conditions: 0)  (0.0s)
+C5                                           second program    2 [2]               first program    2 [2]               SAME  (fuller conditions: 2)  (0.0s)
+C6                                           second program   16 [16]              first program   16 [16]              SAME  (fuller conditions: 16)  (0.1s)
+C7                                           second program  184 [184]             first program  184 [184]             SAME  (fuller conditions: 184)  (0.6s)
+C3 + tail of 2                               second program    4 [2, 2]            first program    4 [2, 2]            SAME  (fuller conditions: 4)  (0.0s)
+C3 + tail of 3                               second program   20 [10, 10]          first program   20 [10, 10]          SAME  (fuller conditions: 20)  (0.1s)
+C5 + tail of 1                               second program   16 [8, 8]            first program   16 [8, 8]            SAME  (fuller conditions: 16)  (0.1s)
+C5 + pendants at 0,1                         second program  202 [54, 47, 47, 54]  first program  202 [54, 47, 47, 54]  SAME  (fuller conditions: 202)  (0.6s)
+C5 + pendants at 0,2                         second program  158 [38, 41, 41, 38]  first program  158 [38, 41, 41, 38]  SAME  (fuller conditions: 158)  (0.5s)
+C3 + pendants at 0,1                         second program    6 [2, 1, 1, 2]      first program    6 [2, 1, 1, 2]      SAME  (fuller conditions: 6)  (0.0s)
+double star (edge + 2 pendants at each end)  second program   72 [18, 18, 18, 18]  first program   72 [18, 18, 18, 18]  SAME  (fuller conditions: 72)  (0.0s)
+ALL SAME

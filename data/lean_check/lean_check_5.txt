@@ -1,0 +1,4 @@
+N=5: 2 formulas (0 already verified, 2 to do); the formula is made by the Lean program, the proof comes from the stored certificate; an answer counts when it is VERIFIED(formulaOf)
+wedge_3_3_rot1               VERIFIED(formulaOf)  cnf 9c97f6a7b15791f0 proof 0bf5516ae59bc597  [replay 0s, lean+wait 0s, proof 0 MB, lrat 0 MB]
+wedge_3_3_rot0               VERIFIED(formulaOf)  cnf d5cd7fc3d2caba02 proof 970a5d3094871b56  [replay 0s, lean+wait 0s, proof 0 MB, lrat 0 MB]
+N=5: 2 formulas, without a verified proof: 0

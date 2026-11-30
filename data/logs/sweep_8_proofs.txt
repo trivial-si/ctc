@@ -1,0 +1,16 @@
+N=8: 7 graphs; solver cadical195, triangle families ip; an answer counts when it is VERIFIED+LEAN
+dumbbell_3_3_3_rot0          VERIFIED+LEAN cnf fc76e9892f68aa58 proof 566373c00ae8da86  [1s]
+dumbbell_3_3_3_rot1          VERIFIED+LEAN cnf 0e5f6f5455b1ff2a proof 91c6f58b5d32f7e3  [1s]
+dumbbell_3_5_1_rot0          VERIFIED+LEAN cnf 0cb36fe770882c88 proof 294d77f1ffd0dd93  [1s]
+dumbbell_3_5_1_rot1          VERIFIED+LEAN cnf b87fe4851fda6d44 proof 12a8fe9a779ca599  [1s]
+theta_1_2_6_rot0             VERIFIED+LEAN cnf 6845037091a4dada proof eb6130c7a1c1454d  [2s]
+theta_1_2_6_rot1             VERIFIED+LEAN cnf 62d9b0980f035b38 proof 3ee6c3f5d03ad701  [2s]
+theta_2_3_4_rot0             VERIFIED+LEAN cnf 895abb50125d1043 proof fe74fb4f935f7055  [2s]
+theta_2_3_4_rot1             VERIFIED+LEAN cnf 412fca4a8be3d26a proof 9b763abeccd4c820  [2s]
+theta_3_3_3_rot0             VERIFIED+LEAN cnf 6c78eb8df5e127f2 proof ebd35157e1217298  [2s]
+theta_3_3_3_rot1             VERIFIED+LEAN cnf a77d4d2bec8d0237 proof 7b779339766aa2d5  [2s]
+wedge_3_6_rot0               VERIFIED+LEAN cnf e659e50325f814c9 proof f491e3c53555493f  [2s]
+wedge_3_6_rot1               VERIFIED+LEAN cnf 420af65d62970b12 proof db7bc752442ab6d0  [2s]
+theta_1_4_4_rot0             VERIFIED+LEAN cnf 933d0bf6a5477749 proof 6d31ab66ee4abe87  [2s]
+theta_1_4_4_rot1             VERIFIED+LEAN cnf 3d648a34b2a7e6e4 proof daf64fb2e3e5742b  [2s]
+N=8: 7 graphs, answers without a verified proof: 0
