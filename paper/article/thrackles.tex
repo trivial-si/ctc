@@ -3,7 +3,6 @@
 % Upgraded from paper-15 to 16 vertices (244 graphs, 488 formulas) and m <= floor(5(n-1)/4),
 % compiled directly with pdflatex.
 % Figures: figures/fig1.pdf .. fig5.pdf (from figures/figs.py).
-% Open placeholders are marked \todo{...}.
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -30,11 +29,10 @@
 \newcommand{\sgn}{\operatorname{sgn}}
 \newcommand{\rot}{\operatorname{rot}}
 \newcommand{\FF}{\mathbb{F}_2}
-\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 
 \title{Conway's thrackle conjecture:\\ an upper bound of $5n/4$}
 \author{Ivan Filkovi\'c\\{\small\href{https://trivial.si}{trivial.si}}}
-\date{Draft of 30 November 2026}
+\date{1 December 2026}
 
 \begin{document}
 \maketitle
@@ -1564,7 +1562,7 @@ Section~\ref{sec:trust} with their recorded outputs; the enumeration check throu
 (\nolinkurl{graphs_check_16.txt}); and independent checks of Lemma~\ref{lem:parity-all}
 (\nolinkurl{tests/parity_check_16.py}) and Proposition~\ref{prop:sharp}
 (\nolinkurl{tests/sharpness_check_16.py}). The archived DRAT (\texttt{.drup}) certificates for $5\le n\le15$ take $46$~GB
-($14.2$~GB for $5\le n\le14$ and $31.8$~GB for $n=15$): \todo{permanent archive DOI}; the
+($14.2$~GB for $5\le n\le14$ and $31.8$~GB for $n=15$): \href{https://doi.org/10.5281/zenodo.24712139}{doi:10.5281/zenodo.24712139}; the
 $524$~GiB of streamed proofs for $n=16$ were not stored on disk, only their SHA-256 digests.
 
 \section*{Acknowledgements}

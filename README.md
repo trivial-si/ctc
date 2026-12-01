@@ -100,7 +100,7 @@ Theorem 1.1 rests on three items:
 
 ## Archived certificates & companion research
 
-- **46 GB $n \le 15$ DRAT (`.drup`) archive:** Too large for Git; intended for permanent archival (DOI/link to be added upon public release). SHA-256 manifests (`data/SHA256SUMS`, `data/n15/SHA256SUMS`) and `lean_check.py` (which rewrites `.drup` to LRAT via `drat-trim` before invoking `lean/formula`) allow re-verifying any archived certificate directly with `lean/formula`.
+- **46 GB $n \le 15$ DRAT (`.drup`) archive:** Too large for Git; archived on Zenodo ([doi:10.5281/zenodo.24712139](https://doi.org/10.5281/zenodo.24712139)). SHA-256 manifests (`data/SHA256SUMS`, `data/n15/SHA256SUMS`) and `lean_check.py` (which rewrites `.drup` to LRAT via `drat-trim` before invoking `lean/formula`) allow re-verifying any archived certificate directly with `lean/formula`.
 - **Optional companion formalizations (not needed for Theorem 1.1):** Exploratory Lean formalizations not required for Theorem 1.1 (a Mathlib-based proof of Lemma 2.3 on top of `schoenflies-lean`, a cut-collar formalization of Lemma 2.6, and the converse of `(E)`) are omitted so this reproducibility repository stays lightweight (~3.5 MB) and 100% standalone-buildable with zero external Lean packages.
 
 ## Repository contents
